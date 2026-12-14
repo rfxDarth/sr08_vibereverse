@@ -1,0 +1,2 @@
+# Vendor SDK files are hash-checked by the V204 build: store them byte for byte, without line-ending conversion.
+/firmware/SR08_V204/reconstructed/third_party/** -text

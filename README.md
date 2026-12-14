@@ -23,6 +23,13 @@ python3 firmware/SR08_V204/reconstructed/exact_clang18/build_v204.py \
   --container-output /tmp/V204.bin
 ```
 
+The build checks the hashes of the SDK files in
+`firmware/SR08_V204/reconstructed/third_party/`, and many of them have CRLF line
+endings. `.gitattributes` turns off line-ending conversion for that folder; keep
+that rule. If a build reports `differs from the verified SDK file`, the checkout
+has converted line endings: make a fresh clone of a revision that includes
+`.gitattributes`.
+
 The `firmware/SR08_V204/mvp/` custom-firmware path is abandoned: one early revision
 flashed and ran, but later iterations bricked the ring. See
 [`firmware/SR08_V204/mvp/README.md`](firmware/SR08_V204/mvp/README.md) before using anything there.
