@@ -1,0 +1,246 @@
+--- a/llvm/lib/CodeGen/RegAllocGreedy.cpp
++++ b/llvm/lib/CodeGen/RegAllocGreedy.cpp
+@@ -12,6 +12,9 @@
+ //===----------------------------------------------------------------------===//
+ 
+ #include "AllocationOrder.h"
++#include <map>
++extern bool SR08SPDump; // defined in SpillPlacement.cpp (SR08 analysis hook)
++#include <string>
+ #include "InterferenceCache.h"
+ #include "LiveDebugVariables.h"
+ #include "RegAllocBase.h"
+@@ -697,6 +700,12 @@
+     // Unsplit ranges that couldn't be allocated immediately are deferred until
+     // everything else has been allocated.
+     Prio = Size;
++    // SR08 analysis hook: GREEDY_PRIO also applies to deferred (RS_Split) ranges.
++    if (const char *PE = getenv("GREEDY_PRIO")) {
++      std::string S(PE), Key = std::to_string(Register::virtReg2Index(Reg)) + "+";
++      size_t At = (std::string(",") + S).find("," + Key);
++      if (At != std::string::npos) Prio += std::stoi(S.substr(At + Key.size()));
++    }
+   } else if (ExtraRegInfo[Reg].Stage == RS_Memory) {
+     // Memory operand should be considered last.
+     // Change the priority such that Memory operand are assigned in
+@@ -731,6 +740,12 @@
+       // don't fit should be spilled (or split) ASAP so they don't create
+       // interference.  Mark a bit to prioritize global above local ranges.
+       Prio = (1u << 29) + Size;
++      // SR08 analysis hook: GREEDY_PRIO="vreg+N,..." adds N to a global range's size priority.
++      if (const char *PE = getenv("GREEDY_PRIO")) {
++        std::string S(PE), Key = std::to_string(Register::virtReg2Index(Reg)) + "+";
++        size_t At = (std::string(",") + S).find("," + Key);
++        if (At != std::string::npos) Prio += std::stoi(S.substr(At + Key.size()));
++      }
+     }
+     // Mark a higher bit to prioritize global and local above RS_Split.
+     Prio |= (1u << 31);
+@@ -1918,7 +1933,21 @@
+       continue;
+     }
+ 
++    {
++      const char *SD = getenv("GREEDY_SPDUMP"); // "vreg=rN"
++      SR08SPDump = SD && std::string(SD) == std::to_string(Register::virtReg2Index(VirtReg.reg())) + "=" +
++                                               std::string(TRI->getName(PhysReg)).substr(0) &&
++                   true;
++      if (SD && !SR08SPDump) {
++        std::string X = std::to_string(Register::virtReg2Index(VirtReg.reg())) + "=" + TRI->getName(PhysReg);
++        std::string Y(SD);
++        for (auto &c : X) c = tolower(c);
++        for (auto &c : Y) c = tolower(c);
++        SR08SPDump = X == Y;
++      }
++    }
+     SpillPlacer->finish();
++    { SR08SPDump = false; }
+ 
+     // No live bundles, defer to splitSingleBlocks().
+     if (!Cand.LiveBundles.any()) {
+@@ -1928,6 +1957,13 @@
+ 
+     bool HasEvictionChain = false;
+     Cost += calcGlobalSplitCost(Cand, Order, &HasEvictionChain);
++    if (const char *SP = getenv("GREEDY_SPLITPICK")) { // "vreg=rN[,vreg=rN]": force this region-split candidate
++      std::string X = "," + std::to_string(Register::virtReg2Index(VirtReg.reg())) + "=" + TRI->getName(PhysReg) + ",";
++      std::string Y = "," + std::string(SP) + ",";
++      for (auto &c : X) c = tolower(c);
++      for (auto &c : Y) c = tolower(c);
++      if (Y.find(X) != std::string::npos) Cost = BlockFrequency(0);
++    }
+     LLVM_DEBUG({
+       dbgs() << ", total = ";
+       MBFI->printBlockFreq(dbgs(), Cost) << " with bundles";
+@@ -2483,7 +2519,21 @@
+   // First try to split around a region spanning multiple blocks. RS_Split2
+   // ranges already made dubious progress with region splitting, so they go
+   // straight to single block splitting.
+-  if (getStage(VirtReg) < RS_Split2) {
++  bool SR08Block = false;  // SR08 analysis hook: GREEDY_BLOCKSPLIT="vreg,..." skips region splitting
++  if (const char *BE = getenv("GREEDY_BLOCKSPLIT")) {
++    std::string S = std::string(",") + BE + ",";
++    SR08Block = S.find("," + std::to_string(Register::virtReg2Index(VirtReg.reg())) + ",") != std::string::npos;
++    if (SR08Block) errs() << "BLOCKSPLIT %" << Register::virtReg2Index(VirtReg.reg()) << "\n";
++  }
++  // SR08 analysis hook: GREEDY_NOSPLIT="vreg,..." skips all splitting (falls through to spilling).
++  if (const char *NE = getenv("GREEDY_NOSPLIT")) {
++    std::string S = std::string(",") + NE + ",";
++    if (S.find("," + std::to_string(Register::virtReg2Index(VirtReg.reg())) + ",") != std::string::npos) {
++      errs() << "NOSPLIT %" << Register::virtReg2Index(VirtReg.reg()) << "\n";
++      return 0;
++    }
++  }
++  if (getStage(VirtReg) < RS_Split2 && !SR08Block) {
+     MCRegister PhysReg = tryRegionSplit(VirtReg, Order, NewVRegs);
+     if (PhysReg || !NewVRegs.empty())
+       return PhysReg;
+@@ -3025,6 +3075,39 @@
+                                        SmallVirtRegSet &FixedRegisters,
+                                        unsigned Depth) {
+   unsigned CostPerUseLimit = ~0u;
++  // SR08 analysis hook (Tools/llvm13_debug only): GREEDY_FORCE="vreg=rN,..." forces an assignment.
++  if (const char *FE = getenv("GREEDY_FORCE")) {
++    static std::map<unsigned, std::pair<std::string, unsigned>> Force;
++    static bool Parsed = false;
++    if (!Parsed) {
++      Parsed = true;
++      std::string S(FE);
++      size_t P = 0;
++      while (P < S.size()) {
++        size_t C = S.find(',', P); if (C == std::string::npos) C = S.size();
++        std::string Item = S.substr(P, C - P); size_t Eq = Item.find('=');
++        if (Eq != std::string::npos)
++          Force[std::stoul(Item.substr(0, Eq))] = {Item.substr(Eq + 1), 0};
++        P = C + 1;
++      }
++    }
++    auto It = Force.find(Register::virtReg2Index(VirtReg.reg()));
++    if (It != Force.end() && It->second.second < (getenv("GREEDY_FORCE_MAX") ? (unsigned)atoi(getenv("GREEDY_FORCE_MAX")) : 8u)) {
++      auto Ord = AllocationOrder::create(VirtReg.reg(), *VRM, RegClassInfo, Matrix);
++      for (MCRegister PR : Ord) {
++        if (!PR.isValid() || It->second.first != StringRef(TRI->getName(PR)).lower()) continue;
++        if (Matrix->checkInterference(VirtReg, PR) == LiveRegMatrix::IK_RegUnit) {
++          errs() << "FORCE %" << It->first << " " << It->second.first << ": fixed-reg interference, skipped\n";
++          break;
++        }
++        ++It->second.second;
++        ExtraRegInfo[VirtReg.reg()].Cascade = NextCascade++;
++        errs() << "FORCE %" << It->first << " -> " << It->second.first << "\n";
++        evictInterference(VirtReg, PR, NewVRegs);
++        return PR;
++      }
++    }
++  }
+   // First try assigning a free register.
+   auto Order =
+       AllocationOrder::create(VirtReg.reg(), *VRM, RegClassInfo, Matrix);
+@@ -3054,7 +3137,12 @@
+   // Try to evict a less worthy live range, but only for ranges from the primary
+   // queue. The RS_Split ranges already failed to do this, and they should not
+   // get a second chance until they have been split.
+-  if (Stage != RS_Split)
++  bool SR08NoEvict = false;  // SR08 analysis hook: GREEDY_NOEVICT="vreg,..." skips eviction for these
++  if (const char *NE = getenv("GREEDY_NOEVICT")) {
++    std::string S = std::string(",") + NE + ",";
++    SR08NoEvict = S.find("," + std::to_string(Register::virtReg2Index(VirtReg.reg())) + ",") != std::string::npos;
++  }
++  if (Stage != RS_Split && !SR08NoEvict)
+     if (Register PhysReg =
+             tryEvict(VirtReg, Order, NewVRegs, CostPerUseLimit,
+                      FixedRegisters)) {
+@@ -3244,6 +3332,24 @@
+   VRAI = std::make_unique<VirtRegAuxInfo>(*MF, *LIS, *VRM, *Loops, *MBFI);
+ 
+   VRAI->calculateSpillWeightsAndHints();
++  // SR08 analysis hook: GREEDY_WEIGHT="vreg*factor,..." scales spill weights after they are computed.
++  if (const char *WE = getenv("GREEDY_WEIGHT")) {
++    std::string S(WE); size_t P = 0;
++    while (P < S.size()) {
++      size_t C = S.find(',', P); if (C == std::string::npos) C = S.size();
++      std::string Item = S.substr(P, C - P); size_t St = Item.find('*');
++      if (St != std::string::npos) {
++        Register R = Register::index2VirtReg(std::stoul(Item.substr(0, St)));
++        if (LIS->hasInterval(R)) {
++          LiveInterval &LI = LIS->getInterval(R);
++          errs() << "WEIGHT %" << Item.substr(0, St) << " " << LI.weight();
++          LI.setWeight(LI.weight() * std::stof(Item.substr(St + 1)));
++          errs() << " -> " << LI.weight() << "\n";
++        }
++      }
++      P = C + 1;
++    }
++  }
+ 
+   LLVM_DEBUG(LIS->dump());
+ 
+--- a/llvm/lib/CodeGen/MachineBlockPlacement.cpp
++++ b/llvm/lib/CodeGen/MachineBlockPlacement.cpp
+@@ -1696,6 +1696,15 @@
+            "Found CFG-violating block");
+ 
+     BlockFrequency CandidateFreq = MBFI->getBlockFreq(MBB);
++    // SR08 analysis hook: MBP_WLFREQ="irname=freq,..." overrides worklist candidate frequency (placement only).
++    if (const char *WE = getenv("MBP_WLFREQ")) {
++      std::string S(WE), K = (MBB->getBasicBlock() ? MBB->getBasicBlock()->getName().str() : std::string()) + "=";
++      size_t At = 0;
++      while ((At = S.find(K, At)) != std::string::npos) {
++        if (At == 0 || S[At - 1] == ',') { CandidateFreq = BlockFrequency(std::stoull(S.substr(At + K.size()))); break; }
++        At += K.size();
++      }
++    }
+     LLVM_DEBUG(dbgs() << "    " << getBlockName(MBB) << " -> ";
+                MBFI->printBlockFreq(dbgs(), CandidateFreq) << " (freq)\n");
+ 
+--- a/llvm/lib/CodeGen/SpillPlacement.cpp
++++ b/llvm/lib/CodeGen/SpillPlacement.cpp
+@@ -363,10 +363,38 @@
+   ActiveNodes->resize(bundles->getNumBundles());
+ }
+ 
++bool SR08SPDump = false; // SR08 analysis hook: set by RegAllocGreedy (GREEDY_SPDUMP)
+ bool
+ SpillPlacement::finish() {
+   assert(ActiveNodes && "Call prepare() first");
++  if (SR08SPDump) {
++    errs() << "SPDUMP threshold " << Threshold.getFrequency() << "\n";
++    for (unsigned n : ActiveNodes->set_bits()) {
++      Node &N = nodes[n];
++      errs() << "SPDUMP EB#" << n << " val " << N.Value << " biasN " << N.BiasN.getFrequency()
++             << " biasP " << N.BiasP.getFrequency() << " links";
++      for (auto &L : N.Links) errs() << " EB#" << L.second << ":" << L.first.getFrequency()
++                                     << "(" << nodes[L.second].Value << ")";
++      errs() << "\n";
++    }
++    for (const MachineBasicBlock &MBB : *MF)
++      errs() << "SPDUMP bb." << MBB.getNumber() << " freq " << BlockFrequencies[MBB.getNumber()].getFrequency()
++             << " in EB#" << bundles->getBundle(MBB.getNumber(), false) << " out EB#"
++             << bundles->getBundle(MBB.getNumber(), true) << "\n";
++  }
+ 
++  if (SR08SPDump) // SR08 analysis hook: GREEDY_SPDROP="n,..." forces bundles out of the region
++    if (const char *DR = getenv("GREEDY_SPDROP")) {
++      std::string S = std::string(",") + DR + ",";
++      for (unsigned n : ActiveNodes->set_bits())
++        if (S.find("," + std::to_string(n) + ",") != std::string::npos) nodes[n].Value = -1;
++    }
++  if (SR08SPDump) // SR08 analysis hook: GREEDY_SPADD="n,..." forces active bundles into the region
++    if (const char *AD = getenv("GREEDY_SPADD")) {
++      std::string S = std::string(",") + AD + ",";
++      for (unsigned n : ActiveNodes->set_bits())
++        if (S.find("," + std::to_string(n) + ",") != std::string::npos) nodes[n].Value = 1;
++    }
+   // Write preferences back to ActiveNodes.
+   bool Perfect = true;
+   for (unsigned n : ActiveNodes->set_bits())
+--- a/llvm/lib/CodeGen/MIRParser/MIRParser.cpp
++++ b/llvm/lib/CodeGen/MIRParser/MIRParser.cpp
+@@ -873,7 +873,7 @@
+       return error(YamlConstant.Value.SourceRange.Start,
+                    "Can't parse target-specific constant pool entries yet");
+     const Constant *Value = dyn_cast_or_null<Constant>(
+-        parseConstantValue(YamlConstant.Value.Value, Error, M));
++        parseConstantValue(YamlConstant.Value.Value, Error, M, &IRSlots));
+     if (!Value)
+       return error(Error, YamlConstant.Value.SourceRange);
+     const Align PrefTypeAlign =

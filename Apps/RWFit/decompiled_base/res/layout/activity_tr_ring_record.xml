@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.example.test.ui.view.TitleView android:id="@id/titleView" android:layout_width="fill_parent" android:layout_height="wrap_content" app:title_text="@string/ring_record_title" />
+    <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:id="@id/record_area" android:layout_width="fill_parent" android:layout_height="0.0dip" android:layout_weight="1.0">
+        <TextView android:textSize="44.0sp" android:textStyle="bold" android:textColor="?colorOnPrimary" android:id="@id/tv_timer" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="40.0dip" android:text="00:00:00" android:fontFeatureSettings="tnum" />
+        <com.example.test.ui.view.RingRecordWaveView android:id="@id/wave_view" android:layout_width="fill_parent" android:layout_height="120.0dip" android:layout_marginTop="16.0dip" android:layout_marginStart="20.0dip" android:layout_marginEnd="20.0dip" />
+    </LinearLayout>
+    <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@id/download_area" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="0.0dip" android:layout_weight="1.0" android:paddingStart="32.0dip" android:paddingEnd="32.0dip">
+        <ProgressBar android:id="@id/download_progress" android:layout_width="fill_parent" android:layout_height="14.0dip" android:max="100" android:progressTint="#ff3392ff" android:progressBackgroundTint="#66ffffff" style="?android:progressBarStyleHorizontal" />
+        <TextView android:textSize="14.0sp" android:textStyle="bold" android:textColor="?colorOnPrimary" android:id="@id/tv_download_status" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16.0dip" android:text="@string/ring_record_downloading" />
+        <TextView android:textSize="12.0sp" android:textColor="#ff8a94a6" android:gravity="center_horizontal" android:id="@id/tv_download_status_sub" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8.0dip" android:text="@string/ring_record_download_failed_disconnect" />
+        <LinearLayout android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="28.0dip">
+            <TextView android:textSize="14.0sp" android:textStyle="bold" android:textColor="@android:color/white" android:id="@id/tv_retry" android:background="@drawable/bg_record_btn_primary" android:paddingTop="10.0dip" android:paddingBottom="10.0dip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/ring_record_download_retry" android:paddingStart="24.0dip" android:paddingEnd="24.0dip" />
+            <TextView android:textSize="14.0sp" android:textStyle="bold" android:textColor="#ff8a94a6" android:id="@id/tv_exit" android:background="@drawable/bg_record_btn_outline" android:paddingTop="10.0dip" android:paddingBottom="10.0dip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/ring_record_download_exit" android:paddingStart="24.0dip" android:paddingEnd="24.0dip" android:layout_marginStart="16.0dip" />
+        </LinearLayout>
+    </LinearLayout>
+    <FrameLayout android:layout_width="fill_parent" android:layout_height="160.0dip">
+        <FrameLayout android:layout_gravity="center" android:id="@id/btn_stop" android:background="@drawable/bg_record_stop_red" android:layout_width="80.0dip" android:layout_height="80.0dip">
+            <View android:layout_gravity="center" android:id="@id/stop_icon" android:background="@drawable/bg_record_stop_icon" android:layout_width="26.0dip" android:layout_height="26.0dip" />
+            <ProgressBar android:layout_gravity="center" android:id="@id/stop_progress" android:visibility="gone" android:layout_width="26.0dip" android:layout_height="26.0dip" android:indeterminateTint="@android:color/white" />
+            <ImageView android:layout_gravity="center" android:id="@id/iv_retry" android:visibility="gone" android:layout_width="36.0dip" android:layout_height="36.0dip" android:src="@drawable/svg_ic_record_refresh" />
+        </FrameLayout>
+    </FrameLayout>
+</LinearLayout>

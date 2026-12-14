@@ -1,0 +1,39 @@
+.class public abstract Ld9/e1;
+.super Ljava/lang/Object;
+.source "SourceFile"
+
+
+# static fields
+.field public static final a:[Ljava/lang/Integer;
+
+
+# direct methods
+.method static constructor <clinit>()V
+    .locals 3
+
+    sget v0, Lcom/example/test/R$string;->str_tab_home:I
+
+    invoke-static {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v0
+
+    sget v1, Lcom/example/test/R$string;->str_tab_sport:I
+
+    invoke-static {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v1
+
+    sget v2, Lcom/example/test/R$string;->str_tab_mine:I
+
+    invoke-static {v2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v2
+
+    filled-new-array {v0, v1, v2}, [Ljava/lang/Integer;
+
+    move-result-object v0
+
+    sput-object v0, Ld9/e1;->a:[Ljava/lang/Integer;
+
+    return-void
+.end method

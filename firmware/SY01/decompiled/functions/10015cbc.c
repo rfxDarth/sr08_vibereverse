@@ -1,0 +1,156 @@
+/* Ghidra 12.1.4, Thumb-context analysis; SY01 payload SHA-256: e1a7f378caca97f095b0f5ac9a1086a65500e9f86dc0f3aa37fb1d02be425c9a. Not original source. */
+
+
+undefined4 FUN_10015cbc(byte *param_1,byte *param_2,undefined4 param_3,undefined4 param_4)
+
+{
+  byte bVar1;
+  byte extraout_var;
+  int iVar2;
+  byte *pbVar3;
+  undefined4 uVar4;
+  undefined4 uVar5;
+  bool bVar6;
+  
+  bVar1 = *param_1;
+  uVar5 = 1;
+  *param_2 = bVar1;
+  if (bVar1 == 0x10) {
+    FUN_100143ec();
+    return 1;
+  }
+  if (bVar1 < 0x11) {
+    if (bVar1 == 3) {
+      if (*DAT_10015e94 == '\0') {
+        param_2[1] = 0;
+      }
+      else {
+        param_2[1] = 1;
+      }
+      pbVar3 = DAT_10015e98;
+      param_2[2] = *DAT_10015e98;
+      param_2[3] = (byte)((ushort)*(undefined2 *)pbVar3 >> 8);
+      pbVar3 = DAT_10015e98 + 0x40;
+      param_2[4] = *pbVar3;
+      param_2[5] = (byte)((ushort)*(undefined2 *)pbVar3 >> 8);
+      pbVar3 = DAT_10015e98 + 0x80;
+      param_2[6] = *pbVar3;
+      param_2[7] = (byte)((ushort)*(undefined2 *)pbVar3 >> 8);
+      FUN_1002105c(DAT_10015e9c,0x10,param_2,8,param_4);
+      *DAT_10015e90 = *DAT_10015e90 & 0xfb;
+      return 8;
+    }
+    if (bVar1 < 4) {
+      if (bVar1 == 1) {
+        FUN_100144d8();
+        param_2[1] = 0;
+        param_2[2] = 0;
+        param_2[3] = 3;
+        param_2[4] = 1;
+        iVar2 = FUN_1000e364();
+        param_2[5] = iVar2 != 0;
+        bVar1 = FUN_1001feb0();
+        param_2[6] = bVar1;
+        bVar1 = FUN_1001fee8();
+        param_2[7] = bVar1;
+        FUN_1001fee8();
+        param_2[8] = extraout_var;
+        uVar5 = 9;
+        *DAT_10015e90 = *DAT_10015e90 | 4;
+        uVar4 = DAT_10015e9c;
+        goto LAB_10015dae;
+      }
+      bVar6 = bVar1 == 2;
+    }
+    else {
+      if (bVar1 == 0xd) {
+        if ((*DAT_10015ea0 == '\'') || (*DAT_10015ea0 == '(')) {
+          param_2[1] = 1;
+        }
+        else {
+          param_2[1] = 0;
+        }
+        param_2[2] = 1;
+        param_2[3] = 0;
+        uVar5 = 4;
+        uVar4 = DAT_10015e9c;
+        goto LAB_10015dae;
+      }
+      bVar6 = false;
+      if (bVar1 == 0xf) {
+        param_2[1] = 0;
+        param_2[2] = 0;
+        uVar5 = 3;
+        uVar4 = DAT_10015e9c;
+        goto LAB_10015dae;
+      }
+    }
+  }
+  else {
+    if (bVar1 == 0xd1) {
+      FUN_1002105c(DAT_10015e9c,0x10,param_2,1,param_4);
+      FUN_100143d0(param_1 + 1);
+      return 1;
+    }
+    if (bVar1 < 0xd2) {
+      if (bVar1 == 0x15) {
+        param_2[1] = 0;
+        param_2[2] = 0;
+        param_2[3] = 0;
+        param_2[4] = 0;
+        uVar4 = DAT_10015e9c;
+        uVar5 = 5;
+        FUN_1002105c(DAT_10015e9c,0x10,param_2,5,param_4);
+        pbVar3 = DAT_10015ea4;
+        param_2[1] = *DAT_10015ea4;
+        param_2[2] = (byte)((ushort)*(undefined2 *)pbVar3 >> 8);
+        pbVar3 = DAT_10015ea8;
+        param_2[3] = *DAT_10015ea8;
+        param_2[4] = (byte)((ushort)*(undefined2 *)pbVar3 >> 8);
+        iVar2 = FUN_10018d98();
+        if (iVar2 == 0) {
+          param_2[1] = 0xff;
+          param_2[2] = 0xff;
+          param_2[3] = 0xff;
+          param_2[4] = 0xff;
+        }
+        else {
+          FUN_10018e80();
+        }
+        goto LAB_10015dae;
+      }
+      bVar6 = false;
+      if (bVar1 == 0x16) {
+        FUN_100143fc();
+        return 1;
+      }
+    }
+    else {
+      if (bVar1 == 0xee) {
+        *DAT_10015eb0 = 0xee;
+        *(ushort *)(DAT_10015eb4 + 2) =
+             *(ushort *)(param_1 + 1) << 8 | *(ushort *)(param_1 + 1) >> 8;
+        uVar4 = DAT_10015e9c;
+        goto LAB_10015dae;
+      }
+      bVar6 = false;
+      if (bVar1 == 0xf8) {
+        FUN_1002105c(DAT_10015e9c,0x10,param_2,1,param_4);
+        FUN_100143a0(param_1[1],param_1[2],
+                     *(ushort *)(param_1 + 3) << 8 | *(ushort *)(param_1 + 3) >> 8);
+        return 1;
+      }
+    }
+  }
+  if (!bVar6) {
+    return 1;
+  }
+  *DAT_10015e90 = *DAT_10015e90 | 4;
+  FUN_100001c8(param_2 + 1,DAT_10015eac,0x14);
+  uVar5 = 0x15;
+  uVar4 = DAT_10015e9c;
+LAB_10015dae:
+  FUN_1002105c(uVar4,0x10,param_2,uVar5,param_4);
+  return uVar5;
+}
+

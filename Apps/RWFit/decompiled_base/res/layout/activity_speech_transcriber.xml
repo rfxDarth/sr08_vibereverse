@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:padding="20.0dip" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <Button android:enabled="false" android:id="@id/button_start" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="27.0dip" android:text="开始" android:layout_alignParentTop="true" android:layout_marginStart="13.0dip" android:layout_alignParentStart="true" />
+    <Button android:enabled="true" android:id="@id/button_cancel" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="停止" android:layout_alignBaseline="@id/button_start" android:layout_alignBottom="@id/button_start" android:layout_marginEnd="13.0dip" android:layout_alignParentEnd="true" />
+    <Switch android:id="@id/vad_switch" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10.0dip" android:text="VAD模式" android:layout_below="@id/button_start" android:layout_alignLeft="@id/button_start" />
+    <Switch android:id="@id/save_audio_switch" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10.0dip" android:text="音频保存" android:layout_below="@id/button_cancel" android:layout_alignRight="@id/button_cancel" />
+    <LinearLayout android:orientation="horizontal" android:id="@id/layout_params" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="5.0dip" android:layout_marginTop="5.0dip" android:layout_marginRight="5.0dip" android:layout_marginBottom="5.0dip" android:layout_below="@id/vad_switch" android:layout_marginStart="5.0dip" android:layout_marginEnd="5.0dip">
+        <Spinner android:id="@id/set_sample_rate" android:layout_width="0.0dip" android:layout_height="wrap_content" android:prompt="@string/file_trans_sample_rate" android:layout_weight="1.0" android:spinnerMode="dialog" />
+        <Spinner android:id="@id/set_format" android:layout_width="0.0dip" android:layout_height="wrap_content" android:prompt="@string/file_trans_format" android:layout_weight="1.0" android:spinnerMode="dialog" />
+    </LinearLayout>
+    <TextView android:textSize="14.0sp" android:id="@id/kws_text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10.0dip" android:text="激活词" android:layout_below="@id/layout_params" android:layout_alignStart="@id/button_start" />
+    <TextView android:id="@id/textView" android:scrollbars="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="20.0dip" android:text="识别文本" android:layout_below="@id/kws_text" android:layout_alignStart="@id/button_start" />
+</RelativeLayout>

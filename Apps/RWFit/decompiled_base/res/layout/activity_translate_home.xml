@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView android:background="@android:color/black" android:scrollbars="none" android:layout_width="fill_parent" android:layout_height="fill_parent" android:fillViewport="true"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:orientation="vertical" android:paddingBottom="@dimen/xkt_dp_20" android:layout_width="fill_parent" android:layout_height="wrap_content">
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:paddingTop="@dimen/xkt_dp_15" android:layout_width="fill_parent" android:layout_height="wrap_content" android:paddingStart="@dimen/xkt_dp_15" android:paddingEnd="@dimen/xkt_dp_15">
+            <ImageView android:id="@id/iv_back" android:layout_width="@dimen/xkt_dp_24" android:layout_height="@dimen/xkt_dp_24" android:src="@drawable/xkt_ic_back" android:contentDescription="@null" />
+            <ImageView android:layout_width="@dimen/xkt_dp_22" android:layout_height="@dimen/xkt_dp_22" android:src="@mipmap/xkt_rongqi" android:contentDescription="@null" android:layout_marginStart="@dimen/xkt_dp_15" />
+            <TextView android:textSize="@dimen/xkt_sp_16" android:textColor="@android:color/white" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="翻译功能" android:layout_marginStart="@dimen/xkt_dp_5" />
+        </LinearLayout>
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/home_btn_ai_chat" android:background="@drawable/xkt_bg_btn_cancel" android:layout_width="fill_parent" android:layout_height="@dimen/xkt_dp_60" android:layout_marginTop="@dimen/xkt_dp_15" android:paddingStart="@dimen/xkt_dp_20" android:layout_marginStart="@dimen/xkt_dp_15" android:layout_marginEnd="@dimen/xkt_dp_15">
+            <ImageView android:layout_width="@dimen/xkt_dp_30" android:layout_height="@dimen/xkt_dp_30" android:src="@drawable/xkt_ic_ai_chat" android:contentDescription="@null" />
+            <TextView android:textSize="@dimen/xkt_sp_14" android:textColor="@android:color/white" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="AI对话" android:layout_marginStart="@dimen/xkt_dp_10" />
+        </LinearLayout>
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/home_btn_box5" android:background="@drawable/xkt_bg_btn_cancel" android:layout_width="fill_parent" android:layout_height="@dimen/xkt_dp_60" android:layout_marginTop="@dimen/xkt_dp_10" android:paddingStart="@dimen/xkt_dp_20" android:layout_marginStart="@dimen/xkt_dp_15" android:layout_marginEnd="@dimen/xkt_dp_15">
+            <ImageView android:layout_width="@dimen/xkt_dp_30" android:layout_height="@dimen/xkt_dp_30" android:src="@drawable/xkt_ic_translate_photo" android:contentDescription="@null" />
+            <TextView android:textSize="@dimen/xkt_sp_14" android:textColor="@android:color/white" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="拍照翻译" android:layout_marginStart="@dimen/xkt_dp_10" />
+        </LinearLayout>
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/home_btn_box6" android:background="@drawable/xkt_bg_btn_cancel" android:layout_width="fill_parent" android:layout_height="@dimen/xkt_dp_60" android:layout_marginTop="@dimen/xkt_dp_10" android:paddingStart="@dimen/xkt_dp_20" android:layout_marginStart="@dimen/xkt_dp_15" android:layout_marginEnd="@dimen/xkt_dp_15">
+            <ImageView android:layout_width="@dimen/xkt_dp_30" android:layout_height="@dimen/xkt_dp_30" android:src="@drawable/xkt_ic_translate_text" android:contentDescription="@null" />
+            <TextView android:textSize="@dimen/xkt_sp_14" android:textColor="@android:color/white" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="文本翻译" android:layout_marginStart="@dimen/xkt_dp_10" />
+        </LinearLayout>
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/home_btn_box7" android:background="@drawable/xkt_bg_btn_cancel" android:layout_width="fill_parent" android:layout_height="@dimen/xkt_dp_60" android:layout_marginTop="@dimen/xkt_dp_10" android:paddingStart="@dimen/xkt_dp_20" android:layout_marginStart="@dimen/xkt_dp_15" android:layout_marginEnd="@dimen/xkt_dp_15">
+            <ImageView android:layout_width="@dimen/xkt_dp_30" android:layout_height="@dimen/xkt_dp_30" android:src="@drawable/xkt_ic_translate_file" android:contentDescription="@null" />
+            <TextView android:textSize="@dimen/xkt_sp_14" android:textColor="@android:color/white" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="文件翻译" android:layout_marginStart="@dimen/xkt_dp_10" />
+        </LinearLayout>
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/home_btn_box8" android:background="@drawable/xkt_bg_btn_cancel" android:layout_width="fill_parent" android:layout_height="@dimen/xkt_dp_60" android:layout_marginTop="@dimen/xkt_dp_10" android:paddingStart="@dimen/xkt_dp_20" android:layout_marginStart="@dimen/xkt_dp_15" android:layout_marginEnd="@dimen/xkt_dp_15">
+            <ImageView android:layout_width="@dimen/xkt_dp_30" android:layout_height="@dimen/xkt_dp_30" android:src="@drawable/xkt_ic_mic" android:contentDescription="@null" app:tint="@color/xkt_color_green" />
+            <TextView android:textSize="@dimen/xkt_sp_14" android:textColor="@android:color/white" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="实时翻译" android:layout_marginStart="@dimen/xkt_dp_10" />
+        </LinearLayout>
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/home_btn_box9" android:background="@drawable/xkt_bg_btn_cancel" android:layout_width="fill_parent" android:layout_height="@dimen/xkt_dp_60" android:layout_marginTop="@dimen/xkt_dp_10" android:paddingStart="@dimen/xkt_dp_20" android:layout_marginStart="@dimen/xkt_dp_15" android:layout_marginEnd="@dimen/xkt_dp_15">
+            <ImageView android:layout_width="@dimen/xkt_dp_30" android:layout_height="@dimen/xkt_dp_30" android:src="@drawable/xkt_ic_mic" android:contentDescription="@null" app:tint="@color/xkt_color_green" />
+            <TextView android:textSize="@dimen/xkt_sp_14" android:textColor="@android:color/white" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="会议分析" android:layout_marginStart="@dimen/xkt_dp_10" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

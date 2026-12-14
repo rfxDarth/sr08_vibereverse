@@ -1,0 +1,19 @@
+/* Ghidra 12.1.4, Thumb-context analysis; SR16 payload SHA-256: 08debc19d28eb82bddfacd9aad1bbda7acb7ac846502d1fd30878b96498453b7. Not original source. */
+
+
+void FUN_1002ae00(void)
+
+{
+  int iVar1;
+  uint uVar2;
+  
+  iVar1 = DAT_1002ae28;
+  uVar2 = 0;
+  do {
+    FUN_10000222(uVar2 * 0x180 + iVar1,0x180);
+    uVar2 = uVar2 + 1 & 0xff;
+  } while (uVar2 < 4);
+  *DAT_1002ae2c = 0;
+  return;
+}
+

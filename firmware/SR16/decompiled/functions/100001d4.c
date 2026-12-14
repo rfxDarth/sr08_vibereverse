@@ -1,0 +1,37 @@
+/* Ghidra 12.1.4, Thumb-context analysis; SR16 payload SHA-256: 08debc19d28eb82bddfacd9aad1bbda7acb7ac846502d1fd30878b96498453b7. Not original source. */
+
+
+void FUN_100001d4(undefined4 *param_1,undefined4 *param_2,uint param_3)
+
+{
+  undefined1 *puVar1;
+  undefined1 *puVar2;
+  undefined4 uVar3;
+  bool bVar4;
+  
+  if (param_3 <= (uint)((int)param_1 - (int)param_2)) {
+    if ((((uint)param_1 | (uint)param_2) & 3) == 0) {
+      for (; 3 < param_3; param_3 = param_3 - 4) {
+        uVar3 = *param_2;
+        param_2 = param_2 + 1;
+        *param_1 = uVar3;
+        param_1 = param_1 + 1;
+      }
+    }
+    while (bVar4 = param_3 != 0, param_3 = param_3 - 1, bVar4) {
+      *(undefined1 *)param_1 = *(undefined1 *)param_2;
+      param_1 = (undefined4 *)((int)param_1 + 1);
+      param_2 = (undefined4 *)((int)param_2 + 1);
+    }
+    return;
+  }
+  puVar2 = (undefined1 *)((int)param_1 + param_3);
+  puVar1 = (undefined1 *)((int)param_2 + param_3);
+  while (bVar4 = param_3 != 0, param_3 = param_3 - 1, bVar4) {
+    puVar1 = puVar1 + -1;
+    puVar2 = puVar2 + -1;
+    *puVar2 = *puVar1;
+  }
+  return;
+}
+

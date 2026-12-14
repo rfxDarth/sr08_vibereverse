@@ -1,0 +1,51 @@
+.class public abstract Landroidx/health/platform/client/proto/w1;
+.super Ljava/lang/Object;
+.source "SourceFile"
+
+
+# static fields
+.field public static final a:Landroidx/health/platform/client/proto/v1;
+
+.field public static final b:Landroidx/health/platform/client/proto/v1;
+
+
+# direct methods
+.method static constructor <clinit>()V
+    .locals 2
+
+    sget-object v0, Landroidx/health/platform/client/proto/t2;->c:Landroidx/health/platform/client/proto/t2;
+
+    const/4 v0, 0x0
+
+    :try_start_0
+    const-string v1, "androidx.health.platform.client.proto.ListFieldSchemaFull"
+
+    invoke-static {v1}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
+
+    move-result-object v1
+
+    invoke-virtual {v1, v0}, Ljava/lang/Class;->getDeclaredConstructor([Ljava/lang/Class;)Ljava/lang/reflect/Constructor;
+
+    move-result-object v1
+
+    invoke-virtual {v1, v0}, Ljava/lang/reflect/Constructor;->newInstance([Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v1
+
+    check-cast v1, Landroidx/health/platform/client/proto/v1;
+    :try_end_0
+    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+
+    move-object v0, v1
+
+    :catch_0
+    sput-object v0, Landroidx/health/platform/client/proto/w1;->a:Landroidx/health/platform/client/proto/v1;
+
+    new-instance v0, Landroidx/health/platform/client/proto/v1;
+
+    invoke-direct {v0}, Ljava/lang/Object;-><init>()V
+
+    sput-object v0, Landroidx/health/platform/client/proto/w1;->b:Landroidx/health/platform/client/proto/v1;
+
+    return-void
+.end method

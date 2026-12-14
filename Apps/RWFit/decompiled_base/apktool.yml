@@ -1,0 +1,219 @@
+!!brut.androlib.meta.MetaInfo
+apkFileName: com.rw.revivalfit.apk
+compressionType: false
+doNotCompress:
+- resources.arsc
+- META-INF/androidx.activity_activity.version
+- META-INF/androidx.annotation_annotation-experimental.version
+- META-INF/androidx.appcompat_appcompat-resources.version
+- META-INF/androidx.appcompat_appcompat.version
+- META-INF/androidx.arch.core_core-runtime.version
+- META-INF/androidx.camera_camera-camera2.version
+- META-INF/androidx.camera_camera-core.version
+- META-INF/androidx.camera_camera-lifecycle.version
+- META-INF/androidx.camera_camera-video.version
+- META-INF/androidx.camera_camera-view.version
+- META-INF/androidx.cardview_cardview.version
+- META-INF/androidx.coordinatorlayout_coordinatorlayout.version
+- META-INF/androidx.core_core-ktx.version
+- META-INF/androidx.core_core.version
+- META-INF/androidx.cursoradapter_cursoradapter.version
+- META-INF/androidx.customview_customview.version
+- META-INF/androidx.databinding_library.version
+- META-INF/androidx.databinding_viewbinding.version
+- META-INF/androidx.documentfile_documentfile.version
+- META-INF/androidx.drawerlayout_drawerlayout.version
+- META-INF/androidx.dynamicanimation_dynamicanimation.version
+- META-INF/androidx.emoji2_emoji2-views-helper.version
+- META-INF/androidx.emoji2_emoji2.version
+- META-INF/androidx.exifinterface_exifinterface.version
+- META-INF/androidx.fragment_fragment.version
+- META-INF/androidx.health.connect_connect-client.version
+- META-INF/androidx.interpolator_interpolator.version
+- META-INF/androidx.legacy_legacy-support-core-utils.version
+- META-INF/androidx.lifecycle_lifecycle-extensions.version
+- META-INF/androidx.lifecycle_lifecycle-livedata-core.version
+- META-INF/androidx.lifecycle_lifecycle-livedata.version
+- META-INF/androidx.lifecycle_lifecycle-process.version
+- META-INF/androidx.lifecycle_lifecycle-runtime.version
+- META-INF/androidx.lifecycle_lifecycle-service.version
+- META-INF/androidx.lifecycle_lifecycle-viewmodel-savedstate.version
+- META-INF/androidx.lifecycle_lifecycle-viewmodel.version
+- META-INF/androidx.loader_loader.version
+- META-INF/androidx.localbroadcastmanager_localbroadcastmanager.version
+- META-INF/androidx.media_media.version
+- META-INF/androidx.paging_paging-runtime-ktx.version
+- META-INF/androidx.paging_paging-runtime.version
+- META-INF/androidx.print_print.version
+- META-INF/androidx.recyclerview_recyclerview.version
+- META-INF/androidx.room_room-runtime.version
+- META-INF/androidx.savedstate_savedstate.version
+- META-INF/androidx.sqlite_sqlite-framework.version
+- META-INF/androidx.sqlite_sqlite.version
+- META-INF/androidx.startup_startup-runtime.version
+- META-INF/androidx.swiperefreshlayout_swiperefreshlayout.version
+- META-INF/androidx.tracing_tracing-ktx.version
+- META-INF/androidx.tracing_tracing.version
+- META-INF/androidx.transition_transition.version
+- META-INF/androidx.vectordrawable_vectordrawable-animated.version
+- META-INF/androidx.vectordrawable_vectordrawable.version
+- META-INF/androidx.versionedparcelable_versionedparcelable.version
+- META-INF/androidx.viewpager2_viewpager2.version
+- META-INF/androidx.viewpager_viewpager.version
+- META-INF/androidx.work_work-runtime-ktx.version
+- META-INF/androidx.work_work-runtime.version
+- META-INF/com.google.android.material_material.version
+- META-INF/kotlinx_coroutines_android.version
+- META-INF/kotlinx_coroutines_core.version
+- META-INF/kotlinx_coroutines_guava.version
+- META-INF/version-control-info.textproto
+- META-INF/services/com.fasterxml.jackson.core.ObjectCodec
+- META-INF/services/com.fasterxml.jackson.databind.Module
+- META-INF/services/io.micrometer.context.ContextAccessor
+- META-INF/services/lk.s
+- META-INF/services/mk.a
+- META-INF/services/reactor.blockhound.integration.BlockHoundIntegration
+- png
+- assets/ap.data
+- assets/ap1.data
+- assets/ap1_en.data
+- assets/ap_en.data
+- assets/ae/res.ck
+- assets/dexopt/baseline.prof
+- assets/dexopt/baseline.profm
+- assets/map_assets/config_1_25_1767863256.data
+- assets/map_assets/config_2_25_1767863256.data
+- assets/map_assets/icons_30000_25_1766387757.data
+- assets/map_assets/icons_30001_25_1768988946.data
+- assets/map_assets/icons_41_25_1769154472.data
+- assets/map_assets/icons_5_25_1769154448.data
+- assets/map_assets/laneprofile_1_25_1766387758.data
+- assets/map_assets/laneprofile_low_1_25_1766387758.data
+- assets/map_assets/laneprofile_mid_1_25_1766387758.data
+- assets/map_assets/laneprofile_travel_1_25_1768296409.data
+- assets/map_assets/lottie.zip
+- assets/map_assets/mapfeatureprofile_1_25_1769154413.data
+- assets/map_assets/mapprofile_1_25_1766387758.data
+- assets/map_assets/mapprofile_2_25_1766387758.data
+- assets/map_assets/style_X_MainPub_Pub_D_sl_25_1769154450.data
+- assets/map_assets/style_X_MainPub_Pub_N_sl_25_1769154453.data
+- assets/map_assets/style_X_MainStd_Std_D_sh_25_1769154441.data
+- assets/map_assets/style_X_MainStd_Std_D_sh_l_25_1769154441.data
+- assets/map_assets/style_X_MainStd_Std_D_sh_m_25_1769154441.data
+- assets/map_assets/style_X_MainStd_Std_D_sl_25_1769154445.data
+- assets/map_assets/style_X_MainStd_Std_N_sh_25_1769154441.data
+- assets/map_assets/style_X_MainStd_Std_N_sh_l_25_1769154441.data
+- assets/map_assets/style_X_MainStd_Std_N_sh_m_25_1769154441.data
+- assets/map_assets/style_X_MainStd_Std_N_sl_25_1769154445.data
+- assets/map_assets/style_m31_s28_Uni_S_sl_25_1769154444.data
+- assets/map_assets/style_m32_s30_Uni_S_sl_25_1769154444.data
+- assets/map_assets/style_m52_s53_Uni_S_s_25_1769154448.data
+- assets/map_assets/style_m54_s55_Uni_S_s_25_1769154448.data
+- assets/map_assets/VM3DRes/icons_40_25_1736924274.data
+- assets/map_assets/VM3DRes/icons_42_25_1617197042.data
+- assets/mlkit_barcode_models/barcode_ssd_mobilenet_v1_dmp25_quant.tflite
+- assets/mlkit_barcode_models/oned_auto_regressor_mobile.tflite
+- assets/mlkit_barcode_models/oned_feature_extractor_mobile.tflite
+- webp
+- jpg
+- mp3
+- mp4
+isFrameworkApk: false
+packageInfo:
+  forcedPackageId: '127'
+  renameManifestPackage: null
+sdkInfo:
+  minSdkVersion: '26'
+  targetSdkVersion: '36'
+sharedLibrary: false
+sparseResources: false
+unknownFiles:
+  DebugProbesKt.bin: '8'
+  azure-core.properties: '0'
+  barcode-scanning-common.properties: '8'
+  barcode-scanning.properties: '8'
+  common.properties: '8'
+  firebase-annotations.properties: '8'
+  firebase-components.properties: '8'
+  firebase-encoders-json.properties: '8'
+  firebase-encoders.properties: '8'
+  image.properties: '8'
+  kotlin-tooling-metadata.json: '8'
+  play-services-base.properties: '8'
+  play-services-basement.properties: '8'
+  play-services-mlkit-barcode-scanning.properties: '8'
+  play-services-tasks.properties: '8'
+  transport-api.properties: '8'
+  transport-backend-cct.properties: '8'
+  transport-runtime.properties: '8'
+  vision-common.properties: '8'
+  vision-interfaces.properties: '8'
+  stamp-cert-sha256: '8'
+  google/api/annotations.proto: '8'
+  google/api/auth.proto: '8'
+  google/api/backend.proto: '8'
+  google/api/billing.proto: '8'
+  google/api/client.proto: '8'
+  google/api/config_change.proto: '8'
+  google/api/consumer.proto: '8'
+  google/api/context.proto: '8'
+  google/api/control.proto: '8'
+  google/api/distribution.proto: '8'
+  google/api/documentation.proto: '8'
+  google/api/endpoint.proto: '8'
+  google/api/field_behavior.proto: '8'
+  google/api/http.proto: '8'
+  google/api/httpbody.proto: '8'
+  google/api/label.proto: '8'
+  google/api/launch_stage.proto: '8'
+  google/api/log.proto: '8'
+  google/api/logging.proto: '8'
+  google/api/metric.proto: '8'
+  google/api/monitored_resource.proto: '8'
+  google/api/monitoring.proto: '8'
+  google/api/quota.proto: '8'
+  google/api/resource.proto: '8'
+  google/api/service.proto: '8'
+  google/api/source_info.proto: '8'
+  google/api/system_parameter.proto: '8'
+  google/api/usage.proto: '8'
+  google/cloud/audit/audit_log.proto: '8'
+  google/geo/type/viewport.proto: '8'
+  google/logging/type/http_request.proto: '8'
+  google/logging/type/log_severity.proto: '8'
+  google/longrunning/operations.proto: '8'
+  google/protobuf/any.proto: '8'
+  google/protobuf/api.proto: '8'
+  google/protobuf/descriptor.proto: '8'
+  google/protobuf/duration.proto: '8'
+  google/protobuf/empty.proto: '8'
+  google/protobuf/field_mask.proto: '8'
+  google/protobuf/source_context.proto: '8'
+  google/protobuf/struct.proto: '8'
+  google/protobuf/timestamp.proto: '8'
+  google/protobuf/type.proto: '8'
+  google/protobuf/wrappers.proto: '8'
+  google/rpc/code.proto: '8'
+  google/rpc/error_details.proto: '8'
+  google/rpc/status.proto: '8'
+  google/rpc/context/attribute_context.proto: '8'
+  google/type/calendar_period.proto: '8'
+  google/type/color.proto: '8'
+  google/type/date.proto: '8'
+  google/type/datetime.proto: '8'
+  google/type/dayofweek.proto: '8'
+  google/type/expr.proto: '8'
+  google/type/fraction.proto: '8'
+  google/type/latlng.proto: '8'
+  google/type/money.proto: '8'
+  google/type/postal_address.proto: '8'
+  google/type/quaternion.proto: '8'
+  google/type/timeofday.proto: '8'
+usesFramework:
+  ids:
+  - 1
+  tag: null
+version: 2.7.0-dirty
+versionInfo:
+  versionCode: '84'
+  versionName: 6.2.8

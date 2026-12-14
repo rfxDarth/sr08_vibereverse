@@ -1,0 +1,49 @@
+.class final Landroidx/health/connect/client/units/Length$Type$FEET;
+.super Landroidx/health/connect/client/units/Length$Type;
+.source "SourceFile"
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Landroidx/health/connect/client/units/Length$Type;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x19
+    name = "FEET"
+.end annotation
+
+
+# instance fields
+.field private final metersPerUnit:D
+
+
+# direct methods
+.method public constructor <init>(Ljava/lang/String;I)V
+    .locals 1
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()V"
+        }
+    .end annotation
+
+    const/4 v0, 0x0
+
+    invoke-direct {p0, p1, p2, v0}, Landroidx/health/connect/client/units/Length$Type;-><init>(Ljava/lang/String;ILkotlin/jvm/internal/c;)V
+
+    const-wide p1, 0x3fd381d7dbf487fdL    # 0.3048
+
+    iput-wide p1, p0, Landroidx/health/connect/client/units/Length$Type$FEET;->metersPerUnit:D
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public getMetersPerUnit()D
+    .locals 2
+
+    iget-wide v0, p0, Landroidx/health/connect/client/units/Length$Type$FEET;->metersPerUnit:D
+
+    return-wide v0
+.end method

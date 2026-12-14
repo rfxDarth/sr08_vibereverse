@@ -1,0 +1,2743 @@
+{
+  "format": 2,
+  "function_aliases": {
+    "advance_buffer_cursor_and_publish_record": 133956860,
+    "decode_packet_into_output_record": 133956718,
+    "dispatch_radio_state_action": 133990072,
+    "encode_record_with_schema": 133959192,
+    "erase_flash_range": 133971600,
+    "process_indexed_payload_state": 133960184
+  },
+  "image_base": 133955584,
+  "image_size": 67136,
+  "rom_symbols": {
+    "DCoffsetCalibration": 133179840,
+    "PK_PointMult": 133179656,
+    "PllLF_IFF_MIX_CapCalibration": 133179852,
+    "__ARM_common_switch8": 133292372,
+    "__aeabi_idiv": 133292004,
+    "__aeabi_llsl": 133292340,
+    "__aeabi_lmul": 133292044,
+    "__aeabi_memclr": 133292254,
+    "__aeabi_memcpy": 133292204,
+    "__aeabi_uidiv": 133291960,
+    "attm_svc_create_db": 133236214,
+    "attmdb_add_service": 133234310,
+    "attmdb_att_get_permission": 133235826,
+    "attmdb_att_set_value": 133234746,
+    "attmdb_get_attribute": 133234534,
+    "attmdb_get_service": 133234472,
+    "attmdb_get_uuid": 133235020,
+    "attmdb_get_value": 133235234,
+    "attmdb_reserve_handle_range": 133236484,
+    "atts_allocate_pdu": 133241174,
+    "atts_send_pdu": 133241208,
+    "ba431_get_rand": 133179816,
+    "ble_init": 133178036,
+    "ble_regs_pop": 133178238,
+    "ble_regs_push": 133178150,
+    "co_buf_rx_buffer_get": 133180128,
+    "co_buf_rx_free": 133180102,
+    "co_list_extract": 133180420,
+    "co_list_init": 133180180,
+    "co_list_pop_front": 133180196,
+    "co_list_push_back": 133180252,
+    "dia_rand": 133179766,
+    "dia_srand": 133179778,
+    "ea_finetimer_isr": 133221702,
+    "ea_interval_create": 133221640,
+    "ea_interval_insert": 133221662,
+    "ea_sleep_check": 133222388,
+    "ea_sw_isr": 133221912,
+    "ea_time_get_halfslot_rounded": 133220850,
+    "gapc_get_conhdl": 133254272,
+    "gapc_get_role": 133254296,
+    "gapc_lecnx_check_rx": 133255058,
+    "gapc_search_lecb_channel": 133254928,
+    "gapm_basic_hci_cmd_send": 133268054,
+    "gapm_get_bdaddr": 133268972,
+    "gapm_send_error_evt": 133262128,
+    "gattc_get_mtu": 133241658,
+    "gattc_set_mtu": 133241670,
+    "gattm_get_max_mtu": 133246196,
+    "hci_send_2_host": 133229328,
+    "ke_free": 133282442,
+    "ke_malloc": 133282196,
+    "ke_msg_alloc": 133282736,
+    "ke_msg_forward": 133282844,
+    "ke_msg_free": 133282870,
+    "ke_msg_send": 133282786,
+    "ke_msg_send_basic": 133282830,
+    "ke_sleep_check": 133281614,
+    "ke_state_get": 133283610,
+    "ke_state_set": 133283510,
+    "ke_task_create": 133283410,
+    "ke_task_msg_flush": 133283648,
+    "ke_timer_clear": 133284072,
+    "ke_timer_set": 133283924,
+    "ke_timer_sleep_check": 133284196,
+    "l2c_process_sdu": 133179574,
+    "l2c_send_lecb_message": 133179564,
+    "l2cc_detect_dest": 133271042,
+    "l2cc_pdu_recv_ind_handler_func": 133256874,
+    "l2cc_pdu_unpack": 133179540,
+    "llc_common_enc_change_evt_send": 133182290,
+    "llc_common_enc_key_ref_comp_evt_send": 133182262,
+    "llc_length_ind": 133185134,
+    "llc_length_rsp_pdu_send": 133185000,
+    "llc_map_update_ind": 133182596,
+    "llc_start": 133181556,
+    "llc_util_dicon_procedure": 133194740,
+    "llc_util_get_free_conhdl": 133194692,
+    "llc_util_update_channel_map": 133194858,
+    "lld_ch_map_ind": 133199006,
+    "lld_crypt_isr": 133199038,
+    "lld_evt_channel_next": 133201096,
+    "lld_evt_elt_delete": 133200774,
+    "lld_evt_end_isr": 133205074,
+    "lld_evt_rx_isr": 133205202,
+    "lld_evt_schedule_next": 133202732,
+    "lld_evt_timer_isr": 133205064,
+    "lld_get_mode": 133198586,
+    "lld_move_to_slave": 133198622,
+    "lld_sleep_enter": 133205918,
+    "llm_create_p256_key": 133179676,
+    "llm_p256_start": 133179666,
+    "llm_p256_start_func": 133214954,
+    "llm_util_bd_addr_in_wl": 133219332,
+    "llm_util_bl_add": 133219738,
+    "llm_util_bl_check": 133219672,
+    "llm_util_check_evt_mask": 133219576,
+    "llm_util_rl_check": 133219904,
+    "llm_util_rl_peer_find": 133220122,
+    "llm_util_rl_peer_resolv": 133220166,
+    "llm_wl_from_rl_restore": 133206954,
+    "llm_wlpriv_addr_set": 133215124,
+    "llm_wlpub_addr_set": 133215080,
+    "memcmp": 133292276,
+    "modulationGainCalibration": 133179828,
+    "platform_reset": 133179364,
+    "prf_get_task_from_id": 133179454,
+    "rand": 133292168,
+    "rf_reinit": 133179064,
+    "rwble_hl_reset": 133284490,
+    "rwip_prevent_sleep_clear": 133285046,
+    "rwip_schedule": 133284826,
+    "rwip_wakeup": 133285024,
+    "rwip_wakeup_delay_set": 133285108,
+    "rwip_wakeup_end": 133285080,
+    "smpc_dhkey_calc_start": 133281202,
+    "smpc_generate_e1": 133249394,
+    "smpc_generate_f4": 133251676,
+    "smpc_generate_f5": 133252122,
+    "smpc_generate_g2": 133251952,
+    "smpc_pairing_end": 133249948,
+    "smpc_pdu_recv": 133179082,
+    "smpc_pdu_send": 133250248,
+    "smpm_ecdh_key_create": 133179888,
+    "srand": 133292186,
+    "uECC_point_mult": 133291748,
+    "uECC_secp256r1": 133287380,
+    "uECC_valid_public_key": 133289678
+  },
+  "sources": [
+    {
+      "address": 133955964,
+      "kind": "direct",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/decompiled_sources/SVC_Handler.c",
+      "symbol": "SVC_Handler"
+    },
+    {
+      "address": 133955966,
+      "kind": "direct",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/decompiled_sources/PendSV_Handler.c",
+      "symbol": "PendSV_Handler"
+    },
+    {
+      "address": 133955968,
+      "kind": "direct",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/decompiled_sources/SysTick_Handler.c",
+      "symbol": "SysTick_Handler"
+    },
+    {
+      "address": 133955970,
+      "kind": "direct",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/decompiled_sources/Default_Handler.c",
+      "symbol": "Default_Handler"
+    },
+    {
+      "address": 133956698,
+      "kind": "direct",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/decompiled_sources/PATCHED_llc_util_gen_skdx.c",
+      "symbol": "PATCHED_llc_util_gen_skdx"
+    },
+    {
+      "address": 133961414,
+      "kind": "direct",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/decompiled_sources/patch_global_vars_init.c",
+      "symbol": "patch_global_vars_init"
+    },
+    {
+      "address": 133961972,
+      "kind": "direct",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/decompiled_sources/nul_terminated_string_length.c",
+      "symbol": "nul_terminated_string_length"
+    },
+    {
+      "address": 133962544,
+      "kind": "direct",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/decompiled_sources/convert_unsigned_integer_to_float_bits.c",
+      "symbol": "convert_unsigned_integer_to_float_bits"
+    },
+    {
+      "address": 133962632,
+      "kind": "direct",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/decompiled_sources/round_v204_float_value_from_status.c",
+      "symbol": "round_v204_float_value_from_status"
+    },
+    {
+      "address": 133962972,
+      "kind": "direct",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/decompiled_sources/GPIO0_Handler.c",
+      "symbol": "GPIO0_Handler"
+    },
+    {
+      "address": 133962982,
+      "kind": "direct",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/decompiled_sources/GPIO1_Handler.c",
+      "symbol": "GPIO1_Handler"
+    },
+    {
+      "address": 133962992,
+      "kind": "direct",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/decompiled_sources/GPIO2_Handler.c",
+      "symbol": "GPIO2_Handler"
+    },
+    {
+      "address": 133963002,
+      "kind": "direct",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/decompiled_sources/GPIO3_Handler.c",
+      "symbol": "GPIO3_Handler"
+    },
+    {
+      "address": 133963012,
+      "kind": "direct",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/decompiled_sources/GPIO4_Handler.c",
+      "symbol": "GPIO4_Handler"
+    },
+    {
+      "address": 133963340,
+      "kind": "direct",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/decompiled_sources/RADIOCNTL_Handler.c",
+      "symbol": "RADIOCNTL_Handler"
+    },
+    {
+      "address": 133963688,
+      "kind": "direct",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/decompiled_sources/append_bounded_bytes_and_terminate.c",
+      "symbol": "append_bounded_bytes_and_terminate"
+    },
+    {
+      "address": 133964998,
+      "kind": "direct",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/decompiled_sources/search_queue_and_insert_limit_twenty.c",
+      "symbol": "search_queue_and_insert_limit_twenty"
+    },
+    {
+      "address": 133965008,
+      "kind": "direct",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/decompiled_sources/search_queue_and_insert_limit_one.c",
+      "symbol": "search_queue_and_insert_limit_one"
+    },
+    {
+      "address": 133967528,
+      "kind": "direct",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/decompiled_sources/enqueue_ring_record_if_space.c",
+      "symbol": "enqueue_ring_record_if_space"
+    },
+    {
+      "address": 133967574,
+      "kind": "direct",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/decompiled_sources/enqueue_ring_record_overwriting_oldest.c",
+      "symbol": "enqueue_ring_record_overwriting_oldest"
+    },
+    {
+      "address": 133967756,
+      "kind": "direct",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/decompiled_sources/advance_queue_tail_if_nonempty.c",
+      "symbol": "advance_queue_tail_if_nonempty"
+    },
+    {
+      "address": 133967780,
+      "kind": "direct",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/decompiled_sources/copy_ring_buffer_entry_if_index_available.c",
+      "symbol": "copy_ring_buffer_entry_if_index_available"
+    },
+    {
+      "address": 133967912,
+      "kind": "direct",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/decompiled_sources/app_custs1_process_handler.c",
+      "symbol": "app_custs1_process_handler"
+    },
+    {
+      "address": 133968372,
+      "kind": "direct",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/decompiled_sources/return_without_action_at_31f4.c",
+      "symbol": "return_without_action_at_31f4"
+    },
+    {
+      "address": 133971600,
+      "kind": "direct",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/decompiled_sources/erase_flash_range_status.c",
+      "symbol": "erase_flash_range_status"
+    },
+    {
+      "address": 133977748,
+      "kind": "direct",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/decompiled_sources/select_dispatch_operation_two.c",
+      "symbol": "select_dispatch_operation_two"
+    },
+    {
+      "address": 133978036,
+      "kind": "direct",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/decompiled_sources/return_without_action_at_57b4.c",
+      "symbol": "return_without_action_at_57b4"
+    },
+    {
+      "address": 133978732,
+      "kind": "c",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/decompiled_sources/custs1_profile.c",
+      "symbol": "custs1_get_att_handle"
+    },
+    {
+      "address": 133978760,
+      "kind": "c",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/decompiled_sources/custs1_profile.c",
+      "symbol": "custs1_get_att_idx"
+    },
+    {
+      "address": 133979728,
+      "kind": "direct",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/decompiled_sources/return_without_action_at_5e50.c",
+      "symbol": "return_without_action_at_5e50"
+    },
+    {
+      "address": 133979730,
+      "kind": "direct",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/decompiled_sources/return_without_action_at_5e52.c",
+      "symbol": "return_without_action_at_5e52"
+    },
+    {
+      "address": 133979944,
+      "kind": "direct",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/decompiled_sources/get_random_number.c",
+      "symbol": "get_random_number"
+    },
+    {
+      "address": 133979952,
+      "kind": "direct",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/decompiled_sources/seed_random_number_generator.c",
+      "symbol": "seed_random_number_generator"
+    },
+    {
+      "address": 133980004,
+      "kind": "direct",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/decompiled_sources/clear_mode_flags_0x0011.c",
+      "symbol": "clear_mode_flags_0x0011"
+    },
+    {
+      "address": 133980016,
+      "kind": "direct",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/decompiled_sources/clear_mode_flags_0x0022.c",
+      "symbol": "clear_mode_flags_0x0022"
+    },
+    {
+      "address": 133980028,
+      "kind": "direct",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/decompiled_sources/return_without_action_at_5f7c.c",
+      "symbol": "return_without_action_at_5f7c"
+    },
+    {
+      "address": 133980030,
+      "kind": "direct",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/decompiled_sources/return_without_action_at_5f7e.c",
+      "symbol": "return_without_action_at_5f7e"
+    },
+    {
+      "address": 133981500,
+      "kind": "direct",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/decompiled_sources/gapc_le_pkt_size_ind_handler.c",
+      "symbol": "gapc_le_pkt_size_ind_handler"
+    },
+    {
+      "address": 133981504,
+      "kind": "direct",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/decompiled_sources/gapc_param_update_req_ind_handler.c",
+      "symbol": "gapc_param_update_req_ind_handler"
+    },
+    {
+      "address": 133981536,
+      "kind": "direct",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/decompiled_sources/gapc_peer_features_ind_handler.c",
+      "symbol": "gapc_peer_features_ind_handler"
+    },
+    {
+      "address": 133981540,
+      "kind": "direct",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/decompiled_sources/gapc_security_ind_handler.c",
+      "symbol": "gapc_security_ind_handler"
+    },
+    {
+      "address": 133981640,
+      "kind": "direct",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/decompiled_sources/gapm_addr_solved_ind_handler.c",
+      "symbol": "gapm_addr_solved_ind_handler"
+    },
+    {
+      "address": 133981644,
+      "kind": "direct",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/decompiled_sources/gapm_adv_report_ind_handler.c",
+      "symbol": "gapm_adv_report_ind_handler"
+    },
+    {
+      "address": 133981944,
+      "kind": "direct",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/decompiled_sources/gapm_profile_added_ind_handler.c",
+      "symbol": "gapm_profile_added_ind_handler"
+    },
+    {
+      "address": 133981980,
+      "kind": "direct",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/decompiled_sources/gapm_ral_addr_ind_handler.c",
+      "symbol": "gapm_ral_addr_ind_handler"
+    },
+    {
+      "address": 133981984,
+      "kind": "direct",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/decompiled_sources/gapm_ral_size_ind_handler.c",
+      "symbol": "gapm_ral_size_ind_handler"
+    },
+    {
+      "address": 133982192,
+      "kind": "direct",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/decompiled_sources/custs1_gattc_cmp_evt_handler.c",
+      "symbol": "custs1_gattc_cmp_evt_handler"
+    },
+    {
+      "address": 133983216,
+      "kind": "direct",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/decompiled_sources/gattc_svc_changed_cfg_ind_handler.c",
+      "symbol": "gattc_svc_changed_cfg_ind_handler"
+    },
+    {
+      "address": 133985572,
+      "kind": "direct",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/decompiled_sources/hogpd_create.c",
+      "symbol": "hogpd_create"
+    },
+    {
+      "address": 133985574,
+      "kind": "direct",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/decompiled_sources/hogpd_destroy.c",
+      "symbol": "hogpd_destroy"
+    },
+    {
+      "address": 133989180,
+      "kind": "direct",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/decompiled_sources/read_callback_pair_for_mode_window_39_3a.c",
+      "symbol": "read_callback_pair_for_mode_window_39_3a"
+    },
+    {
+      "address": 133989740,
+      "kind": "direct",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/decompiled_sources/read_callback_pair_for_mode_window_42_43.c",
+      "symbol": "read_callback_pair_for_mode_window_42_43"
+    },
+    {
+      "address": 133990456,
+      "kind": "direct",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/decompiled_sources/write_two_bytes_from_packed_value.c",
+      "symbol": "write_two_bytes_from_packed_value"
+    },
+    {
+      "address": 133990996,
+      "kind": "direct",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/decompiled_sources/i2c_write_register_table.c",
+      "symbol": "i2c_write_register_table"
+    },
+    {
+      "address": 133994432,
+      "kind": "direct",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/decompiled_sources/switch_display_state_to_one.c",
+      "symbol": "switch_display_state_to_one"
+    },
+    {
+      "address": 133994442,
+      "kind": "direct",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/decompiled_sources/select_operation_four_and_reset_state.c",
+      "symbol": "select_operation_four_and_reset_state"
+    },
+    {
+      "address": 133998492,
+      "kind": "direct",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/decompiled_sources/nvds_del_func.c",
+      "symbol": "nvds_del_func"
+    },
+    {
+      "address": 133998660,
+      "kind": "direct",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/decompiled_sources/nvds_init_func.c",
+      "symbol": "nvds_init_func"
+    },
+    {
+      "address": 133998664,
+      "kind": "direct",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/decompiled_sources/nvds_put_func.c",
+      "symbol": "nvds_put_func"
+    },
+    {
+      "address": 134000504,
+      "kind": "direct",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/decompiled_sources/build_mode_status_record_operation_zero.c",
+      "symbol": "build_mode_status_record_operation_zero"
+    },
+    {
+      "address": 134002728,
+      "kind": "direct",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/decompiled_sources/rf_force_agc_enable.c",
+      "symbol": "rf_force_agc_enable"
+    },
+    {
+      "address": 134002896,
+      "kind": "direct",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/decompiled_sources/rf_reg_rd.c",
+      "symbol": "rf_reg_rd"
+    },
+    {
+      "address": 134002900,
+      "kind": "direct",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/decompiled_sources/rf_reg_wr.c",
+      "symbol": "rf_reg_wr"
+    },
+    {
+      "address": 134003040,
+      "kind": "direct",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/decompiled_sources/rf_reset.c",
+      "symbol": "rf_reset"
+    },
+    {
+      "address": 134003042,
+      "kind": "direct",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/decompiled_sources/rf_rssi_convert.c",
+      "symbol": "rf_rssi_convert"
+    },
+    {
+      "address": 134003068,
+      "kind": "direct",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/decompiled_sources/rf_txpwr_dbm_get.c",
+      "symbol": "rf_txpwr_dbm_get"
+    },
+    {
+      "address": 134003324,
+      "kind": "direct",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/decompiled_sources/read_current_record_value_byte.c",
+      "symbol": "read_current_record_value_byte"
+    },
+    {
+      "address": 134003408,
+      "kind": "direct",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/decompiled_sources/spi_flash_is_busy.c",
+      "symbol": "spi_flash_is_busy"
+    },
+    {
+      "address": 134003426,
+      "kind": "direct",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/decompiled_sources/initialize_shared_state_when_status_clear.c",
+      "symbol": "initialize_shared_state_when_status_clear"
+    },
+    {
+      "address": 134003452,
+      "kind": "direct",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/decompiled_sources/spi_flash_read_status_reg.c",
+      "symbol": "spi_flash_read_status_reg"
+    },
+    {
+      "address": 134003752,
+      "kind": "direct",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/decompiled_sources/return_without_action_at_bc28.c",
+      "symbol": "return_without_action_at_bc28"
+    },
+    {
+      "address": 134003754,
+      "kind": "direct",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/decompiled_sources/release_and_clear_secondary_handle.c",
+      "symbol": "release_and_clear_secondary_handle"
+    },
+    {
+      "address": 134003770,
+      "kind": "direct",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/decompiled_sources/suotar_gpio_map_ind_handler.c",
+      "symbol": "suotar_gpio_map_ind_handler"
+    },
+    {
+      "address": 134005908,
+      "kind": "direct",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/decompiled_sources/read_record_flag_bit_zero.c",
+      "symbol": "read_record_flag_bit_zero"
+    },
+    {
+      "address": 134005932,
+      "kind": "direct",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/decompiled_sources/timer_canceled_handler.c",
+      "symbol": "timer_canceled_handler"
+    },
+    {
+      "address": 134005934,
+      "kind": "direct",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/decompiled_sources/timer_modified_handler.c",
+      "symbol": "timer_modified_handler"
+    },
+    {
+      "address": 134009018,
+      "kind": "direct",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/decompiled_sources/zero_word_buffer_by_byte_count.c",
+      "symbol": "zero_word_buffer_by_byte_count"
+    },
+    {
+      "address": 134011280,
+      "kind": "direct",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/decompiled_sources/reinit_sensor_controller_state.c",
+      "symbol": "reinit_sensor_controller_state"
+    },
+    {
+      "address": 134016580,
+      "kind": "direct",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/decompiled_sources/reinit_measurement_algorithm_state.c",
+      "symbol": "reinit_measurement_algorithm_state"
+    },
+    {
+      "address": 133962764,
+      "kind": "literal_scan_function",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/literal_scan_functions/write_one_to_peripheral_status_register.c",
+      "symbol": "write_one_to_peripheral_status_register"
+    },
+    {
+      "address": 133963144,
+      "kind": "literal_scan_function",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/literal_scan_functions/HardFault_HandlerC.c",
+      "symbol": "HardFault_HandlerC"
+    },
+    {
+      "address": 133963256,
+      "kind": "literal_scan_function",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/literal_scan_functions/NMI_HandlerC.c",
+      "symbol": "NMI_HandlerC"
+    },
+    {
+      "address": 133963344,
+      "kind": "literal_scan_function",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/literal_scan_functions/i2c_eeprom_initialize.c",
+      "symbol": "i2c_eeprom_initialize"
+    },
+    {
+      "address": 133963496,
+      "kind": "literal_scan_function",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/literal_scan_functions/wait_i2c_rx_fifo_or_timeout.c",
+      "symbol": "wait_i2c_rx_fifo_or_timeout"
+    },
+    {
+      "address": 133963552,
+      "kind": "literal_scan_function",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/literal_scan_functions/i2c_wait_tx_fifo_not_full.c",
+      "symbol": "i2c_wait_tx_fifo_not_full"
+    },
+    {
+      "address": 133967488,
+      "kind": "literal_scan_function",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/literal_scan_functions/conditionally_initialize_peripheral_and_schedule_service.c",
+      "symbol": "conditionally_initialize_peripheral_and_schedule_service"
+    },
+    {
+      "address": 133972240,
+      "kind": "literal_scan_function",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/literal_scan_functions/app_suotar_create_db.c",
+      "symbol": "app_suotar_create_db"
+    },
+    {
+      "address": 133977708,
+      "kind": "literal_scan_function",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/literal_scan_functions/calibrate_rcx20.c",
+      "symbol": "calibrate_rcx20"
+    },
+    {
+      "address": 133985032,
+      "kind": "literal_scan_function",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/literal_scan_functions/get_rc16m_count.c",
+      "symbol": "get_rc16m_count"
+    },
+    {
+      "address": 133988184,
+      "kind": "literal_scan_function",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/literal_scan_functions/restore_radio_profile_before_command.c",
+      "symbol": "restore_radio_profile_before_command"
+    },
+    {
+      "address": 133988200,
+      "kind": "literal_scan_function",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/literal_scan_functions/read_device_bytes_into_buffer.c",
+      "symbol": "read_device_bytes_into_buffer"
+    },
+    {
+      "address": 133989024,
+      "kind": "literal_scan_function",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/literal_scan_functions/configure_radio_state_from_profile.c",
+      "symbol": "configure_radio_state_from_profile"
+    },
+    {
+      "address": 133990480,
+      "kind": "literal_scan_function",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/literal_scan_functions/send_device_command_pair.c",
+      "symbol": "send_device_command_pair"
+    },
+    {
+      "address": 133991524,
+      "kind": "literal_scan_function",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/literal_scan_functions/disable_interrupt_mask_0x8000_and_publish_control_state.c",
+      "symbol": "disable_interrupt_mask_0x8000_and_publish_control_state"
+    },
+    {
+      "address": 133994544,
+      "kind": "literal_scan_function",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/literal_scan_functions/lld_sleep_init_func.c",
+      "symbol": "lld_sleep_init_func"
+    },
+    {
+      "address": 134000480,
+      "kind": "literal_scan_function",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/literal_scan_functions/platform_reset_func.c",
+      "symbol": "platform_reset_func"
+    },
+    {
+      "address": 134002980,
+      "kind": "literal_scan_function",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/literal_scan_functions/configure_ring_s_display_sensor_control_registers.c",
+      "symbol": "configure_ring_s_display_sensor_control_registers"
+    },
+    {
+      "address": 134003052,
+      "kind": "literal_scan_function",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/literal_scan_functions/rf_sleep.c",
+      "symbol": "rf_sleep"
+    },
+    {
+      "address": 134003564,
+      "kind": "literal_scan_function",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/literal_scan_functions/spi_set_bitmode.c",
+      "symbol": "spi_set_bitmode"
+    },
+    {
+      "address": 134005708,
+      "kind": "literal_scan_function",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/literal_scan_functions/suotar_send_mem_info_update_req.c",
+      "symbol": "suotar_send_mem_info_update_req"
+    },
+    {
+      "address": 134005744,
+      "kind": "literal_scan_function",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/literal_scan_functions/suotar_send_status_update_req.c",
+      "symbol": "suotar_send_status_update_req"
+    },
+    {
+      "address": 134006056,
+      "kind": "literal_scan_function",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/literal_scan_functions/uart_rx_isr.c",
+      "symbol": "uart_rx_isr"
+    },
+    {
+      "address": 134017308,
+      "kind": "literal_scan_function",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/literal_scan_functions/SystemInit.c",
+      "symbol": "SystemInit"
+    },
+    {
+      "address": 133999180,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/write_display_values_53_65_at_selected_offset.c",
+      "symbol": "write_display_values_53_65_at_selected_offset"
+    },
+    {
+      "address": 133968804,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/app_easy_security_encrypt_cfm.c",
+      "symbol": "app_easy_security_encrypt_cfm"
+    },
+    {
+      "address": 133977244,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/switch_to_display_state_1b_when_word_44_is_100.c",
+      "symbol": "switch_to_display_state_1b_when_word_44_is_100"
+    },
+    {
+      "address": 133994456,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/switch_to_display_state_four_if_flag_clear.c",
+      "symbol": "switch_to_display_state_four_if_flag_clear"
+    },
+    {
+      "address": 133994624,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/lld_sleep_us_2_lpcycles_rcx_func.c",
+      "symbol": "lld_sleep_us_2_lpcycles_rcx_func"
+    },
+    {
+      "address": 134008632,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/write_indexed_timing_record.c",
+      "symbol": "write_indexed_timing_record"
+    },
+    {
+      "address": 133978120,
+      "kind": "c",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/decompiled_sources/custs1_profile.c",
+      "symbol": "custs1_att_info_rsp_handler"
+    },
+    {
+      "address": 133963520,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/i2c_wait_tx_fifo_empty.c",
+      "symbol": "i2c_wait_tx_fifo_empty"
+    },
+    {
+      "address": 133963536,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/i2c_wait_master_idle.c",
+      "symbol": "i2c_wait_master_idle"
+    },
+    {
+      "address": 133963988,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/adv_data_update_timer_cb.c",
+      "symbol": "adv_data_update_timer_cb"
+    },
+    {
+      "address": 133970752,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/switch_to_display_state_zero_if_fourteen.c",
+      "symbol": "switch_to_display_state_zero_if_fourteen"
+    },
+    {
+      "address": 133980032,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/log_message_with_code_17_and_enqueue_operation_one.c",
+      "symbol": "log_message_with_code_17_and_enqueue_operation_one"
+    },
+    {
+      "address": 133967860,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/app_custs1_create_db.c",
+      "symbol": "app_custs1_create_db"
+    },
+    {
+      "address": 134011040,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/clear_state_counter_at_offset_four.c",
+      "symbol": "clear_state_counter_at_offset_four"
+    },
+    {
+      "address": 134015940,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/clear_state_word_at_offset_1c.c",
+      "symbol": "clear_state_word_at_offset_1c"
+    },
+    {
+      "address": 133994412,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/switch_to_display_state_three_if_flag_clear.c",
+      "symbol": "switch_to_display_state_three_if_flag_clear"
+    },
+    {
+      "address": 133963360,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/process_radio_state_if_active.c",
+      "symbol": "process_radio_state_if_active"
+    },
+    {
+      "address": 133967468,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/store_measurement_value_divided_by_1000.c",
+      "symbol": "store_measurement_value_divided_by_1000"
+    },
+    {
+      "address": 133967272,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/read_state_word_at_10_with_record_flag_clamp.c",
+      "symbol": "read_state_word_at_10_with_record_flag_clamp"
+    },
+    {
+      "address": 134007340,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/advance_state_cycle_and_dispatch_action.c",
+      "symbol": "advance_state_cycle_and_dispatch_action"
+    },
+    {
+      "address": 133998852,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/write_literal_halfword_to_shared_state_offset_0x40.c",
+      "symbol": "write_literal_halfword_to_shared_state_offset_0x40"
+    },
+    {
+      "address": 133991200,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/set_shared_halfword_40_to_000b.c",
+      "symbol": "set_shared_halfword_40_to_000b"
+    },
+    {
+      "address": 133991240,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/set_shared_halfword_40_to_0005.c",
+      "symbol": "set_shared_halfword_40_to_0005"
+    },
+    {
+      "address": 133991252,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/set_shared_halfword_40_to_001e.c",
+      "symbol": "set_shared_halfword_40_to_001e"
+    },
+    {
+      "address": 133991264,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/set_shared_halfword_40_to_0006_at_8b60.c",
+      "symbol": "set_shared_halfword_40_to_0006_at_8b60"
+    },
+    {
+      "address": 133991304,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/set_shared_halfword_40_to_0005_at_8b88.c",
+      "symbol": "set_shared_halfword_40_to_0005_at_8b88"
+    },
+    {
+      "address": 133991316,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/set_shared_halfword_40_to_001e_at_8b94.c",
+      "symbol": "set_shared_halfword_40_to_001e_at_8b94"
+    },
+    {
+      "address": 133991328,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/set_shared_halfword_40_to_0006_at_8ba0.c",
+      "symbol": "set_shared_halfword_40_to_0006_at_8ba0"
+    },
+    {
+      "address": 133991340,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/set_shared_halfword_40_to_0002_at_8bac.c",
+      "symbol": "set_shared_halfword_40_to_0002_at_8bac"
+    },
+    {
+      "address": 133991352,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/set_shared_halfword_40_to_0006_at_8bb8.c",
+      "symbol": "set_shared_halfword_40_to_0006_at_8bb8"
+    },
+    {
+      "address": 133991364,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/set_shared_halfword_40_to_0002_at_8bc4.c",
+      "symbol": "set_shared_halfword_40_to_0002_at_8bc4"
+    },
+    {
+      "address": 133991376,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/set_shared_halfword_40_to_0002_at_8bd0.c",
+      "symbol": "set_shared_halfword_40_to_0002_at_8bd0"
+    },
+    {
+      "address": 133973056,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/get_ble_base_time_ms.c",
+      "symbol": "get_ble_base_time_ms"
+    },
+    {
+      "address": 133968832,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/app_easy_security_reject_encryption.c",
+      "symbol": "app_easy_security_reject_encryption"
+    },
+    {
+      "address": 133988376,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/configure_radio_profile_and_mark_state_ready.c",
+      "symbol": "configure_radio_profile_and_mark_state_ready"
+    },
+    {
+      "address": 133967440,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/replace_state_timer_with_600_delay.c",
+      "symbol": "replace_state_timer_with_600_delay"
+    },
+    {
+      "address": 133988356,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/clear_radio_flag_and_configure_state.c",
+      "symbol": "clear_radio_flag_and_configure_state"
+    },
+    {
+      "address": 133991212,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/dispatch_transition_0x10_when_control_0x01_clear_then_set_dash_state.c",
+      "symbol": "dispatch_transition_0x10_when_control_0x01_clear_then_set_dash_state"
+    },
+    {
+      "address": 133991276,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/dispatch_transition_0x20_when_control_0x02_clear_then_set_dash_state.c",
+      "symbol": "dispatch_transition_0x20_when_control_0x02_clear_then_set_dash_state"
+    },
+    {
+      "address": 133963728,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/adc_get_sample.c",
+      "symbol": "adc_get_sample"
+    },
+    {
+      "address": 133981248,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/gapc_encrypt_ind_handler.c",
+      "symbol": "gapc_encrypt_ind_handler"
+    },
+    {
+      "address": 134016732,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/write_shared_sensor_profile_fields.c",
+      "symbol": "write_shared_sensor_profile_fields"
+    },
+    {
+      "address": 133985008,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/copy_six_profile_bytes_from_offsets_two_to_seven.c",
+      "symbol": "copy_six_profile_bytes_from_offsets_two_to_seven"
+    },
+    {
+      "address": 133989764,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/ensure_radio_profile_then_exchange_word.c",
+      "symbol": "ensure_radio_profile_then_exchange_word"
+    },
+    {
+      "address": 133990044,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/initialize_radio_scan_and_mark_state_ready.c",
+      "symbol": "initialize_radio_scan_and_mark_state_ready"
+    },
+    {
+      "address": 133990016,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/ensure_radio_profile_then_scan_paired_bytes.c",
+      "symbol": "ensure_radio_profile_then_scan_paired_bytes"
+    },
+    {
+      "address": 133999824,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/write_shared_state_byte_44_and_word_40.c",
+      "symbol": "write_shared_state_byte_44_and_word_40"
+    },
+    {
+      "address": 133999800,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/write_shared_state_byte_45_and_word_40.c",
+      "symbol": "write_shared_state_byte_45_and_word_40"
+    },
+    {
+      "address": 134000516,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/set_state_flag_and_switch_to_twenty_two.c",
+      "symbol": "set_state_flag_and_switch_to_twenty_two"
+    },
+    {
+      "address": 134003676,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/switch_to_state_zero_unless_flag_is_one.c",
+      "symbol": "switch_to_state_zero_unless_flag_is_one"
+    },
+    {
+      "address": 133977920,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/crc32_update_one_byte.c",
+      "symbol": "crc32_update_one_byte"
+    },
+    {
+      "address": 133982076,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/hogpd_gattc_att_info_req_ind_handler.c",
+      "symbol": "hogpd_gattc_att_info_req_ind_handler"
+    },
+    {
+      "address": 134003352,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/spi_access.c",
+      "symbol": "spi_access"
+    },
+    {
+      "address": 133988244,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/probe_ppg_sensor_id.c",
+      "symbol": "probe_ppg_sensor_id"
+    },
+    {
+      "address": 133978040,
+      "kind": "c",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/decompiled_sources/custs1_profile.c",
+      "symbol": "custs1_att_get_value"
+    },
+    {
+      "address": 133981888,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/gapm_device_ready_ind_handler.c",
+      "symbol": "gapm_device_ready_ind_handler"
+    },
+    {
+      "address": 133990924,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/i2c_read_register_byte.c",
+      "symbol": "i2c_read_register_byte"
+    },
+    {
+      "address": 133976576,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/stage_and_program_flash_region_3c000.c",
+      "symbol": "stage_and_program_flash_region_3c000"
+    },
+    {
+      "address": 134005016,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/suotar_mem_info_update_req_handler.c",
+      "symbol": "suotar_mem_info_update_req_handler"
+    },
+    {
+      "address": 133970456,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/store_mode_flag_and_copy_configuration_word.c",
+      "symbol": "store_mode_flag_and_copy_configuration_word"
+    },
+    {
+      "address": 133968376,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/app_easy_gap_confirm.c",
+      "symbol": "app_easy_gap_confirm"
+    },
+    {
+      "address": 133977684,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/increment_character_by_ten_wrap_at_d.c",
+      "symbol": "increment_character_by_ten_wrap_at_d"
+    },
+    {
+      "address": 134007240,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/schedule_callback_in_slot_eleven.c",
+      "symbol": "schedule_callback_in_slot_eleven"
+    },
+    {
+      "address": 134007204,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/update_indexed_delay_entry_if_changed.c",
+      "symbol": "update_indexed_delay_entry_if_changed"
+    },
+    {
+      "address": 133977220,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/ba431_get_rand_func.c",
+      "symbol": "ba431_get_rand_func"
+    },
+    {
+      "address": 133955988,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/arch_asm_delay_us.c",
+      "symbol": "arch_asm_delay_us"
+    },
+    {
+      "address": 133998828,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/format_signed_state_byte_as_three_display_digits.c",
+      "symbol": "format_signed_state_byte_as_three_display_digits"
+    },
+    {
+      "address": 133999956,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/format_shared_value_and_set_flag_40.c",
+      "symbol": "format_shared_value_and_set_flag_40"
+    },
+    {
+      "address": 133999028,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/format_display_value_from_shared_offset_8.c",
+      "symbol": "format_display_value_from_shared_offset_8"
+    },
+    {
+      "address": 133999304,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/format_display_value_from_shared_offset_11.c",
+      "symbol": "format_display_value_from_shared_offset_11"
+    },
+    {
+      "address": 134003652,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/clear_shared_flag_and_switch_to_state_zero.c",
+      "symbol": "clear_shared_flag_and_switch_to_state_zero"
+    },
+    {
+      "address": 133968340,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/reset_transition_state_and_store_scaled_value.c",
+      "symbol": "reset_transition_state_and_store_scaled_value"
+    },
+    {
+      "address": 133962282,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/flip_sign_bit_and_tail_call_float_add.c",
+      "symbol": "flip_sign_bit_and_tail_call_float_add"
+    },
+    {
+      "address": 133963956,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/adc_usDelay.c",
+      "symbol": "adc_usDelay"
+    },
+    {
+      "address": 133962558,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/convert_float32_bits_to_unsigned_integer.c",
+      "symbol": "convert_float32_bits_to_unsigned_integer"
+    },
+    {
+      "address": 133962598,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/shift_unsigned_64_right.c",
+      "symbol": "shift_unsigned_64_right"
+    },
+    {
+      "address": 134016660,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/find_signed_byte_maximum_in_first_100.c",
+      "symbol": "find_signed_byte_maximum_in_first_100"
+    },
+    {
+      "address": 133967820,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/peek_ring_buffer_entry.c",
+      "symbol": "peek_ring_buffer_entry"
+    },
+    {
+      "address": 133969252,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/app_gap_process_handler.c",
+      "symbol": "app_gap_process_handler"
+    },
+    {
+      "address": 133971520,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/app_sec_process_handler.c",
+      "symbol": "app_sec_process_handler"
+    },
+    {
+      "address": 133972292,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/app_suotar_process_handler.c",
+      "symbol": "app_suotar_process_handler"
+    },
+    {
+      "address": 133971552,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/update_state_bits_and_publish_empty_status.c",
+      "symbol": "update_state_bits_and_publish_empty_status"
+    },
+    {
+      "address": 133979572,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/custs1_val_set_req_handler.c",
+      "symbol": "custs1_val_set_req_handler"
+    },
+    {
+      "address": 133957464,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/PATCHED_gapm_get_ad_type_flag.c",
+      "symbol": "PATCHED_gapm_get_ad_type_flag"
+    },
+    {
+      "address": 133963376,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/integer_square_root_restoring.c",
+      "symbol": "integer_square_root_restoring"
+    },
+    {
+      "address": 134003512,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/spi_flash_set_write_enable.c",
+      "symbol": "spi_flash_set_write_enable"
+    },
+    {
+      "address": 134003472,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/spi_flash_wait_till_ready.c",
+      "symbol": "spi_flash_wait_till_ready"
+    },
+    {
+      "address": 134009032,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/integer_square_root_newton_iteration.c",
+      "symbol": "integer_square_root_newton_iteration"
+    },
+    {
+      "address": 134003604,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/spi_transaction.c",
+      "symbol": "spi_transaction"
+    },
+    {
+      "address": 134008668,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/transmit_uart_buffer.c",
+      "symbol": "transmit_uart_buffer"
+    },
+    {
+      "address": 133965160,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/initialize_configuration_record_defaults.c",
+      "symbol": "initialize_configuration_record_defaults"
+    },
+    {
+      "address": 133975968,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/reset_mode_state_and_publish_status_records.c",
+      "symbol": "reset_mode_state_and_publish_status_records"
+    },
+    {
+      "address": 134000768,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/prf_env_get.c",
+      "symbol": "prf_env_get"
+    },
+    {
+      "address": 133967388,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/update_device_settings_and_timeout_if_value_low.c",
+      "symbol": "update_device_settings_and_timeout_if_value_low"
+    },
+    {
+      "address": 133968416,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/app_easy_gap_disconnect.c",
+      "symbol": "app_easy_gap_disconnect"
+    },
+    {
+      "address": 133977336,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/translate_rom_result_to_display_coordinates.c",
+      "symbol": "translate_rom_result_to_display_coordinates"
+    },
+    {
+      "address": 133967612,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/advance_ring_s_queue_and_submit_entry.c",
+      "symbol": "advance_ring_s_queue_and_submit_entry"
+    },
+    {
+      "address": 133976624,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/prepare_sensor_configuration_stack_record.c",
+      "symbol": "prepare_sensor_configuration_stack_record"
+    },
+    {
+      "address": 133976120,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/build_event_header_and_fourteen_byte_scratch_area.c",
+      "symbol": "build_event_header_and_fourteen_byte_scratch_area"
+    },
+    {
+      "address": 133977268,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/initialize_display_image_region_and_fixed_header.c",
+      "symbol": "initialize_display_image_region_and_fixed_header"
+    },
+    {
+      "address": 133979960,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/encrypt_cfm_create_msg.c",
+      "symbol": "encrypt_cfm_create_msg"
+    },
+    {
+      "address": 133971416,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/copy_three_signed_coordinates_to_display_state.c",
+      "symbol": "copy_three_signed_coordinates_to_display_state"
+    },
+    {
+      "address": 133968868,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/app_easy_timer.c",
+      "symbol": "app_easy_timer"
+    },
+    {
+      "address": 133994584,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/lld_sleep_lpcycles_2_us_rcx_func.c",
+      "symbol": "lld_sleep_lpcycles_2_us_rcx_func"
+    },
+    {
+      "address": 133976176,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/emit_event_packet_when_active_mode_changes.c",
+      "symbol": "emit_event_packet_when_active_mode_changes"
+    },
+    {
+      "address": 134016684,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/copy_incoming_fields_to_shared_command_record.c",
+      "symbol": "copy_incoming_fields_to_shared_command_record"
+    },
+    {
+      "address": 134005488,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/suotar_patch_len_ind_handler.c",
+      "symbol": "suotar_patch_len_ind_handler"
+    },
+    {
+      "address": 133964936,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/gate_mode_activation_on_sensor_flags.c",
+      "symbol": "gate_mode_activation_on_sensor_flags"
+    },
+    {
+      "address": 133970776,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/enqueue_typed_operation_record.c",
+      "symbol": "enqueue_typed_operation_record"
+    },
+    {
+      "address": 133978432,
+      "kind": "c",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/decompiled_sources/custs1_profile.c",
+      "symbol": "custs1_destroy"
+    },
+    {
+      "address": 133965212,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/initialize_and_dispatch_three_byte_request.c",
+      "symbol": "initialize_and_dispatch_three_byte_request"
+    },
+    {
+      "address": 133956020,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/PATCHED_atts_mtu_exc_req.c",
+      "symbol": "PATCHED_atts_mtu_exc_req"
+    },
+    {
+      "address": 133991484,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/is_gregorian_leap_year.c",
+      "symbol": "is_gregorian_leap_year"
+    },
+    {
+      "address": 134002544,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/combine_two_six_byte_records_into_words.c",
+      "symbol": "combine_two_six_byte_records_into_words"
+    },
+    {
+      "address": 133957748,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/llm_create_p256_key_func.c",
+      "symbol": "llm_create_p256_key_func"
+    },
+    {
+      "address": 133960004,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/JT_l2cc_pdu_recv_ind_handler_func.c",
+      "symbol": "JT_l2cc_pdu_recv_ind_handler_func"
+    },
+    {
+      "address": 133978184,
+      "kind": "c",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/decompiled_sources/custs1_profile.c",
+      "symbol": "custs1_att_set_value"
+    },
+    {
+      "address": 133963024,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/GPIO_ConfigurePin.c",
+      "symbol": "GPIO_ConfigurePin"
+    },
+    {
+      "address": 133962024,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/divide_u64_restoring.c",
+      "symbol": "divide_u64_restoring"
+    },
+    {
+      "address": 133962298,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/multiply_v204_software_float_values.c",
+      "symbol": "multiply_v204_software_float_values"
+    },
+    {
+      "address": 133962420,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/divide_v204_software_float_values.c",
+      "symbol": "divide_v204_software_float_values"
+    },
+    {
+      "address": 133976724,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/format_integer_radix_zero_padded.c",
+      "symbol": "format_integer_radix_zero_padded"
+    },
+    {
+      "address": 133962648,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/normalize_and_round_v204_software_float.c",
+      "symbol": "normalize_and_round_v204_software_float"
+    },
+    {
+      "address": 133962120,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/add_v204_software_float_values.c",
+      "symbol": "add_v204_software_float_values"
+    },
+    {
+      "address": 133985748,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/hogpd_get_att_handle.c",
+      "symbol": "hogpd_get_att_handle"
+    },
+    {
+      "address": 133957502,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/PK_PointMult_func.c",
+      "symbol": "PK_PointMult_func"
+    },
+    {
+      "address": 134017044,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/compute_fixed_point_normalized_cross_correlation.c",
+      "symbol": "compute_fixed_point_normalized_cross_correlation"
+    },
+    {
+      "address": 133976876,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/arch_printf.c",
+      "symbol": "arch_printf"
+    },
+    {
+      "address": 134008704,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/average_top_three_nonzero_sample_values_by_frequency.c",
+      "symbol": "average_top_three_nonzero_sample_values_by_frequency"
+    },
+    {
+      "address": 134002904,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/rf_regs.c",
+      "symbol": "rf_regs"
+    },
+    {
+      "address": 134000716,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/prf_create_func.c",
+      "symbol": "prf_create_func"
+    },
+    {
+      "address": 134000660,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/prf_cleanup_func.c",
+      "symbol": "prf_cleanup_func"
+    },
+    {
+      "address": 133961988,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/call_registered_startup_callbacks_then_transfer_to_rom.c",
+      "symbol": "call_registered_startup_callbacks_then_transfer_to_rom"
+    },
+    {
+      "address": 133985112,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/get_user_prf_srv_perm.c",
+      "symbol": "get_user_prf_srv_perm"
+    },
+    {
+      "address": 134000808,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/prf_get_id_from_task_func.c",
+      "symbol": "prf_get_id_from_task_func"
+    },
+    {
+      "address": 134000848,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/prf_get_task_from_id_func.c",
+      "symbol": "prf_get_task_from_id_func"
+    },
+    {
+      "address": 134011292,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/apply_pending_record_operation_to_items_while_active.c",
+      "symbol": "apply_pending_record_operation_to_items_while_active"
+    },
+    {
+      "address": 133955888,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/reset_entry_stack_setup_startup_callback_at_0130.c",
+      "symbol": "reset_entry_stack_setup_startup_callback_at_0130"
+    },
+    {
+      "address": 133955896,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/main_entry_thunk.c",
+      "symbol": "main_entry_thunk"
+    },
+    {
+      "address": 133955908,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/Reset_Handler.c",
+      "symbol": "Reset_Handler"
+    },
+    {
+      "address": 133955916,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/NMI_Handler.c",
+      "symbol": "NMI_Handler"
+    },
+    {
+      "address": 133955940,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/HardFault_Handler.c",
+      "symbol": "HardFault_Handler"
+    },
+    {
+      "address": 133956138,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/PATCHED_smpc_check_key_distrib.c",
+      "symbol": "PATCHED_smpc_check_key_distrib"
+    },
+    {
+      "address": 133985448,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/report_active_mode_event.c",
+      "symbol": "report_active_mode_event"
+    },
+    {
+      "address": 133976672,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/set_pending_flag_if_status_bit_7_clear.c",
+      "symbol": "set_pending_flag_if_status_bit_7_clear"
+    },
+    {
+      "address": 133980080,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/gapc_bond_ind_handler.c",
+      "symbol": "gapc_bond_ind_handler"
+    },
+    {
+      "address": 133994656,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/ltk_exch_create_msg.c",
+      "symbol": "ltk_exch_create_msg"
+    },
+    {
+      "address": 134001016,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/format_hex_dump_line.c",
+      "symbol": "format_hex_dump_line"
+    },
+    {
+      "address": 134003700,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/suotar_cleanup.c",
+      "symbol": "suotar_cleanup"
+    },
+    {
+      "address": 133981648,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/gapm_cmp_evt_handler.c",
+      "symbol": "gapm_cmp_evt_handler"
+    },
+    {
+      "address": 133956650,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/PATCHED_smpc_construct_id_addr_info_pdu.c",
+      "symbol": "PATCHED_smpc_construct_id_addr_info_pdu"
+    },
+    {
+      "address": 133961366,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/patch_func.c",
+      "symbol": "patch_func"
+    },
+    {
+      "address": 133971464,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/app_msg_utils_api_process_handler.c",
+      "symbol": "app_msg_utils_api_process_handler"
+    },
+    {
+      "address": 133972992,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/serialize_status_and_global_values_with_word.c",
+      "symbol": "serialize_status_and_global_values_with_word"
+    },
+    {
+      "address": 133999740,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/choose_display_state_bytes_from_mode.c",
+      "symbol": "choose_display_state_bytes_from_mode"
+    },
+    {
+      "address": 133988300,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/send_four_adjacent_field_updates_via_callback.c",
+      "symbol": "send_four_adjacent_field_updates_via_callback"
+    },
+    {
+      "address": 133999480,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/select_two_display_patterns_mode_flag_at_ab78.c",
+      "symbol": "select_two_display_patterns_mode_flag_at_ab78"
+    },
+    {
+      "address": 134006072,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/user_app_adv_start.c",
+      "symbol": "user_app_adv_start"
+    },
+    {
+      "address": 133961660,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/rf_calibration.c",
+      "symbol": "set_gauss_modgain"
+    },
+    {
+      "address": 133999420,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/update_status_display_using_remainder_rom_at_ab3c.c",
+      "symbol": "update_status_display_using_remainder_rom_at_ab3c"
+    },
+    {
+      "address": 133994480,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/lld_sleep_compensate_func.c",
+      "symbol": "lld_sleep_compensate_func"
+    },
+    {
+      "address": 133991128,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/process_two_packed_input_bytes_update_at_8ad8.c",
+      "symbol": "process_two_packed_input_bytes_update_at_8ad8"
+    },
+    {
+      "address": 133963076,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/GPIOn_Handler.c",
+      "symbol": "GPIOn_Handler"
+    },
+    {
+      "address": 133989792,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/read_three_callback_values_between_mode_at_85a0.c",
+      "symbol": "read_three_callback_values_between_mode_at_85a0"
+    },
+    {
+      "address": 133958186,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/PATCHED_hci_command_handler.c",
+      "symbol": "PATCHED_hci_command_handler"
+    },
+    {
+      "address": 133963428,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/UART2_Handler.c",
+      "symbol": "UART2_Handler"
+    },
+    {
+      "address": 133956072,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/PATCHED_smpc_is_sec_mode_reached.c",
+      "symbol": "PATCHED_smpc_is_sec_mode_reached"
+    },
+    {
+      "address": 133990388,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/scan_bounded_record_range_until_callback_at_87f4.c",
+      "symbol": "scan_bounded_record_range_until_callback_at_87f4"
+    },
+    {
+      "address": 133968912,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/app_easy_timer_cancel.c",
+      "symbol": "app_easy_timer_cancel"
+    },
+    {
+      "address": 133968992,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/app_entry_point_handler.c",
+      "symbol": "app_entry_point_handler"
+    },
+    {
+      "address": 133978364,
+      "kind": "c",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/decompiled_sources/custs1_profile.c",
+      "symbol": "custs1_create"
+    },
+    {
+      "address": 133985492,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/hogpd_cleanup.c",
+      "symbol": "hogpd_cleanup"
+    },
+    {
+      "address": 134016588,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/dispatch_batch_item_three_sign_extended_at_ee4c.c",
+      "symbol": "dispatch_batch_item_three_sign_extended_at_ee4c"
+    },
+    {
+      "address": 133963176,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/probe_and_configure_accelerometer.c",
+      "symbol": "probe_and_configure_accelerometer"
+    },
+    {
+      "address": 133972900,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/build_mode_status_record_select_corresponding_at_43a4.c",
+      "symbol": "build_mode_status_record_select_corresponding_at_43a4"
+    },
+    {
+      "address": 133973080,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/ble_timer_busy_wait.c",
+      "symbol": "ble_timer_busy_wait"
+    },
+    {
+      "address": 133981272,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/gapc_encrypt_req_ind_handler.c",
+      "symbol": "gapc_encrypt_req_ind_handler"
+    },
+    {
+      "address": 133992368,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/validate_cached_text_payload_return_install_at_8fb0.c",
+      "symbol": "validate_cached_text_payload_return_install_at_8fb0"
+    },
+    {
+      "address": 134002644,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/read_rcx_freq.c",
+      "symbol": "read_rcx_freq"
+    },
+    {
+      "address": 133956140,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/PATCHED_smpc_check_key_distrib_at_022c.c",
+      "symbol": "PATCHED_smpc_check_key_distrib_at_022c"
+    },
+    {
+      "address": 133977948,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/create_timer.c",
+      "symbol": "create_timer"
+    },
+    {
+      "address": 133963764,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/adc_get_p0_1_sample.c",
+      "symbol": "adc_get_p0_1_sample"
+    },
+    {
+      "address": 133991388,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/accumulate_two_timing_deltas_update_wrapped_at_8bdc.c",
+      "symbol": "accumulate_two_timing_deltas_update_wrapped_at_8bdc"
+    },
+    {
+      "address": 133998868,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/recreate_display_status_indicator_update_selected_at_a914.c",
+      "symbol": "recreate_display_status_indicator_update_selected_at_a914"
+    },
+    {
+      "address": 133977600,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/read_quarter_hour_flash_record.c",
+      "symbol": "read_quarter_hour_flash_record"
+    },
+    {
+      "address": 133981988,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/custs1_gattc_att_info_req_ind_handler.c",
+      "symbol": "custs1_gattc_att_info_req_ind_handler"
+    },
+    {
+      "address": 133958108,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/PATCHED_gapm_reset_cmd_handler.c",
+      "symbol": "PATCHED_gapm_reset_cmd_handler"
+    },
+    {
+      "address": 133968716,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/app_easy_security_accept_encryption.c",
+      "symbol": "app_easy_security_accept_encryption"
+    },
+    {
+      "address": 133978284,
+      "kind": "c",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/decompiled_sources/custs1_profile.c",
+      "symbol": "custs1_cleanup"
+    },
+    {
+      "address": 134011060,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/build_and_copy_compact_sensor_status_reply.c",
+      "symbol": "build_and_copy_compact_sensor_status_reply"
+    },
+    {
+      "address": 134015960,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/serialize_measurement_record_by_mode.c",
+      "symbol": "serialize_measurement_record_by_mode"
+    },
+    {
+      "address": 133998668,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/update_mode_bits_and_notify_display_service.c",
+      "symbol": "update_mode_bits_and_notify_display_service"
+    },
+    {
+      "address": 133998748,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/update_companion_mode_bits_and_notify_display.c",
+      "symbol": "update_companion_mode_bits_and_notify_display"
+    },
+    {
+      "address": 133999336,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/select_measurement_text_update_per_result_at_aae8.c",
+      "symbol": "select_measurement_text_update_per_result_at_aae8"
+    },
+    {
+      "address": 133999540,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/select_measurement_marker_value_according_active_at_abb4.c",
+      "symbol": "select_measurement_marker_value_according_active_at_abb4"
+    },
+    {
+      "address": 133961876,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/JT_llm_p256_start_func.c",
+      "symbol": "JT_llm_p256_start_func"
+    },
+    {
+      "address": 133968468,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/app_easy_gap_param_update_start.c",
+      "symbol": "app_easy_gap_param_update_start"
+    },
+    {
+      "address": 133990520,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/get_motion_validated_measurement.c",
+      "symbol": "get_motion_validated_measurement"
+    },
+    {
+      "address": 133961464,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/rf_calibration.c",
+      "symbol": "rf_calibration_585"
+    },
+    {
+      "address": 133967300,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/maybe_request_connection_param_update.c",
+      "symbol": "maybe_request_connection_param_update"
+    },
+    {
+      "address": 133998944,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/use_supplied_timing_value_derive_display_at_a960.c",
+      "symbol": "use_supplied_timing_value_derive_display_at_a960"
+    },
+    {
+      "address": 133999648,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/render_heart_rate_digits.c",
+      "symbol": "render_heart_rate_digits"
+    },
+    {
+      "address": 133976008,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/handle_connection_state_change.c",
+      "symbol": "handle_connection_state_change"
+    },
+    {
+      "address": 133976476,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/queue_command_0c_with_crc32.c",
+      "symbol": "queue_command_0c_with_crc32"
+    },
+    {
+      "address": 133981544,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/gapc_set_dev_info_req_ind_handler.c",
+      "symbol": "gapc_set_dev_info_req_ind_handler"
+    },
+    {
+      "address": 133988568,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/dispatch_enabled_indicator_fields_for_device_status.c",
+      "symbol": "dispatch_enabled_indicator_fields_for_device_status"
+    },
+    {
+      "address": 133991032,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/poll_status_until_match_or_ble_timeout.c",
+      "symbol": "poll_status_until_match_or_ble_timeout"
+    },
+    {
+      "address": 133980644,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/gapc_cmp_evt_handler.c",
+      "symbol": "gapc_cmp_evt_handler"
+    },
+    {
+      "address": 133992264,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/clear_cached_sensor_fields_refresh_calibration_at_8f48.c",
+      "symbol": "clear_cached_sensor_fields_refresh_calibration_at_8f48"
+    },
+    {
+      "address": 133990832,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/fill_hardware_fifo_optionally_report_state_at_89b0.c",
+      "symbol": "fill_hardware_fifo_optionally_report_state_at_89b0"
+    },
+    {
+      "address": 133999208,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/render_spo2_digits.c",
+      "symbol": "render_spo2_digits"
+    },
+    {
+      "address": 133963848,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/adc_init.c",
+      "symbol": "adc_init"
+    },
+    {
+      "address": 133967660,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/search_circular_record_queue_insert_missing_at_2f2c.c",
+      "symbol": "search_circular_record_queue_insert_missing_at_2f2c"
+    },
+    {
+      "address": 133999848,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/render_elapsed_minutes_seconds.c",
+      "symbol": "render_elapsed_minutes_seconds"
+    },
+    {
+      "address": 133969872,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/select_sensor_mode_from_requests.c",
+      "symbol": "select_sensor_mode_from_requests"
+    },
+    {
+      "address": 133972128,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/app_std_process_event.c",
+      "symbol": "app_std_process_event"
+    },
+    {
+      "address": 133982212,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/hogpd_gattc_cmp_evt_handler.c",
+      "symbol": "hogpd_gattc_cmp_evt_handler"
+    },
+    {
+      "address": 133989632,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/store_fresh_sensor_reading.c",
+      "symbol": "store_fresh_sensor_reading"
+    },
+    {
+      "address": 133963572,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/WKUP_QUADEC_Handler.c",
+      "symbol": "WKUP_QUADEC_Handler"
+    },
+    {
+      "address": 133971308,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/handle_motion_sample.c",
+      "symbol": "handle_motion_sample"
+    },
+    {
+      "address": 133972324,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/map_elapsed_ticks_to_firmware_time_units.c",
+      "symbol": "map_elapsed_ticks_to_firmware_time_units"
+    },
+    {
+      "address": 133984900,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/get_cfg_handle.c",
+      "symbol": "get_cfg_handle"
+    },
+    {
+      "address": 134005936,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/uart2_init_921600.c",
+      "symbol": "uart2_init_921600"
+    },
+    {
+      "address": 133999056,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/render_clock_screen.c",
+      "symbol": "render_clock_screen"
+    },
+    {
+      "address": 133999992,
+      "kind": "direct",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/decompiled_sources/param_update_request_timer_cb.c",
+      "symbol": "param_update_request_timer_cb"
+    },
+    {
+      "address": 133990260,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/publish_enabled_sensor_field_trigger_periodic_at_8774.c",
+      "symbol": "publish_enabled_sensor_field_trigger_periodic_at_8774"
+    },
+    {
+      "address": 133968200,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/convert_number_to_display_digits.c",
+      "symbol": "convert_number_to_display_digits"
+    },
+    {
+      "address": 133960490,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/PATCHED_smpc_recv_public_key_exchange_pdu.c",
+      "symbol": "PATCHED_smpc_recv_public_key_exchange_pdu"
+    },
+    {
+      "address": 133979608,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/custs1_value_req_rsp_handler.c",
+      "symbol": "custs1_value_req_rsp_handler"
+    },
+    {
+      "address": 133975860,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/advance_display_timing_and_serialize_interval_changes.c",
+      "symbol": "advance_display_timing_and_serialize_interval_changes"
+    },
+    {
+      "address": 133965020,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/search_circular_record_queue_and_compact_if_needed.c",
+      "symbol": "search_circular_record_queue_and_compact_if_needed"
+    },
+    {
+      "address": 133960074,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/PATCHED_llc_ch_map_req_ind.c",
+      "symbol": "PATCHED_llc_ch_map_req_ind"
+    },
+    {
+      "address": 133960596,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/PATCHED_llc_data_ind_handler.c",
+      "symbol": "PATCHED_llc_data_ind_handler"
+    },
+    {
+      "address": 133988416,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/six_way_command_dispatch_default_branch_at_8040.c",
+      "symbol": "six_way_command_dispatch_default_branch_at_8040"
+    },
+    {
+      "address": 133983676,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/suotar_gattc_write_req_ind_handler.c",
+      "symbol": "suotar_gattc_write_req_ind_handler"
+    },
+    {
+      "address": 133985952,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/hogpd_get_att_idx.c",
+      "symbol": "hogpd_get_att_idx"
+    },
+    {
+      "address": 133984192,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/hogpd_gattc_write_req_ind_handler.c",
+      "symbol": "hogpd_gattc_write_req_ind_handler"
+    },
+    {
+      "address": 133988660,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/configure_sensor_registers_for_mode.c",
+      "symbol": "configure_sensor_registers_for_mode"
+    },
+    {
+      "address": 133983220,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/custs1_gattc_write_req_ind_handler.c",
+      "symbol": "custs1_gattc_write_req_ind_handler"
+    },
+    {
+      "address": 133982784,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/hogpd_gattc_read_req_ind_handler.c",
+      "symbol": "hogpd_gattc_read_req_ind_handler"
+    },
+    {
+      "address": 133978800,
+      "kind": "c",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/decompiled_sources/custs1_profile.c",
+      "symbol": "custs1_init"
+    },
+    {
+      "address": 133986300,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/hogpd_init.c",
+      "symbol": "hogpd_init"
+    },
+    {
+      "address": 133973160,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/clock_tick_and_run_periodic_tasks.c",
+      "symbol": "clock_tick_and_run_periodic_tasks"
+    },
+    {
+      "address": 134012264,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/process_sensor_frame.c",
+      "symbol": "process_sensor_frame"
+    },
+    {
+      "address": 133965252,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/handle_ble_app_commands.c",
+      "symbol": "handle_ble_app_commands"
+    },
+    {
+      "address": 133992708,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/sensor_gain_and_sample_tick.c",
+      "symbol": "sensor_gain_and_sample_tick"
+    },
+    {
+      "address": 134001072,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/history_sync_tick.c",
+      "symbol": "history_sync_tick"
+    },
+    {
+      "address": 134007400,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/step_counter_tick.c",
+      "symbol": "step_counter_tick"
+    },
+    {
+      "address": 133974184,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/save_quarter_hour_history_record.c",
+      "symbol": "save_quarter_hour_history_record"
+    },
+    {
+      "address": 133994708,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/main.c",
+      "symbol": "main"
+    },
+    {
+      "address": 134011336,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/estimate_pulse_rate_from_sample_window.c",
+      "symbol": "estimate_pulse_rate_from_sample_window"
+    },
+    {
+      "address": 134010104,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/track_pulse_rate_sliding_dft.c",
+      "symbol": "track_pulse_rate_sliding_dft"
+    },
+    {
+      "address": 134003776,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/suotar_init.c",
+      "symbol": "suotar_init"
+    },
+    {
+      "address": 133964016,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/battery_service_tick.c",
+      "symbol": "battery_service_tick"
+    },
+    {
+      "address": 133959192,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/JT_l2cc_pdu_unpack_func.c",
+      "symbol": "JT_l2cc_pdu_unpack_func"
+    },
+    {
+      "address": 133959352,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/JT_l2cc_pdu_unpack_func_at_0eb8.c",
+      "symbol": "JT_l2cc_pdu_unpack_func_at_0eb8"
+    },
+    {
+      "address": 133960742,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/PATCHED_llm_con_req_ind.c",
+      "symbol": "PATCHED_llm_con_req_ind"
+    },
+    {
+      "address": 133958572,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/PATCHED_hci_acl_data_rx_handler.c",
+      "symbol": "PATCHED_hci_acl_data_rx_handler"
+    },
+    {
+      "address": 133969284,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/update_heart_rate_spo2_results.c",
+      "symbol": "update_heart_rate_spo2_results"
+    },
+    {
+      "address": 134009564,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/filter_accelerometer_sample_and_classify_level.c",
+      "symbol": "filter_accelerometer_sample_and_classify_level"
+    },
+    {
+      "address": 134016044,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/init_measurement_algorithm_state.c",
+      "symbol": "init_measurement_algorithm_state"
+    },
+    {
+      "address": 133971616,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/spi_flash_access.c",
+      "symbol": "spi_flash_access"
+    },
+    {
+      "address": 134009072,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/estimate_blood_pressure.c",
+      "symbol": "estimate_blood_pressure"
+    },
+    {
+      "address": 133969976,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/start_or_stop_measurement_mode.c",
+      "symbol": "start_or_stop_measurement_mode"
+    },
+    {
+      "address": 133991568,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/display_multiplex_timer0_callback.c",
+      "symbol": "display_multiplex_timer0_callback"
+    },
+    {
+      "address": 133972452,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/track_motion_wake_and_level.c",
+      "symbol": "track_motion_wake_and_level"
+    },
+    {
+      "address": 134005064,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/suotar_patch_data_ind_handler.c",
+      "symbol": "suotar_patch_data_ind_handler"
+    },
+    {
+      "address": 133970808,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/switch_display_state_and_run_hooks.c",
+      "symbol": "switch_display_state_and_run_hooks"
+    },
+    {
+      "address": 133987764,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/hogpd_report_upd_req_handler.c",
+      "symbol": "hogpd_report_upd_req_handler"
+    },
+    {
+      "address": 133989204,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/read_sensor_fifo_into_sample_window.c",
+      "symbol": "read_sensor_fifo_into_sample_window"
+    },
+    {
+      "address": 134006136,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/user_catch_rest_hndl.c",
+      "symbol": "user_catch_rest_hndl"
+    },
+    {
+      "address": 134006568,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/process_sensor_sample_and_maybe_save_record.c",
+      "symbol": "process_sensor_sample_and_maybe_save_record"
+    },
+    {
+      "address": 133956860,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/PATCHED_lld_evt_move_to_master.c",
+      "symbol": "PATCHED_lld_evt_move_to_master"
+    },
+    {
+      "address": 133957128,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/PATCHED_lld_evt_move_to_master_at_0608.c",
+      "symbol": "PATCHED_lld_evt_move_to_master_at_0608"
+    },
+    {
+      "address": 134000120,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/periph_init.c",
+      "symbol": "periph_init"
+    },
+    {
+      "address": 133998156,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/pump_hid_report_sequences.c",
+      "symbol": "pump_hid_report_sequences"
+    },
+    {
+      "address": 133957818,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/llm_p256_req_handler_func.c",
+      "symbol": "llm_p256_req_handler_func"
+    },
+    {
+      "address": 133985152,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/update_measurement_display_and_mode_state.c",
+      "symbol": "update_measurement_display_and_mode_state"
+    },
+    {
+      "address": 133958296,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/l2cc_handle_invalid_pdu.c",
+      "symbol": "l2cc_handle_invalid_pdu"
+    },
+    {
+      "address": 134016760,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/clear_measurement_algorithm_history.c",
+      "symbol": "clear_measurement_algorithm_history"
+    },
+    {
+      "address": 133982316,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/custs1_gattc_read_req_ind_handler.c",
+      "symbol": "custs1_gattc_read_req_ind_handler"
+    },
+    {
+      "address": 133960184,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/PATCHED_smpc_recv_pair_rand_pdu.c",
+      "symbol": "PATCHED_smpc_recv_pair_rand_pdu"
+    },
+    {
+      "address": 133960424,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/PATCHED_smpc_recv_pair_rand_pdu_at_12e8.c",
+      "symbol": "PATCHED_smpc_recv_pair_rand_pdu_at_12e8"
+    },
+    {
+      "address": 133975404,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/app_timer_api_process_handler.c",
+      "symbol": "app_timer_api_process_handler"
+    },
+    {
+      "address": 133957220,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/PATCHED_gapm_adv_sanity.c",
+      "symbol": "PATCHED_gapm_adv_sanity"
+    },
+    {
+      "address": 133978472,
+      "kind": "c",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/decompiled_sources/custs1_profile.c",
+      "symbol": "custs1_exe_operation"
+    },
+    {
+      "address": 133980396,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/gapc_bond_req_ind_handler.c",
+      "symbol": "gapc_bond_req_ind_handler"
+    },
+    {
+      "address": 134003072,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/rwble_isr.c",
+      "symbol": "rwble_isr"
+    },
+    {
+      "address": 134006960,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/advance_sensor_cycle_and_toggle_mode_flags.c",
+      "symbol": "advance_sensor_cycle_and_toggle_mode_flags"
+    },
+    {
+      "address": 133976244,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/queue_computed_status_records.c",
+      "symbol": "queue_computed_status_records"
+    },
+    {
+      "address": 133956332,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/PATCHED_llcp_length_rsp_handler.c",
+      "symbol": "PATCHED_llcp_length_rsp_handler"
+    },
+    {
+      "address": 133956468,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/JT_llc_le_length_effective_func.c",
+      "symbol": "JT_llc_le_length_effective_func"
+    },
+    {
+      "address": 133961740,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/PATCHED_smpc_dhkey_calc_start.c",
+      "symbol": "PATCHED_smpc_dhkey_calc_start"
+    },
+    {
+      "address": 133962776,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/BLE_WAKEUP_LP_Handler.c",
+      "symbol": "BLE_WAKEUP_LP_Handler"
+    },
+    {
+      "address": 133967916,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/app_db_init_next.c",
+      "symbol": "app_db_init_next"
+    },
+    {
+      "address": 133968572,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/app_easy_gap_undirected_advertise_start_create_msg.c",
+      "symbol": "app_easy_gap_undirected_advertise_start_create_msg"
+    },
+    {
+      "address": 133969064,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/app_fill_random_byte_array.c",
+      "symbol": "app_fill_random_byte_array"
+    },
+    {
+      "address": 133975704,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/queue_initial_records_on_app_link.c",
+      "symbol": "queue_initial_records_on_app_link"
+    },
+    {
+      "address": 133977388,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/sum_recorded_quarter_hours_in_range.c",
+      "symbol": "sum_recorded_quarter_hours_in_range"
+    },
+    {
+      "address": 133977760,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/crc32_update_buffer.c",
+      "symbol": "crc32_update_buffer"
+    },
+    {
+      "address": 133979732,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/print_exception_context_to_uart.c",
+      "symbol": "print_exception_context_to_uart"
+    },
+    {
+      "address": 133980764,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/gapc_connection_req_ind_handler.c",
+      "symbol": "gapc_connection_req_ind_handler"
+    },
+    {
+      "address": 133981016,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/gapc_disconnect_ind_handler.c",
+      "symbol": "gapc_disconnect_ind_handler"
+    },
+    {
+      "address": 133981352,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/gapc_get_dev_info_req_ind_handler.c",
+      "symbol": "gapc_get_dev_info_req_ind_handler"
+    },
+    {
+      "address": 133982616,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/suotar_gattc_read_req_ind_handler.c",
+      "symbol": "suotar_gattc_read_req_ind_handler"
+    },
+    {
+      "address": 133985592,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/hogpd_enable_req_handler.c",
+      "symbol": "hogpd_enable_req_handler"
+    },
+    {
+      "address": 133987276,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/hogpd_proto_mode_cfm_handler.c",
+      "symbol": "hogpd_proto_mode_cfm_handler"
+    },
+    {
+      "address": 133987464,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/hogpd_report_cfm_handler.c",
+      "symbol": "hogpd_report_cfm_handler"
+    },
+    {
+      "address": 133989040,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/configure_radio_state_and_send_command_6a.c",
+      "symbol": "configure_radio_state_and_send_command_6a"
+    },
+    {
+      "address": 133989856,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/synchronize_callback_values_and_notify.c",
+      "symbol": "synchronize_callback_values_and_notify"
+    },
+    {
+      "address": 133990072,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/dispatch_radio_state_action_block_at_86b8.c",
+      "symbol": "dispatch_radio_state_action_block_at_86b8"
+    },
+    {
+      "address": 133990624,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/program_peripheral_registers_from_descriptor.c",
+      "symbol": "program_peripheral_registers_from_descriptor"
+    },
+    {
+      "address": 133992024,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/apply_sensor_control_action.c",
+      "symbol": "apply_sensor_control_action"
+    },
+    {
+      "address": 133992452,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/convert_timestamp_to_calendar_fields.c",
+      "symbol": "convert_timestamp_to_calendar_fields"
+    },
+    {
+      "address": 133998496,
+      "kind": "direct",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/decompiled_sources/nvds_get_func.c",
+      "symbol": "nvds_get_func"
+    },
+    {
+      "address": 134000540,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/prf_add_profile_func.c",
+      "symbol": "prf_add_profile_func"
+    },
+    {
+      "address": 134002732,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/rf_init_func.c",
+      "symbol": "rf_init_func"
+    },
+    {
+      "address": 134005532,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/suotar_patch_mem_dev_ind_handler.c",
+      "symbol": "suotar_patch_mem_dev_ind_handler"
+    },
+    {
+      "address": 134005780,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/suotar_status_update_req_handler.c",
+      "symbol": "suotar_status_update_req_handler"
+    },
+    {
+      "address": 134011144,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/init_sensor_controller_state.c",
+      "symbol": "init_sensor_controller_state"
+    },
+    {
+      "address": 133956212,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/PATCHED_llcp_length_req_handler.c",
+      "symbol": "PATCHED_llcp_length_req_handler"
+    },
+    {
+      "address": 133956718,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/PATCHED_llm_adv_report_set.c",
+      "symbol": "PATCHED_llm_adv_report_set"
+    },
+    {
+      "address": 133956796,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/PATCHED_llm_adv_report_set_at_04bc.c",
+      "symbol": "PATCHED_llm_adv_report_set_at_04bc"
+    },
+    {
+      "address": 133961548,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/rf_calibration.c",
+      "symbol": "enable_rf_diag_irq"
+    },
+    {
+      "address": 133970488,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/update_mode_flags_and_transitions.c",
+      "symbol": "update_mode_flags_and_transitions"
+    },
+    {
+      "address": 133970608,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/send_hid_report_update.c",
+      "symbol": "send_hid_report_update"
+    },
+    {
+      "address": 133979204,
+      "kind": "c",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/decompiled_sources/custs1_profile.c",
+      "symbol": "custs1_set_ccc_value"
+    },
+    {
+      "address": 133979324,
+      "kind": "c",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/decompiled_sources/custs1_profile.c",
+      "symbol": "custs1_val_ind_req_handler"
+    },
+    {
+      "address": 133979444,
+      "kind": "c",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/decompiled_sources/custs1_profile.c",
+      "symbol": "custs1_val_ntf_req_handler"
+    },
+    {
+      "address": 134000888,
+      "kind": "manual",
+      "source": "firmware/SR08_V204/reconstructed/exact_clang18/manual_sources/prf_init_func.c",
+      "symbol": "prf_init_func"
+    }
+  ]
+}

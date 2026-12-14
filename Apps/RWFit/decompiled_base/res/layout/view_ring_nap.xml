@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <RelativeLayout android:layout_width="fill_parent" android:layout_height="110.0dip">
+        <FrameLayout android:id="@id/nap_ring_container" android:layout_width="58.0dip" android:layout_height="58.0dip" android:layout_marginTop="26.0dip" android:layout_alignParentStart="true">
+            <com.example.test.ui.view.TRingNapRingView android:id="@id/nap_ring" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+            <TextView android:textSize="24.0sp" android:gravity="center" android:id="@id/nap_count" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+        </FrameLayout>
+        <TextView android:textSize="14.0sp" android:gravity="center" android:id="@id/nap_toggle" android:paddingTop="6.0dip" android:paddingBottom="6.0dip" android:focusable="true" android:clickable="true" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxWidth="112.0dip" android:minWidth="60.0dip" android:minHeight="32.0dip" android:maxLines="1" android:drawablePadding="4.0dip" android:layout_centerVertical="true" android:paddingStart="10.0dip" android:paddingEnd="8.0dip" android:layout_alignParentEnd="true" android:autoSizeTextType="uniform" android:autoSizeStepGranularity="1.0sp" android:autoSizeMinTextSize="9.0sp" android:autoSizeMaxTextSize="14.0sp" />
+        <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_centerVertical="true" android:layout_marginStart="16.0dip" android:layout_marginEnd="8.0dip" android:layout_toStartOf="@id/nap_toggle" android:layout_toEndOf="@id/nap_ring_container">
+            <TextView android:textSize="16.0sp" android:id="@id/nap_title" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="@string/ring_nap_title" android:maxLines="2" />
+            <TextView android:textSize="14.0sp" android:id="@id/nap_summary" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="3.0dip" android:maxLines="2" android:autoSizeTextType="uniform" android:autoSizeStepGranularity="1.0sp" android:autoSizeMinTextSize="10.0sp" android:autoSizeMaxTextSize="14.0sp" />
+        </LinearLayout>
+        <View android:id="@id/nap_separator" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="1.0dip" android:layout_marginBottom="9.0dip" android:layout_alignParentBottom="true" />
+    </RelativeLayout>
+    <LinearLayout android:orientation="vertical" android:id="@id/nap_rows" android:paddingTop="6.0dip" android:paddingBottom="24.0dip" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="wrap_content" />
+</merge>

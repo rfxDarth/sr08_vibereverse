@@ -1,0 +1,47 @@
+.class final Lcom/amap/api/col/3sl/aa$a$a;
+.super Ljava/lang/Object;
+.source "SourceFile"
+
+# interfaces
+.implements Ljava/lang/Runnable;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingMethod;
+    value = Lcom/amap/api/col/3sl/aa$a;->a(I)V
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x1
+    name = null
+.end annotation
+
+
+# instance fields
+.field final synthetic a:Lcom/amap/api/col/3sl/aa$a;
+
+
+# direct methods
+.method public constructor <init>(Lcom/amap/api/col/3sl/aa$a;)V
+    .locals 0
+
+    iput-object p1, p0, Lcom/amap/api/col/3sl/aa$a$a;->a:Lcom/amap/api/col/3sl/aa$a;
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final run()V
+    .locals 1
+
+    iget-object v0, p0, Lcom/amap/api/col/3sl/aa$a$a;->a:Lcom/amap/api/col/3sl/aa$a;
+
+    iget-object v0, v0, Lcom/amap/api/col/3sl/aa$a;->a:Lcom/amap/api/col/3sl/aa;
+
+    invoke-static {v0}, Lcom/amap/api/col/3sl/aa;->c(Lcom/amap/api/col/3sl/aa;)V
+
+    return-void
+.end method

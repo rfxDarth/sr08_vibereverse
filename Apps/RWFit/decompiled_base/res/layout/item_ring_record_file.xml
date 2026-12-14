@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/item_content" android:background="@drawable/bg_ring_item" android:padding="12.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_10"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <FrameLayout android:background="@drawable/bg_record_icon_circle" android:layout_width="40.0dip" android:layout_height="40.0dip">
+        <ImageView android:layout_gravity="center" android:id="@id/iv_icon" android:layout_width="20.0dip" android:layout_height="20.0dip" android:src="@drawable/xkt_ic_mic" app:tint="#ff3392ff" />
+    </FrameLayout>
+    <LinearLayout android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="12.0dip">
+        <TextView android:textSize="15.0sp" android:textStyle="bold" android:textColor="?colorOnPrimary" android:ellipsize="end" android:id="@id/tv_title" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="" android:maxLines="1" />
+        <TextView android:textSize="12.0sp" android:textColor="#ff8a94a6" android:id="@id/tv_meta" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="4.0dip" android:text="" />
+    </LinearLayout>
+    <TextView android:textSize="11.0sp" android:textColor="#ff6b7a90" android:id="@id/tv_badge" android:background="@drawable/bg_record_badge" android:paddingTop="4.0dip" android:paddingBottom="4.0dip" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="" android:paddingStart="10.0dip" android:paddingEnd="10.0dip" />
+    <FrameLayout android:layout_width="32.0dip" android:layout_height="32.0dip" android:layout_marginStart="8.0dip">
+        <ImageView android:id="@id/iv_action" android:background="@drawable/bg_record_action_btn" android:padding="7.0dip" android:layout_width="32.0dip" android:layout_height="32.0dip" android:src="@drawable/svg_ic_record_download" app:tint="#ff3392ff" />
+        <ProgressBar android:id="@id/pb_action" android:visibility="gone" android:layout_width="32.0dip" android:layout_height="32.0dip" android:indeterminateTint="#ff3392ff" style="?android:progressBarStyle" />
+    </FrameLayout>
+    <ImageView android:id="@id/iv_share" android:background="@drawable/bg_record_action_btn" android:padding="7.0dip" android:layout_width="32.0dip" android:layout_height="32.0dip" android:src="@drawable/svg_ic_tb_share" android:layout_marginStart="8.0dip" app:tint="#ff3392ff" />
+    <ImageView android:id="@id/iv_delete" android:background="@drawable/bg_record_action_btn" android:padding="7.0dip" android:layout_width="32.0dip" android:layout_height="32.0dip" android:src="@drawable/svg_ic_record_delete" android:layout_marginStart="8.0dip" app:tint="#ffff5c5c" />
+</LinearLayout>

@@ -1,0 +1,61 @@
+/* Ghidra 12.1.4, Thumb-context analysis; SY01 payload SHA-256: e1a7f378caca97f095b0f5ac9a1086a65500e9f86dc0f3aa37fb1d02be425c9a. Not original source. */
+
+
+void FUN_10010394(int param_1,int param_2,undefined4 param_3)
+
+{
+  short sVar1;
+  int iVar2;
+  byte *pbVar3;
+  ushort uVar4;
+  int extraout_r1;
+  int extraout_r1_00;
+  int extraout_r1_01;
+  int extraout_r1_02;
+  undefined4 local_28;
+  undefined4 local_24;
+  int iStack_20;
+  int iStack_1c;
+  undefined4 local_18;
+  
+  local_28 = 0;
+  local_24 = 0;
+  iStack_20 = param_1;
+  iStack_1c = param_2;
+  local_18 = param_3;
+  FUN_10001b9c(&local_28,param_3);
+  iVar2 = DAT_10010470;
+  if (((local_24._2_2_ != 2000) && (param_1 != 0)) &&
+     (((*(short *)(DAT_10010470 + 6) != local_24._2_2_ ||
+       (((*(char *)(DAT_10010470 + 5) != local_24._1_1_ ||
+         (*(char *)(DAT_10010470 + 4) != (char)local_24)) ||
+        (*(char *)(DAT_10010470 + 3) != local_28._3_1_)))) ||
+      ((*(char *)(DAT_10010470 + 2) != local_28._2_1_ || (param_2 != 0)))))) {
+    *(short *)(DAT_10010470 + 6) = local_24._2_2_;
+    *(char *)(iVar2 + 5) = local_24._1_1_;
+    *(char *)(iVar2 + 4) = (char)local_24;
+    *(char *)(iVar2 + 3) = local_28._3_1_;
+    pbVar3 = DAT_10010474;
+    *(char *)(iVar2 + 2) = local_28._2_1_;
+    sVar1 = *(short *)pbVar3;
+    if (*(short *)(pbVar3 + 2) != sVar1) {
+      FUN_100000f0(*(short *)(pbVar3 + 2),0x19);
+      FUN_100000f0(sVar1,0x19);
+      if (extraout_r1 == extraout_r1_00) {
+        *(short *)pbVar3 = sVar1 + 1;
+      }
+    }
+    FUN_1002206e(&local_18);
+    FUN_100000f0(*(undefined2 *)(pbVar3 + 2),0x19);
+    FUN_10000294(local_18,pbVar3 + extraout_r1_01 * 6 + 4);
+    FUN_100000f0(*(undefined2 *)(pbVar3 + 2),0x19);
+    pbVar3[extraout_r1_02 * 6 + 8] = (byte)param_1;
+    sVar1 = *(short *)(pbVar3 + 2);
+    *(ushort *)(pbVar3 + 2) = sVar1 + 1U;
+    for (uVar4 = (ushort)*pbVar3; (ushort)(uVar4 & 0xff) < (ushort)(sVar1 + 1U);
+        uVar4 = (uVar4 & 0xff) + 1) {
+    }
+  }
+  return;
+}
+

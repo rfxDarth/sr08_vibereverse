@@ -1,0 +1,13 @@
+/* Ghidra 12.1.4, Thumb-context analysis; SR16 payload SHA-256: 08debc19d28eb82bddfacd9aad1bbda7acb7ac846502d1fd30878b96498453b7. Not original source. */
+
+
+ulonglong FUN_10000878(uint param_1,uint param_2,uint param_3)
+
+{
+  if (0x1f < (int)param_3) {
+    return (ulonglong)(param_2 >> (param_3 - 0x20 & 0xff));
+  }
+  return CONCAT44(param_2 >> (param_3 & 0xff),
+                  param_1 >> (param_3 & 0xff) | param_2 << (0x20 - param_3 & 0xff));
+}
+

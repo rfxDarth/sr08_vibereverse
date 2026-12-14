@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <ImageView android:layout_gravity="start|center|top" android:id="@id/xkt_float_bubble" android:background="@drawable/xkt_float_bubble_bg" android:padding="@dimen/xkt_dp_12" android:layout_width="@dimen/xkt_dp_52" android:layout_height="@dimen/xkt_dp_52" android:src="@drawable/xkt_ic_translate_text" android:contentDescription="翻译功能" />
+</FrameLayout>

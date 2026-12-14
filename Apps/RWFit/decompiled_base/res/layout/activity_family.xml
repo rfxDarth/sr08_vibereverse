@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:background="?colorPrimary" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.example.test.ui.view.TitleView android:id="@id/titleView" android:layout_width="fill_parent" android:layout_height="wrap_content" app:title_right="@drawable/svg_family_friend_plus" app:title_text="@string/ring_item_family_affection" app:title_text_color="?colorOnPrimary" />
+    <androidx.swiperefreshlayout.widget.SwipeRefreshLayout android:id="@id/srl_refresh" android:layout_width="fill_parent" android:layout_height="fill_parent">
+        <RelativeLayout android:id="@id/no_friend" android:layout_width="fill_parent" android:layout_height="wrap_content">
+            <LinearLayout android:id="@id/no_friend_linear" android:visibility="gone" android:layout_width="180.0dip" android:layout_height="150.0dip" android:layout_marginBottom="@dimen/dp_10" android:layout_centerInParent="true">
+                <ImageView android:id="@id/imageView" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/family_no_friend" android:scaleType="centerInside" />
+            </LinearLayout>
+            <TextView android:textSize="@dimen/qb_px_20" android:textStyle="bold" android:textColor="?colorOnPrimary" android:id="@id/no_friend_text" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/str_family_friend_none" android:layout_below="@id/no_friend_linear" android:layout_centerInParent="true" />
+            <com.example.test.ui.view.FamilyFriendRecyclerView android:id="@id/recyclerView" android:layout_width="fill_parent" android:layout_height="wrap_content" />
+        </RelativeLayout>
+    </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+</LinearLayout>

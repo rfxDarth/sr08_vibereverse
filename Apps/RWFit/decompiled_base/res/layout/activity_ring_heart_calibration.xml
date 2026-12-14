@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:background="?colorPrimary" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.example.test.ui.testui.TRingToolBarView android:gravity="center_vertical" android:id="@id/toolbar" android:layout_width="fill_parent" android:layout_height="56.0dip" app:bar_status_res="@drawable/svg_ic_tb_back" app:bar_title="@string/ring_hr_cal_title" />
+    <FrameLayout android:id="@id/content_frame" android:layout_width="fill_parent" android:layout_height="0.0dip" android:layout_weight="1.0">
+        <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent">
+            <ScrollView android:id="@id/scroll" android:paddingTop="8.0dip" android:paddingBottom="16.0dip" android:scrollbars="none" android:clipToPadding="false" android:layout_width="fill_parent" android:layout_height="0.0dip" android:layout_weight="1.0" android:paddingStart="20.0dip" android:paddingEnd="20.0dip">
+                <LinearLayout android:orientation="vertical" android:id="@id/content" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                    <com.google.android.material.tabs.TabLayout android:id="@id/device_tabs" android:background="?colorSecondary" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="16.0dip" app:tabGravity="fill" app:tabIndicatorColor="#ff5eb5ff" app:tabIndicatorFullWidth="false" app:tabMode="fixed" app:tabTextColor="?colorOnPrimary">
+                        <com.google.android.material.tabs.TabItem android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/ring_hr_cal_tab_band" />
+                        <com.google.android.material.tabs.TabItem android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/ring_hr_cal_tab_ring" />
+                    </com.google.android.material.tabs.TabLayout>
+                </LinearLayout>
+            </ScrollView>
+            <androidx.appcompat.widget.AppCompatButton android:textSize="16.0sp" android:gravity="center" android:id="@id/start_button" android:padding="12.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_margin="20.0dip" android:minHeight="52.0dip" android:text="@string/ring_hr_cal_start" android:textAllCaps="false" />
+        </LinearLayout>
+    </FrameLayout>
+</LinearLayout>

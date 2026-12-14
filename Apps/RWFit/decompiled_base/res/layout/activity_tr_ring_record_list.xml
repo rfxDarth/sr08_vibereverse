@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.example.test.ui.view.TitleView android:id="@id/titleView" android:layout_width="fill_parent" android:layout_height="wrap_content" app:title_text="@string/ring_record_list_title" />
+    <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content">
+        <LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content">
+            <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@id/tab_local" android:paddingTop="8.0dip" android:paddingBottom="8.0dip" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0">
+                <TextView android:textSize="14.0sp" android:textStyle="bold" android:textColor="#ff3392ff" android:id="@id/tv_tab_local" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/ring_record_tab_local" />
+                <View android:id="@id/indicator_local" android:background="#ff3392ff" android:layout_width="24.0dip" android:layout_height="2.5dip" android:layout_marginTop="6.0dip" />
+            </LinearLayout>
+            <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@id/tab_ring" android:paddingTop="8.0dip" android:paddingBottom="8.0dip" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0">
+                <TextView android:textSize="14.0sp" android:textColor="#ff8a94a6" android:id="@id/tv_tab_ring" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/ring_record_tab_ring" />
+                <View android:id="@id/indicator_ring" android:background="@android:color/transparent" android:layout_width="24.0dip" android:layout_height="2.5dip" android:layout_marginTop="6.0dip" />
+            </LinearLayout>
+            <FrameLayout android:layout_gravity="center_vertical" android:id="@id/btn_refresh" android:visibility="gone" android:layout_width="40.0dip" android:layout_height="fill_parent" android:layout_marginEnd="12.0dip">
+                <ImageView android:layout_gravity="center" android:layout_width="20.0dip" android:layout_height="20.0dip" android:src="@drawable/svg_ic_record_refresh" app:tint="#ff8a94a6" />
+            </FrameLayout>
+        </LinearLayout>
+        <View android:background="#338a94a6" android:layout_width="fill_parent" android:layout_height="0.5dip" />
+    </LinearLayout>
+    <FrameLayout android:layout_width="fill_parent" android:layout_height="0.0dip" android:layout_weight="1.0">
+        <androidx.recyclerview.widget.RecyclerView android:id="@id/rv_files" android:paddingTop="2.0dip" android:paddingBottom="16.0dip" android:clipToPadding="false" android:layout_width="fill_parent" android:layout_height="fill_parent" android:paddingStart="16.0dip" android:paddingEnd="16.0dip" />
+        <ProgressBar android:layout_gravity="center" android:id="@id/pb_loading" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:indeterminateTint="#ff3392ff" />
+        <LinearLayout android:gravity="center" android:layout_gravity="center" android:orientation="vertical" android:id="@id/empty_view" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content">
+            <ImageView android:layout_width="44.0dip" android:layout_height="44.0dip" android:src="@drawable/xkt_ic_mic" android:alpha="0.5" app:tint="#ff8a94a6" />
+            <TextView android:textSize="13.0sp" android:textColor="#ff8a94a6" android:gravity="center" android:id="@id/tv_empty" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="12.0dip" android:text="@string/ring_record_empty_ring" />
+        </LinearLayout>
+    </FrameLayout>
+    <FrameLayout android:layout_width="fill_parent" android:layout_height="140.0dip">
+        <FrameLayout android:layout_gravity="center_horizontal" android:id="@id/btn_record" android:background="@drawable/bg_record_mic_fab" android:layout_width="64.0dip" android:layout_height="64.0dip">
+            <ImageView android:layout_gravity="center" android:layout_width="30.0dip" android:layout_height="30.0dip" android:src="@drawable/xkt_ic_mic" />
+        </FrameLayout>
+    </FrameLayout>
+</LinearLayout>

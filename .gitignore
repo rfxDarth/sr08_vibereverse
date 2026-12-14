@@ -1,0 +1,20 @@
+# Local agent/tool environments
+/.agents/
+/.aws/
+/.codex/
+/.idea/
+/Ghidra/
+/REA/
+
+# Build output and temporary files of the matching tools
+/firmware/SR08_V204/reconstructed/build/
+
+# Python-generated caches
+**/__pycache__/
+*.py[cod]
+
+# Local SDK packages and relocated analysis tools
+/Tools/
+
+# Local hardware notes (device MACs etc.)
+/notes/

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:background="?colorPrimary" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.example.test.ui.view.TitleView android:id="@id/titleView" android:layout_width="fill_parent" android:layout_height="wrap_content" app:title_text="@string/hc_title" app:title_text_color="?colorOnPrimary" />
+    <ScrollView android:layout_width="fill_parent" android:layout_height="0.0dip" android:fillViewport="true" android:layout_weight="1.0">
+        <LinearLayout android:orientation="vertical" android:padding="@dimen/dp_10" android:layout_width="fill_parent" android:layout_height="wrap_content">
+            <TextView android:textSize="14.0sp" android:textColor="?colorOnPrimary" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="@string/hc_description" />
+            <com.example.test.ui.view.ActionItemView android:id="@id/syncSwitch" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_10" app:is_show_icon="false" app:item_name="@string/hc_sync_switch" app:item_type="action_switch" />
+            <TextView android:textSize="12.0sp" android:textColor="?colorOnPrimary" android:id="@id/statusHint" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_10" android:layout_marginStart="@dimen/dp_10" />
+            <com.example.test.ui.view.ActionItemView android:id="@id/manageRow" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_10" app:item_name="@string/hc_manage" app:item_resource="@drawable/ring_dev_item_health_connect" />
+            <com.example.test.ui.view.ActionItemView android:id="@id/privacyRow" android:layout_width="fill_parent" android:layout_height="wrap_content" app:item_name="@string/str_privacy_policy" app:item_resource="@mipmap/ic_lock" />
+            <TextView android:textSize="14.0sp" android:textColor="?colorOnPrimary" android:id="@id/typesTitle" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_10" android:text="@string/hc_data_types" />
+            <TextView android:textSize="12.0sp" android:textColor="?colorOnPrimary" android:id="@id/permissions" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_10" />
+            <TextView android:textSize="12.0sp" android:textColor="?colorOnPrimary" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_10" android:text="@string/hc_data_notice" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

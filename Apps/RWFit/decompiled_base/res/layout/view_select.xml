@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="horizontal" android:padding="@dimen/qb_px_10" android:layout_width="fill_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <TextView android:textSize="@dimen/qb_px_16" android:textColor="@color/color_text" android:id="@id/indoorTv" android:background="@drawable/bg_item_select" android:paddingTop="@dimen/qb_px_4" android:paddingBottom="@dimen/qb_px_4" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/str_indoor" android:paddingStart="@dimen/qb_px_16" android:paddingEnd="@dimen/qb_px_16" />
+    <View android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.0" />
+    <TextView android:textSize="@dimen/qb_px_16" android:textColor="@color/color_text" android:id="@id/outdoorTv" android:background="@drawable/bg_item_select" android:paddingTop="@dimen/qb_px_4" android:paddingBottom="@dimen/qb_px_4" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/str_outdoor" android:paddingStart="@dimen/qb_px_16" android:paddingEnd="@dimen/qb_px_16" />
+</LinearLayout>

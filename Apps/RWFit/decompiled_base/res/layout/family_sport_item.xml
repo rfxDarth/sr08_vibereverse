@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:orientation="vertical" android:background="@mipmap/family_sport_base" android:layout_width="fill_parent" android:layout_height="115.0dip" android:layout_margin="10.0dip"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <TextView android:textSize="15.0sp" android:textStyle="bold" android:textColor="#ffffffff" android:id="@id/itemName" android:layout_width="80.0dip" android:layout_height="wrap_content" android:layout_marginTop="18.0dip" android:text="心率" android:layout_marginStart="17.0dip" />
+    <TextView android:textSize="15.0sp" android:textStyle="bold" android:textColor="#ffffffff" android:id="@id/itemValue" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="75.0dip" android:text="100bpm" android:layout_marginStart="17.0dip" />
+    <ImageView android:id="@id/itemPic" android:layout_width="35.0dip" android:layout_height="35.0dip" android:layout_marginTop="20.0dip" android:src="@mipmap/family_sport_heart_rate" android:layout_marginStart="106.0dip" />
+</RelativeLayout>

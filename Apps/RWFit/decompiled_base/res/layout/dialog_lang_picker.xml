@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:background="@drawable/bg_lang_sheet" android:paddingBottom="14.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:paddingStart="18.0dip" android:paddingEnd="18.0dip"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <View android:layout_gravity="center_horizontal" android:background="@drawable/bg_search_input" android:layout_width="36.0dip" android:layout_height="4.0dip" android:layout_marginTop="10.0dip" />
+    <TextView android:textSize="17.0sp" android:textStyle="bold" android:textColor="?colorOnPrimary" android:id="@id/tv_lang_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="14.0dip" android:text="@string/ring_record_pick_lang_title" />
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:background="@drawable/bg_search_input" android:layout_width="fill_parent" android:layout_height="42.0dip" android:layout_marginTop="12.0dip" android:paddingStart="14.0dip" android:paddingEnd="14.0dip">
+        <TextView android:textSize="18.0sp" android:textColor="#ff8a94a6" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="⌕" />
+        <EditText android:textSize="14.0sp" android:textColor="?colorOnPrimary" android:textColorHint="#ff8a94a6" android:id="@id/et_lang_search" android:background="@null" android:layout_width="0.0dip" android:layout_height="fill_parent" android:hint="@string/ring_record_search_lang_hint" android:maxLines="1" android:singleLine="true" android:layout_weight="1.0" android:inputType="text" android:imeOptions="actionSearch" android:paddingStart="8.0dip" android:paddingEnd="8.0dip" />
+        <TextView android:textSize="14.0sp" android:textColor="#ff8a94a6" android:gravity="center" android:id="@id/tv_lang_clear" android:visibility="gone" android:layout_width="22.0dip" android:layout_height="22.0dip" android:text="✕" />
+    </LinearLayout>
+    <ListView android:id="@id/lv_langs" android:paddingBottom="8.0dip" android:scrollbars="none" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="6.0dip" android:divider="@null" android:overScrollMode="never" />
+</LinearLayout>

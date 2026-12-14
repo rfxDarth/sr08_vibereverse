@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:id="@id/ai_sheet_root" android:background="@drawable/bg_ai_sheet_dark" android:paddingBottom="30.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <TextView android:textSize="17.0sp" android:textStyle="bold" android:textColor="#ffffffff" android:id="@id/tv_ai_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="20.0dip" android:text="@string/ai_service_title" android:layout_marginStart="18.0dip" />
+    <TextView android:textSize="12.0sp" android:textColor="#ff8a94a6" android:id="@id/tv_ai_subtitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4.0dip" android:text="@string/ai_service_subtitle" android:layout_marginStart="18.0dip" />
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/opt_report" android:background="@drawable/bg_ai_option_dark" android:padding="14.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="16.0dip" android:layout_marginStart="16.0dip" android:layout_marginEnd="16.0dip">
+        <ImageView android:background="@drawable/bg_ai_icon_blue" android:padding="11.0dip" android:layout_width="46.0dip" android:layout_height="46.0dip" android:src="@drawable/svg_ic_ai_report" android:contentDescription="@null" app:tint="#ff3392ff" />
+        <LinearLayout android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="12.0dip">
+            <TextView android:textSize="15.0sp" android:textStyle="bold" android:textColor="#ffffffff" android:id="@id/tv_report_name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/ring_item_ai_report" />
+            <TextView android:textSize="12.0sp" android:textColor="#ff8a94a6" android:id="@id/tv_report_desc" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2.0dip" android:text="@string/ring_item_ai_report_desc" />
+        </LinearLayout>
+        <TextView android:textSize="20.0sp" android:textColor="#ff8a94a6" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="›" />
+    </LinearLayout>
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/opt_chat" android:background="@drawable/bg_ai_option_dark" android:padding="14.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="10.0dip" android:layout_marginStart="16.0dip" android:layout_marginEnd="16.0dip">
+        <ImageView android:background="@drawable/bg_ai_icon_blue" android:padding="11.0dip" android:layout_width="46.0dip" android:layout_height="46.0dip" android:src="@drawable/xkt_ic_ai_chat" android:contentDescription="@null" app:tint="#ff3392ff" />
+        <LinearLayout android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="12.0dip">
+            <TextView android:textSize="15.0sp" android:textStyle="bold" android:textColor="#ffffffff" android:id="@id/tv_chat_name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/ai_service_chat_name" />
+            <TextView android:textSize="12.0sp" android:textColor="#ff8a94a6" android:id="@id/tv_chat_desc" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2.0dip" android:text="@string/ai_service_chat_desc" />
+        </LinearLayout>
+        <TextView android:textSize="20.0sp" android:textColor="#ff8a94a6" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="›" />
+    </LinearLayout>
+</LinearLayout>
