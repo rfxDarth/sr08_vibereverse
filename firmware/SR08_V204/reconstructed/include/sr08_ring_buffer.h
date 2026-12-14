@@ -26,6 +26,6 @@ uint32_t peek_ring_buffer_entry(const struct sr08_ring_buffer *queue, void *outp
 void advance_queue_tail_if_nonempty(struct sr08_ring_buffer *queue);
 void enqueue_ring_record_overwriting_oldest(struct sr08_ring_buffer *queue, const void *source_record);
 void enqueue_ring_record_if_space(struct sr08_ring_buffer *queue, const void *source_record);
-void search_circular_record_queue_insert_missing_at_2f2c(const void *record, uint32_t record_size_bytes);
+void queue_event_record_matching_prefix(const void *record, uint32_t record_size_bytes);
 
 #endif

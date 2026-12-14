@@ -38,7 +38,7 @@ struct app_command_record
 
 extern uint32_t get_ble_base_time_ms(void);
 extern void format_hex_dump_line(const uint8_t *bytes, uint32_t length);
-extern void store_measurement_value_divided_by_1000(void);
+extern void store_ble_time_seconds(void);
 extern void queue_initial_records_on_app_link(void);
 extern void maybe_request_connection_param_update(void);
 extern void update_device_settings_and_timeout_if_value_low(uint32_t value, uint16_t setting, uint16_t mode);
@@ -128,7 +128,7 @@ void user_catch_rest_hndl(ke_msg_id_t const msgid,
                 record.command = msg_param->value[0];
                 memcpy(record.data, &msg_param->value[1], sizeof(record.data));
                 enqueue_ring_record_if_space(&event_record_queue_state.secondary_ring, &record);
-                store_measurement_value_divided_by_1000();
+                store_ble_time_seconds();
 
                 switch (msg_param->value[0])
                 {

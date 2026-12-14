@@ -8,8 +8,8 @@
 #include "firmware/SR08_V204/reconstructed/include/sr08_shared_context.h"
 
 extern uint8_t read_current_record_value_byte(void);
-extern void search_queue_and_insert_limit_twenty(const void *record);
-extern void copy_six_profile_bytes_from_offsets_two_to_seven(uint8_t *destination);
+extern void queue_event_record_if_new(const void *record);
+extern void copy_ble_address_reversed(uint8_t *destination);
 extern void queue_command_0c_with_crc32(void);
 extern void prepare_sensor_configuration_stack_record(void);
 extern void queue_computed_status_records(void);
@@ -38,11 +38,11 @@ void queue_initial_records_on_app_link(void)
         record[8] = 0;
         configuration.words[1] = 0x001700cc;
         configuration.words[0] = CONFIGURATION_RECORD;
-        search_queue_and_insert_limit_twenty(record);
+        queue_event_record_if_new(record);
         memset(&record[1], 0, 19);
         record[0] = CONFIGURATION_RECORD;
-        copy_six_profile_bytes_from_offsets_two_to_seven(&record[1]);
-        search_queue_and_insert_limit_twenty(record);
+        copy_ble_address_reversed(&record[1]);
+        queue_event_record_if_new(record);
         queue_command_0c_with_crc32();
         prepare_sensor_configuration_stack_record();
         queue_computed_status_records();

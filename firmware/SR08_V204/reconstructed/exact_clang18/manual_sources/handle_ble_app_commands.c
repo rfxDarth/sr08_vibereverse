@@ -10,13 +10,13 @@
  *    speculated with V204's `add r1, sp, #88` before the length test;
  *  - the peek test at probability 0.66: without the case-48 `data` load, `data` and the queue-state base differ by
  *    about 1% in spill weight, and this sets which one the run-count loop's `count` evicts (V204: r6);
- *  - case 23 queues its own reply (`search_queue_and_insert_limit_twenty(reply); continue;`), so branch folding
+ *  - case 23 queues its own reply (`queue_event_record_if_new(reply); continue;`), so branch folding
  *    merges only the call with the shared tail, as in V204;
  *  - the remaining __builtin_expect_with_probability hints and annotated pointers (reply/stamp/out, opaque_data)
  *    fix block placement and store order; each was found by a real-link search.
  * Uses RAM symbol hourly_record_bitmap (0x07fd07f0, data/V204_ram_symbols.json). */
 /* BLE command handler (custom profile writes). Each 20-byte command record queued in the secondary event ring
- * is taken in turn; the reply starts as a copy of the command and is queued (search_queue_and_insert_limit_twenty)
+ * is taken in turn; the reply starts as a copy of the command and is queued (queue_event_record_if_new)
  * unless the case sends nothing or something else.
  * 1 set time, 2 user height -> stride, 3 status records, 4 start a measurement, 7 find-ring on/off,
  * 10 word 0x58, 11/12/32 sensor commands, 14 display-image unlock keys, 16 quarter-hour step sync for day d,
@@ -43,14 +43,14 @@
 extern struct sr08_clock_timekeeping_state clock_timekeeping_state;
 extern uint32_t hourly_record_bitmap[25];
 extern uint8_t device_control_state[];
-extern void search_queue_and_insert_limit_twenty(const void *record);
+extern void queue_event_record_if_new(const void *record);
 extern void queue_computed_status_records(void);
 extern void initialize_and_dispatch_three_byte_request(uint32_t command, uint32_t a, uint32_t b);
 extern void queue_command_0c_with_crc32(void);
 extern void prepare_sensor_configuration_stack_record(void);
-extern void initialize_display_image_region_and_fixed_header(void);
+extern void erase_history_and_reset_settings(void);
 extern void save_quarter_hour_history_record(void);
-extern void translate_rom_result_to_display_coordinates(uint32_t timestamp);
+extern void erase_history_flash_for_day(uint32_t timestamp);
 extern void reset_mode_state_and_publish_status_records(void);
 extern void maybe_request_connection_param_update(void);
 extern uint32_t crc32_update_buffer(uint32_t crc, const uint8_t *data, uint32_t length);
@@ -152,7 +152,7 @@ static void set_clock_time(const uint8_t *data)
             device_control_state[14] = 0;
         }
         save_quarter_hour_history_record();
-        translate_rom_result_to_display_coordinates(time);
+        erase_history_flash_for_day(time);
         reset_mode_state_and_publish_status_records();
     }
     clock_timekeeping_state.hardware_tick_baseline = base_time;
@@ -247,7 +247,7 @@ void handle_ble_app_commands(void)
                 stride = __builtin_annotation(20, "s20");
             }
             ctx_u16(0x36) = stride;
-            search_queue_and_insert_limit_twenty(reply);
+            queue_event_record_if_new(reply);
         }
             /* fallthrough */
         case 3:
@@ -283,18 +283,18 @@ void handle_ble_app_commands(void)
             uint32_t key_a = co_read32p(key);
             uint32_t key_b = co_read32p(&key[4]);
             if (key_a == 0x98badcfe && key_b == 0x10325476) {
-                initialize_display_image_region_and_fixed_header();
+                erase_history_and_reset_settings();
                 if (data[8] != 0)
-                    build_mode_status_record_select_corresponding_at_43a4(1);
+                    reset_device_with_boot_mode(1);
                 else
-                    build_mode_status_record_select_corresponding_at_43a4(0);
+                    reset_device_with_boot_mode(0);
             } else if (key_a == 0x34123412 && key_b == 0x34123412) {
-                initialize_display_image_region_and_fixed_header();
-                build_mode_status_record_select_corresponding_at_43a4(0);
+                erase_history_and_reset_settings();
+                reset_device_with_boot_mode(0);
             } else if (__builtin_expect_with_probability(key_a == 0x12121212 && key_b == 0x12121212, 1, 0.0909)) {
-                initialize_display_image_region_and_fixed_header();
+                erase_history_and_reset_settings();
                 if (__builtin_expect_with_probability(data[8] != 0, 1, 0.143))
-                    build_mode_status_record_select_corresponding_at_43a4(2);
+                    reset_device_with_boot_mode(2);
             }
             break;
         }
@@ -310,7 +310,7 @@ void handle_ble_app_commands(void)
             }
             reply[0] = 0x90;
             reply[1] = 0xff;
-            search_queue_and_insert_limit_twenty(reply);
+            queue_event_record_if_new(reply);
             continue;
         }
         case 20: {
@@ -348,7 +348,7 @@ void handle_ble_app_commands(void)
             break;
         case 23:
             reply[0] = 0x97;
-            search_queue_and_insert_limit_twenty(reply);
+            queue_event_record_if_new(reply);
             continue;
         case 25: {
             uint8_t interval = data[5];
@@ -359,7 +359,7 @@ void handle_ble_app_commands(void)
             uint32_t hour = __builtin_annotation(3600, "hour");
             sr08_shared_context.measurement_schedule.start_seconds = data[0] * hour + data[1] * 60;
             sr08_shared_context.measurement_schedule.end_seconds = data[2] * hour + data[3] * 60;
-            search_queue_and_insert_limit_twenty(reply);
+            queue_event_record_if_new(reply);
             continue;
         }
         case 29:
@@ -390,7 +390,7 @@ void handle_ble_app_commands(void)
                 continue;
             erase_flash_range(0x64000, 0x1000);
             spi_flash_access(name, 0x64000, 20, SR08_FLASH_PROGRAM);
-            search_queue_and_insert_limit_twenty(reply);
+            queue_event_record_if_new(reply);
             platform_reset(0);
             continue;
         }
@@ -403,7 +403,7 @@ void handle_ble_app_commands(void)
             now = clock_timekeeping_state.current_timestamp;
             stamp = now - now % 86400 + data[0] * (uint32_t)__builtin_annotation(-86400, "nd37") + 86040;
             PUT_LE32(out, stamp);
-            search_queue_and_insert_limit_twenty(reply);
+            queue_event_record_if_new(reply);
             continue;
         }
         case 22: {
@@ -455,7 +455,7 @@ void handle_ble_app_commands(void)
             break;
         }
         case 67:
-            switch_to_display_state_zero_if_fourteen();
+            dismiss_incoming_call_screen();
             enqueue_ring_record_if_space(&event_record_queue_state.ring, reply);
             continue;
         case 72:
@@ -502,6 +502,6 @@ void handle_ble_app_commands(void)
             }
             break;
         }
-        search_queue_and_insert_limit_twenty(reply);
+        queue_event_record_if_new(reply);
     }
 }

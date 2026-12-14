@@ -12,5 +12,5 @@ initialize_and_dispatch_three_byte_request(uint8_t first, uint8_t second, uint8_
     packet_buffer.three_byte_request.first = first;
     packet_buffer.three_byte_request.second = second;
     packet_buffer.three_byte_request.third = third;
-    search_circular_record_queue_insert_missing_at_2f2c(&packet_buffer, SR08_THREE_BYTE_REQUEST_RECORD_SIZE);
+    queue_event_record_matching_prefix(&packet_buffer, SR08_THREE_BYTE_REQUEST_RECORD_SIZE);
 }

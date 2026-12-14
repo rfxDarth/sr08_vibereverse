@@ -29,7 +29,7 @@ void probe_and_configure_accelerometer(void)
         __atomic_signal_fence(__ATOMIC_SEQ_CST);
     } else {
         device_state->sensor_variant = 2;
-        process_two_packed_input_bytes_update_at_8ad8(30, 5);
+        i2c_write_register(30, 5);
     }
     i2c_write_register_table(v204_data_07fcfacc);
 }

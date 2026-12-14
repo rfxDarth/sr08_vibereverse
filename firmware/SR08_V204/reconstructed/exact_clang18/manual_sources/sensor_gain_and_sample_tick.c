@@ -37,15 +37,15 @@ extern void combine_two_six_byte_records_into_words(uint32_t *output);
 extern void synchronize_callback_values_and_notify(void);
 extern uint32_t read_sensor_fifo_into_sample_window(uint32_t window);
 extern int32_t get_motion_validated_measurement(void);
-extern void dispatch_radio_state_action_block_at_86b8(uint32_t action);
-extern void publish_enabled_sensor_field_trigger_periodic_at_8774(void);
-extern void six_way_command_dispatch_default_branch_at_8040(uint32_t action);
-extern void dispatch_enabled_indicator_fields_for_device_status(void);
-extern void configure_radio_state_and_send_command_6a(void);
+extern void run_spo2_sensor_action(uint32_t action);
+extern void ppg_write_spo2_fields(void);
+extern void run_heart_rate_sensor_action(uint32_t action);
+extern void ppg_write_heart_rate_fields(void);
+extern void ppg_apply_profile_registers(void);
 extern uint32_t reinit_sensor_controller_state(void);
 extern uint32_t apply_pending_record_operation_to_items_while_active();
 extern void build_and_copy_compact_sensor_status_reply(void *output);
-extern uint32_t dispatch_batch_item_three_sign_extended_at_ee4c(const int32_t *left, const int32_t *right,
+extern uint32_t process_sensor_frame_batch(const int32_t *left, const int32_t *right,
                                                                 uint32_t setting_a, uint32_t setting_b, uint32_t count,
                                                                 const int16_t *x, const int16_t *y, const int16_t *z);
 extern void serialize_measurement_record_by_mode(void *output);
@@ -113,9 +113,9 @@ static void calibrate_gain_mode0(void)
         GC.phase_58 = phase;
     }
     if (phase == 3)
-        six_way_command_dispatch_default_branch_at_8040(4);
+        run_heart_rate_sensor_action(4);
     else
-        dispatch_enabled_indicator_fields_for_device_status();
+        ppg_write_heart_rate_fields();
 }
 
 static void calibrate_leds_mode1(void)
@@ -204,9 +204,9 @@ static void calibrate_leds_mode1(void)
         }
     }
     if (__builtin_expect_with_probability(step == 4, 1, 0.667))
-        dispatch_radio_state_action_block_at_86b8(4);
+        run_spo2_sensor_action(4);
     else
-        publish_enabled_sensor_field_trigger_periodic_at_8774();
+        ppg_write_spo2_fields();
 }
 
 static int read_level(int32_t *level)
@@ -262,8 +262,8 @@ static void process_samples_mode1(void)
                 DS[4] = on;
                 if (__builtin_expect_with_probability(r > 3000, 1, 0.6)) {
                     reinit_measurement_algorithm_state();
-                    dispatch_radio_state_action_block_at_86b8(0);
-                    dispatch_radio_state_action_block_at_86b8(3);
+                    run_spo2_sensor_action(0);
+                    run_spo2_sensor_action(3);
                 } else
                     initialize_radio_scan_and_mark_state_ready();
                 return;
@@ -275,13 +275,13 @@ static void process_samples_mode1(void)
     if (out_of_range) {
         if (--DS[5] == 0) {
             DS[5] = 3;
-            dispatch_radio_state_action_block_at_86b8(5);
+            run_spo2_sensor_action(5);
         }
     } else
         DS[5] = 3;
     uint8_t state = DS[3];
     if (state == 1)
-        dispatch_batch_item_three_sign_extended_at_ee4c(sensor_sample_window.left, sensor_sample_window.right, led_a,
+        process_sensor_frame_batch(sensor_sample_window.left, sensor_sample_window.right, led_a,
                                                         led_b, sensor_sample_window.count, buffer, buffer, buffer);
     uint8_t copy[16] __attribute__((aligned(4)));
     struct serialized_record record;
@@ -344,15 +344,15 @@ sensor_gain_and_sample_tick(void)
             DS[1] = state;
             if (state == 0) {
                 DCS[27] = 0;
-                ensure_radio_profile_then_scan_paired_bytes(
+                ppg_write_register_table(
                     sensor_state0_setup_pairs);
                 GC.gain_50 = 0;
-                configure_radio_state_and_send_command_6a();
+                ppg_apply_profile_registers();
                 DCS[17] = 1;
             } else if (state == 1) {
                 reinit_sensor_controller_state();
-                six_way_command_dispatch_default_branch_at_8040(0);
-                six_way_command_dispatch_default_branch_at_8040(3);
+                run_heart_rate_sensor_action(0);
+                run_heart_rate_sensor_action(3);
             }
         }
     }
@@ -363,7 +363,7 @@ sensor_gain_and_sample_tick(void)
     if (__builtin_expect_with_probability((level < 100000 || level > 400000) && state_nonzero(state), 1, 0.6)) {
         if (--DS[2] == 0) {
             DS[2] = 3;
-            six_way_command_dispatch_default_branch_at_8040(5);
+            run_heart_rate_sensor_action(5);
             state = DS[0];
         }
     } else

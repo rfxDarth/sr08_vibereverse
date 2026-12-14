@@ -113,10 +113,10 @@ extern void dia_srand(uint32_t seed);
 extern void ble_init(uint32_t base);
 extern void calibrate_rcx20(void);
 extern void read_rcx_freq(void);
-extern const uint8_t *validate_cached_text_payload_return_install_at_8fb0(uint8_t *length);
+extern const uint8_t *load_device_name_from_flash(uint8_t *length);
 extern void ke_task_create(uint32_t task, const void *desc);
 extern void ke_state_set(const uint16_t id, const uint8_t state_id);
-extern void copy_six_profile_bytes_from_offsets_two_to_seven(uint8_t *out);
+extern void copy_ble_address_reversed(uint8_t *out);
 extern void spi_flash_access(void *buffer, uint32_t address, uint32_t length, uint32_t write);
 extern void lld_sleep_init_func(void);
 extern void rwip_schedule(void);
@@ -148,7 +148,7 @@ extern const char uart_newline_string[];
 extern void process_sensor_sample_and_maybe_save_record(void);
 extern void history_sync_tick(void);
 extern void step_counter_tick(void);
-extern void return_without_action_at_31f4(void);
+extern void empty_timer_slot_callback(void);
 extern void update_heart_rate_spo2_results(void);
 extern void handle_ble_app_commands(void);
 extern void clock_tick_and_run_periodic_tasks(void);
@@ -358,7 +358,7 @@ static inline __attribute__((always_inline)) void system_init(void)
     G56D0(uint32_t, 96) = 0;
     { /* length scoped: V204 shares its slot with the address[6] buffer */
     uint8_t length;
-    const uint8_t *name = validate_cached_text_payload_return_install_at_8fb0(&length);
+    const uint8_t *name = load_device_name_from_flash(&length);
     G574C(uint8_t, 72) = (uint8_t)length;
     __builtin_memcpy((uint8_t *)&merged_globals_574c + 73, name, (uint8_t)length);
     }
@@ -371,7 +371,7 @@ static inline __attribute__((always_inline)) void system_init(void)
     /* one plain 8-byte store: V204 loads both words (high first) before the two str */
     *(uint64_t *)((uint8_t *)&merged_globals_574c + 40) = 0xff0f1812fef50305ULL;
     uint8_t address[6];
-    copy_six_profile_bytes_from_offsets_two_to_seven(address);
+    copy_ble_address_reversed(address);
     __builtin_memcpy((uint8_t *)&merged_globals_574c + 50, address, 6);
     G574C(uint16_t, 60) = 23;
     G574C(uint32_t, 56) = __builtin_annotation(0x000100cc, "c");
@@ -519,7 +519,7 @@ static inline __attribute__((always_inline)) void vendor_first_powered_init(uint
     write_indexed_timing_record(5, 1000, (uint32_t)process_sensor_sample_and_maybe_save_record);
     write_indexed_timing_record(3, 1, (uint32_t)history_sync_tick);
     write_indexed_timing_record(2, 20, (uint32_t)step_counter_tick);
-    write_indexed_timing_record(1, 500, (uint32_t)return_without_action_at_31f4);
+    write_indexed_timing_record(1, 500, (uint32_t)empty_timer_slot_callback);
     write_indexed_timing_record(4, 1000, (uint32_t)update_heart_rate_spo2_results);
     write_indexed_timing_record(7, 10, (uint32_t)handle_ble_app_commands);
     write_indexed_timing_record(8, 1, (uint32_t)clock_tick_and_run_periodic_tasks);

@@ -3,7 +3,7 @@
 
 #include <stdint.h>
 
-extern void read_three_callback_values_between_mode_at_85a0(uint8_t first_index, uint8_t second_index);
+extern void ppg_read_sample_registers(uint8_t first_index, uint8_t second_index);
 
 enum { SR08_CALLBACK_INDEXES_PER_MODE = 3 };
 
@@ -13,7 +13,7 @@ enum { SR08_CALLBACK_INDEXES_PER_MODE = 3 };
         uint32_t callback_window_start = (uint32_t)mode * SR08_CALLBACK_INDEXES_PER_MODE;                              \
         uint8_t first_index = (uint8_t)(callback_window_start - (first_offset));                                       \
         uint8_t second_index = (uint8_t)(callback_window_start - (second_offset));                                     \
-        read_three_callback_values_between_mode_at_85a0(first_index, second_index);                                    \
+        ppg_read_sample_registers(first_index, second_index);                                    \
     }
 
 #endif

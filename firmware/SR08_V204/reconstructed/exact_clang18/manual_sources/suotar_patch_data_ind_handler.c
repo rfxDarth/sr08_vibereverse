@@ -41,7 +41,7 @@ struct __attribute__((packed)) unaligned_u16 {
 #define UNALIGNED_U16(p) (((struct unaligned_u16 *)(p))->value)
 
 #include "firmware/SR08_V204/reconstructed/include/sr08_flash_operation.h"
-extern void store_measurement_value_divided_by_1000(void);
+extern void store_ble_time_seconds(void);
 
 /* V204 inlines this adapter at each write; retain that call graph. */
 static __attribute__((always_inline)) inline int32_t app_flash_write_data(uint8_t *data, uint32_t address,
@@ -124,7 +124,7 @@ static void app_suotar_img_hdlr(void) {
     int32_t ret;
     uint32_t i;
 
-    store_measurement_value_divided_by_1000();
+    store_ble_time_seconds();
 
     // Update CRC
     for (i = 0; i < merged_globals_56d0.suota_block_idx; i++) {

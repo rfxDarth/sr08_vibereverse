@@ -11,5 +11,5 @@ clear_radio_flag_and_configure_state(void) {
     configuration_state->scan_initialization_status = 0;
     const struct sr08_radio_command_pair *paired_bytes;
     paired_bytes = (const struct sr08_radio_command_pair *)0x07fcfb18u;
-    ensure_radio_profile_then_scan_paired_bytes(paired_bytes);
+    ppg_write_register_table(paired_bytes);
 }

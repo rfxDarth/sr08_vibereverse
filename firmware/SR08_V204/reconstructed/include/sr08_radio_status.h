@@ -8,7 +8,7 @@
 #define SR08_RADIO_STATUS_READY_VALUE 0x0044u
 
 void restore_radio_profile_before_command(void);
-void fill_hardware_fifo_optionally_report_state_at_89b0(uint32_t command, uint8_t *destination, uint32_t byte_count);
+void i2c_read_registers(uint32_t command, uint8_t *destination, uint32_t byte_count);
 
 /* Restore the configured profile before issuing a command when status is stale. */
 #define SR08_ENSURE_RADIO_PROFILE_READY()                                                                              \

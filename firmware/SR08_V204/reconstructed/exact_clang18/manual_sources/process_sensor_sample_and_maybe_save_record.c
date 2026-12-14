@@ -19,7 +19,7 @@ extern uint8_t sr08_shared_context[];
 extern void battery_service_tick(void);
 extern void queue_initial_records_on_app_link(void);
 extern void copy_ring_buffer_entry_if_index_available(struct sr08_ring_buffer *queue, uint32_t index, void *destination);
-extern int8_t scan_bounded_record_range_until_callback_at_87f4(void);
+extern int8_t check_time_event_window(void);
 extern void store_fresh_sensor_reading(void);
 
 #define radio_state ((uint8_t *)&device_control_state)
@@ -101,7 +101,7 @@ phase_done:;
     int8_t result;
     switch (*check_state) {
     case START_CHECK:
-        result = scan_bounded_record_range_until_callback_at_87f4();
+        result = check_time_event_window();
         arch_printf((const uint8_t *)"start check ret=%d\n", result);
         if (result == -1)
             goto clear;
@@ -109,7 +109,7 @@ phase_done:;
             update_mode_flags_and_transitions(1u << 14);
         break;
     case SAVE_CHECK:
-        result = scan_bounded_record_range_until_callback_at_87f4();
+        result = check_time_event_window();
         arch_printf((const uint8_t *)"save check ret=%d\n", result);
         if (result == 0)
             break;

@@ -5,7 +5,7 @@ SECTIONS
   .v204.auto.07fc0110 0x07fc0110 : { KEEP(*(.v204.auto.07fc0110)) }
   .v204.auto.07fc011e 0x07fc011e : { KEEP(*(.v204.auto.07fc011e)) }
   .v204.auto.07fc0120 0x07fc0120 : { KEEP(*(.v204.auto.07fc0120)) }
-  .v204.func.07fc0130 0x07fc0130 : { KEEP(*(.text.reset_entry_stack_setup_startup_callback_at_0130)) }
+  .v204.func.07fc0130 0x07fc0130 : { KEEP(*(.text.microlib_main)) }
   .v204.func.07fc0138 0x07fc0138 : { KEEP(*(.text.main_entry_thunk)) }
   .v204.auto.07fc013c 0x07fc013c : { KEEP(*(.v204.auto.07fc013c)) }
   .v204.auto.07fc0140 0x07fc0140 : { KEEP(*(.v204.auto.07fc0140)) }
@@ -45,7 +45,7 @@ SECTIONS
   .v204.func.07fc09dc 0x07fc09dc : { KEEP(*(.text.PATCHED_gapm_reset_cmd_handler)) }
   .v204.func.07fc0a2a 0x07fc0a2a : { KEEP(*(.text.PATCHED_hci_command_handler)) }
   .v204.auto.07fc0a66 0x07fc0a66 : { KEEP(*(.v204.auto.07fc0a66)) }
-  .v204.func.07fc0a94 0x07fc0a94 : { KEEP(*(.text.dispatch_indirect_record_path_0a2a)) }
+  .v204.func.07fc0a94 0x07fc0a94 : { KEEP(*(.text.PATCHED_hci_command_handler_at_0a94)) }
   .v204.func.07fc0a98 0x07fc0a98 : { KEEP(*(.text.l2cc_handle_invalid_pdu)) }
   .v204.func.07fc0bac 0x07fc0bac : { KEEP(*(.text.PATCHED_hci_acl_data_rx_handler)) }
   .v204.func.07fc0e18 0x07fc0e18 : { KEEP(*(.text.JT_l2cc_pdu_unpack_func)) }
@@ -84,7 +84,7 @@ SECTIONS
   .v204.func.07fc1b88 0x07fc1b88 : { KEEP(*(.text.round_v204_float_value_from_status)) }
   .v204.func.07fc1b98 0x07fc1b98 : { KEEP(*(.text.normalize_and_round_v204_software_float)) }
   .v204.auto.07fc1c0a 0x07fc1c0a : { KEEP(*(.v204.auto.07fc1c0a)) }
-  .v204.func.07fc1c0c 0x07fc1c0c : { KEEP(*(.text.write_one_to_peripheral_status_register)) }
+  .v204.func.07fc1c0c 0x07fc1c0c : { KEEP(*(.text.ADC_Handler)) }
   .v204.func.07fc1c18 0x07fc1c18 : { KEEP(*(.text.BLE_WAKEUP_LP_Handler)) }
   .v204.auto.07fc1cc6 0x07fc1cc6 : { KEEP(*(.v204.auto.07fc1cc6)) }
   .v204.func.07fc1cdc 0x07fc1cdc : { KEEP(*(.text.GPIO0_Handler)) }
@@ -104,7 +104,7 @@ SECTIONS
   .v204.func.07fc1e4c 0x07fc1e4c : { KEEP(*(.text.RADIOCNTL_Handler)) }
   .v204.auto.07fc1e4e 0x07fc1e4e : { KEEP(*(.v204.auto.07fc1e4e)) }
   .v204.func.07fc1e50 0x07fc1e50 : { KEEP(*(.text.i2c_eeprom_initialize)) }
-  .v204.func.07fc1e60 0x07fc1e60 : { KEEP(*(.text.process_radio_state_if_active)) }
+  .v204.func.07fc1e60 0x07fc1e60 : { KEEP(*(.text.SWTIM_Handler)) }
   .v204.func.07fc1e70 0x07fc1e70 : { KEEP(*(.text.integer_square_root_restoring)) }
   .v204.auto.07fc1ea2 0x07fc1ea2 : { KEEP(*(.v204.auto.07fc1ea2)) }
   .v204.func.07fc1ea4 0x07fc1ea4 : { KEEP(*(.text.UART2_Handler)) }
@@ -128,8 +128,8 @@ SECTIONS
   .v204.auto.07fc20ec 0x07fc20ec : { KEEP(*(.v204.auto.07fc20ec)) }
   .v204.func.07fc20f0 0x07fc20f0 : { KEEP(*(.text.battery_service_tick)) }
   .v204.func.07fc2488 0x07fc2488 : { KEEP(*(.text.gate_mode_activation_on_sensor_flags)) }
-  .v204.func.07fc24c6 0x07fc24c6 : { KEEP(*(.text.search_queue_and_insert_limit_twenty)) }
-  .v204.func.07fc24d0 0x07fc24d0 : { KEEP(*(.text.search_queue_and_insert_limit_one)) }
+  .v204.func.07fc24c6 0x07fc24c6 : { KEEP(*(.text.queue_event_record_if_new)) }
+  .v204.func.07fc24d0 0x07fc24d0 : { KEEP(*(.text.queue_event_record_replacing_same_type)) }
   .v204.auto.07fc24da 0x07fc24da : { KEEP(*(.v204.auto.07fc24da)) }
   .v204.func.07fc24dc 0x07fc24dc : { KEEP(*(.text.search_circular_record_queue_and_compact_if_needed)) }
   .v204.func.07fc2568 0x07fc2568 : { KEEP(*(.text.initialize_configuration_record_defaults)) }
@@ -142,20 +142,20 @@ SECTIONS
   .v204.auto.07fc2b60 0x07fc2b60 : { KEEP(*(.v204.auto.07fc2b60)) }
   .v204.auto.07fc2bac 0x07fc2bac : { KEEP(*(.v204.auto.07fc2bac)) }
   .v204.auto.07fc2d74 0x07fc2d74 : { KEEP(*(.v204.auto.07fc2d74)) }
-  .v204.func.07fc2da8 0x07fc2da8 : { KEEP(*(.text.read_state_word_at_10_with_record_flag_clamp)) }
+  .v204.func.07fc2da8 0x07fc2da8 : { KEEP(*(.text.get_param_update_conn_interval)) }
   .v204.func.07fc2dc4 0x07fc2dc4 : { KEEP(*(.text.maybe_request_connection_param_update)) }
   .v204.auto.07fc2e18 0x07fc2e18 : { KEEP(*(.v204.auto.07fc2e18)) }
   .v204.func.07fc2e1c 0x07fc2e1c : { KEEP(*(.text.update_device_settings_and_timeout_if_value_low)) }
   .v204.auto.07fc2e4a 0x07fc2e4a : { KEEP(*(.v204.auto.07fc2e4a)) }
-  .v204.func.07fc2e50 0x07fc2e50 : { KEEP(*(.text.replace_state_timer_with_600_delay)) }
+  .v204.func.07fc2e50 0x07fc2e50 : { KEEP(*(.text.restart_param_update_request_timer)) }
   .v204.auto.07fc2e68 0x07fc2e68 : { KEEP(*(.v204.auto.07fc2e68)) }
-  .v204.func.07fc2e6c 0x07fc2e6c : { KEEP(*(.text.store_measurement_value_divided_by_1000)) }
+  .v204.func.07fc2e6c 0x07fc2e6c : { KEEP(*(.text.store_ble_time_seconds)) }
   .v204.func.07fc2e80 0x07fc2e80 : { KEEP(*(.text.conditionally_initialize_peripheral_and_schedule_service)) }
   .v204.func.07fc2ea8 0x07fc2ea8 : { KEEP(*(.text.enqueue_ring_record_if_space)) }
   .v204.func.07fc2ed6 0x07fc2ed6 : { KEEP(*(.text.enqueue_ring_record_overwriting_oldest)) }
   .v204.func.07fc2efc 0x07fc2efc : { KEEP(*(.text.advance_ring_s_queue_and_submit_entry)) }
   .v204.auto.07fc2f28 0x07fc2f28 : { KEEP(*(.v204.auto.07fc2f28)) }
-  .v204.func.07fc2f2c 0x07fc2f2c : { KEEP(*(.text.search_circular_record_queue_insert_missing_at_2f2c)) }
+  .v204.func.07fc2f2c 0x07fc2f2c : { KEEP(*(.text.queue_event_record_matching_prefix)) }
   .v204.auto.07fc2f88 0x07fc2f88 : { KEEP(*(.v204.auto.07fc2f88)) }
   .v204.func.07fc2f8c 0x07fc2f8c : { KEEP(*(.text.advance_queue_tail_if_nonempty)) }
   .v204.func.07fc2fa4 0x07fc2fa4 : { KEEP(*(.text.copy_ring_buffer_entry_if_index_available)) }
@@ -169,9 +169,9 @@ SECTIONS
   .v204.auto.07fc3110 0x07fc3110 : { KEEP(*(.v204.auto.07fc3110)) }
   .v204.func.07fc3148 0x07fc3148 : { KEEP(*(.text.convert_number_to_display_digits)) }
   .v204.auto.07fc31c0 0x07fc31c0 : { KEEP(*(.v204.auto.07fc31c0)) }
-  .v204.func.07fc31d4 0x07fc31d4 : { KEEP(*(.text.reset_transition_state_and_store_scaled_value)) }
+  .v204.func.07fc31d4 0x07fc31d4 : { KEEP(*(.text.reset_display_multiplex_state)) }
   .v204.auto.07fc31ee 0x07fc31ee : { KEEP(*(.v204.auto.07fc31ee)) }
-  .v204.func.07fc31f4 0x07fc31f4 : { KEEP(*(.text.return_without_action_at_31f4)) }
+  .v204.func.07fc31f4 0x07fc31f4 : { KEEP(*(.text.empty_timer_slot_callback)) }
   .v204.auto.07fc31f6 0x07fc31f6 : { KEEP(*(.v204.auto.07fc31f6)) }
   .v204.func.07fc31f8 0x07fc31f8 : { KEEP(*(.text.app_easy_gap_confirm)) }
   .v204.auto.07fc321c 0x07fc321c : { KEEP(*(.v204.auto.07fc321c)) }
@@ -208,7 +208,7 @@ SECTIONS
   .v204.auto.07fc3aa2 0x07fc3aa2 : { KEEP(*(.v204.auto.07fc3aa2)) }
   .v204.func.07fc3ab0 0x07fc3ab0 : { KEEP(*(.text.send_hid_report_update)) }
   .v204.auto.07fc3b20 0x07fc3b20 : { KEEP(*(.v204.auto.07fc3b20)) }
-  .v204.func.07fc3b40 0x07fc3b40 : { KEEP(*(.text.switch_to_display_state_zero_if_fourteen)) }
+  .v204.func.07fc3b40 0x07fc3b40 : { KEEP(*(.text.dismiss_incoming_call_screen)) }
   .v204.auto.07fc3b52 0x07fc3b52 : { KEEP(*(.v204.auto.07fc3b52)) }
   .v204.func.07fc3b58 0x07fc3b58 : { KEEP(*(.text.enqueue_typed_operation_record)) }
   .v204.func.07fc3b78 0x07fc3b78 : { KEEP(*(.text.switch_display_state_and_run_hooks)) }
@@ -235,7 +235,7 @@ SECTIONS
   .v204.auto.07fc41ca 0x07fc41ca : { KEEP(*(.v204.auto.07fc41ca)) }
   .v204.func.07fc41e4 0x07fc41e4 : { KEEP(*(.text.track_motion_wake_and_level)) }
   .v204.auto.07fc438c 0x07fc438c : { KEEP(*(.v204.auto.07fc438c)) }
-  .v204.func.07fc43a4 0x07fc43a4 : { KEEP(*(.text.build_mode_status_record_select_corresponding_at_43a4)) }
+  .v204.func.07fc43a4 0x07fc43a4 : { KEEP(*(.text.reset_device_with_boot_mode)) }
   .v204.auto.07fc43ea 0x07fc43ea : { KEEP(*(.v204.auto.07fc43ea)) }
   .v204.func.07fc4400 0x07fc4400 : { KEEP(*(.text.serialize_status_and_global_values_with_word)) }
   .v204.auto.07fc4432 0x07fc4432 : { KEEP(*(.v204.auto.07fc4432)) }
@@ -253,7 +253,7 @@ SECTIONS
   .v204.auto.07fc4fc2 0x07fc4fc2 : { KEEP(*(.v204.auto.07fc4fc2)) }
   .v204.func.07fc4fc8 0x07fc4fc8 : { KEEP(*(.text.handle_connection_state_change)) }
   .v204.auto.07fc501e 0x07fc501e : { KEEP(*(.v204.auto.07fc501e)) }
-  .v204.func.07fc5038 0x07fc5038 : { KEEP(*(.text.build_event_header_and_fourteen_byte_scratch_area)) }
+  .v204.func.07fc5038 0x07fc5038 : { KEEP(*(.text.queue_measurement_event_record)) }
   .v204.auto.07fc506e 0x07fc506e : { KEEP(*(.v204.auto.07fc506e)) }
   .v204.func.07fc5070 0x07fc5070 : { KEEP(*(.text.emit_event_packet_when_active_mode_changes)) }
   .v204.auto.07fc50ac 0x07fc50ac : { KEEP(*(.v204.auto.07fc50ac)) }
@@ -261,7 +261,7 @@ SECTIONS
   .v204.auto.07fc5194 0x07fc5194 : { KEEP(*(.v204.auto.07fc5194)) }
   .v204.func.07fc519c 0x07fc519c : { KEEP(*(.text.queue_command_0c_with_crc32)) }
   .v204.auto.07fc51f2 0x07fc51f2 : { KEEP(*(.v204.auto.07fc51f2)) }
-  .v204.func.07fc5200 0x07fc5200 : { KEEP(*(.text.stage_and_program_flash_region_3c000)) }
+  .v204.func.07fc5200 0x07fc5200 : { KEEP(*(.text.save_shared_context_to_flash)) }
   .v204.auto.07fc5228 0x07fc5228 : { KEEP(*(.v204.auto.07fc5228)) }
   .v204.auto.07fc522c 0x07fc522c : { KEEP(*(.v204.auto.07fc522c)) }
   .v204.func.07fc5230 0x07fc5230 : { KEEP(*(.text.prepare_sensor_configuration_stack_record)) }
@@ -273,20 +273,20 @@ SECTIONS
   .v204.auto.07fc5458 0x07fc5458 : { KEEP(*(.v204.auto.07fc5458)) }
   .v204.data.07fc5480 0x07fc5480 : { KEEP(*(.v204.data.07fc5480)) }
   .v204.func.07fc5484 0x07fc5484 : { KEEP(*(.text.ba431_get_rand_func)) }
-  .v204.func.07fc549c 0x07fc549c : { KEEP(*(.text.switch_to_display_state_1b_when_word_44_is_100)) }
+  .v204.func.07fc549c 0x07fc549c : { KEEP(*(.text.blank_charging_screen_when_battery_full)) }
   .v204.auto.07fc54ae 0x07fc54ae : { KEEP(*(.v204.auto.07fc54ae)) }
-  .v204.func.07fc54b4 0x07fc54b4 : { KEEP(*(.text.initialize_display_image_region_and_fixed_header)) }
+  .v204.func.07fc54b4 0x07fc54b4 : { KEEP(*(.text.erase_history_and_reset_settings)) }
   .v204.auto.07fc54f2 0x07fc54f2 : { KEEP(*(.v204.auto.07fc54f2)) }
-  .v204.func.07fc54f8 0x07fc54f8 : { KEEP(*(.text.translate_rom_result_to_display_coordinates)) }
+  .v204.func.07fc54f8 0x07fc54f8 : { KEEP(*(.text.erase_history_flash_for_day)) }
   .v204.auto.07fc552a 0x07fc552a : { KEEP(*(.v204.auto.07fc552a)) }
   .v204.func.07fc552c 0x07fc552c : { KEEP(*(.text.sum_recorded_quarter_hours_in_range)) }
   .v204.auto.07fc55fc 0x07fc55fc : { KEEP(*(.v204.auto.07fc55fc)) }
   .v204.func.07fc5600 0x07fc5600 : { KEEP(*(.text.read_quarter_hour_flash_record)) }
   .v204.auto.07fc564c 0x07fc564c : { KEEP(*(.v204.auto.07fc564c)) }
-  .v204.func.07fc5654 0x07fc5654 : { KEEP(*(.text.increment_character_by_ten_wrap_at_d)) }
+  .v204.func.07fc5654 0x07fc5654 : { KEEP(*(.text.step_display_brightness)) }
   .v204.auto.07fc5668 0x07fc5668 : { KEEP(*(.v204.auto.07fc5668)) }
   .v204.func.07fc566c 0x07fc566c : { KEEP(*(.text.calibrate_rcx20)) }
-  .v204.func.07fc5694 0x07fc5694 : { KEEP(*(.text.select_dispatch_operation_two)) }
+  .v204.func.07fc5694 0x07fc5694 : { KEEP(*(.text.trigger_camera_shutter)) }
   .v204.auto.07fc569e 0x07fc569e : { KEEP(*(.v204.auto.07fc569e)) }
   .v204.func.07fc56a0 0x07fc56a0 : { KEEP(*(.text.crc32_update_buffer)) }
   .v204.auto.07fc573a 0x07fc573a : { KEEP(*(.v204.auto.07fc573a)) }
@@ -294,7 +294,7 @@ SECTIONS
   .v204.auto.07fc5758 0x07fc5758 : { KEEP(*(.v204.auto.07fc5758)) }
   .v204.func.07fc575c 0x07fc575c : { KEEP(*(.text.create_timer)) }
   .v204.auto.07fc57a4 0x07fc57a4 : { KEEP(*(.v204.auto.07fc57a4)) }
-  .v204.func.07fc57b4 0x07fc57b4 : { KEEP(*(.text.return_without_action_at_57b4)) }
+  .v204.func.07fc57b4 0x07fc57b4 : { KEEP(*(.text.crypto_init_func)) }
   .v204.auto.07fc57b6 0x07fc57b6 : { KEEP(*(.v204.auto.07fc57b6)) }
   .v204.func.07fc57b8 0x07fc57b8 : { KEEP(*(.text.custs1_att_get_value)) }
   .v204.func.07fc5808 0x07fc5808 : { KEEP(*(.text.custs1_att_info_rsp_handler)) }
@@ -321,19 +321,19 @@ SECTIONS
   .v204.auto.07fc5dd6 0x07fc5dd6 : { KEEP(*(.v204.auto.07fc5dd6)) }
   .v204.func.07fc5dd8 0x07fc5dd8 : { KEEP(*(.text.custs1_value_req_rsp_handler)) }
   .v204.auto.07fc5e4c 0x07fc5e4c : { KEEP(*(.v204.auto.07fc5e4c)) }
-  .v204.func.07fc5e50 0x07fc5e50 : { KEEP(*(.text.return_without_action_at_5e50)) }
-  .v204.func.07fc5e52 0x07fc5e52 : { KEEP(*(.text.return_without_action_at_5e52)) }
+  .v204.func.07fc5e50 0x07fc5e50 : { KEEP(*(.text.dbg_init_func_empty)) }
+  .v204.func.07fc5e52 0x07fc5e52 : { KEEP(*(.text.dbg_platform_reset_complete_func_empty)) }
   .v204.func.07fc5e54 0x07fc5e54 : { KEEP(*(.text.print_exception_context_to_uart)) }
   .v204.auto.07fc5eee 0x07fc5eee : { KEEP(*(.v204.auto.07fc5eee)) }
-  .v204.func.07fc5f28 0x07fc5f28 : { KEEP(*(.text.get_random_number)) }
-  .v204.func.07fc5f30 0x07fc5f30 : { KEEP(*(.text.seed_random_number_generator)) }
+  .v204.func.07fc5f28 0x07fc5f28 : { KEEP(*(.text.dia_rand_func)) }
+  .v204.func.07fc5f30 0x07fc5f30 : { KEEP(*(.text.dia_srand_func)) }
   .v204.func.07fc5f38 0x07fc5f38 : { KEEP(*(.text.encrypt_cfm_create_msg)) }
   .v204.auto.07fc5f5c 0x07fc5f5c : { KEEP(*(.v204.auto.07fc5f5c)) }
-  .v204.func.07fc5f64 0x07fc5f64 : { KEEP(*(.text.clear_mode_flags_0x0011)) }
-  .v204.func.07fc5f70 0x07fc5f70 : { KEEP(*(.text.clear_mode_flags_0x0022)) }
-  .v204.func.07fc5f7c 0x07fc5f7c : { KEEP(*(.text.return_without_action_at_5f7c)) }
-  .v204.func.07fc5f7e 0x07fc5f7e : { KEEP(*(.text.return_without_action_at_5f7e)) }
-  .v204.func.07fc5f80 0x07fc5f80 : { KEEP(*(.text.log_message_with_code_17_and_enqueue_operation_one)) }
+  .v204.func.07fc5f64 0x07fc5f64 : { KEEP(*(.text.leave_heart_rate_measuring_screen)) }
+  .v204.func.07fc5f70 0x07fc5f70 : { KEEP(*(.text.leave_spo2_measuring_screen)) }
+  .v204.func.07fc5f7c 0x07fc5f7c : { KEEP(*(.text.leave_heart_rate_intro_screen)) }
+  .v204.func.07fc5f7e 0x07fc5f7e : { KEEP(*(.text.leave_spo2_intro_screen)) }
+  .v204.func.07fc5f80 0x07fc5f80 : { KEEP(*(.text.find_phone_key_handle)) }
   .v204.auto.07fc5f94 0x07fc5f94 : { KEEP(*(.v204.auto.07fc5f94)) }
   .v204.func.07fc5fb0 0x07fc5fb0 : { KEEP(*(.text.gapc_bond_ind_handler)) }
   .v204.auto.07fc5fc4 0x07fc5fc4 : { KEEP(*(.v204.auto.07fc5fc4)) }
@@ -395,7 +395,7 @@ SECTIONS
   .v204.auto.07fc7276 0x07fc7276 : { KEEP(*(.v204.auto.07fc7276)) }
   .v204.func.07fc7284 0x07fc7284 : { KEEP(*(.text.get_cfg_handle)) }
   .v204.auto.07fc72ea 0x07fc72ea : { KEEP(*(.v204.auto.07fc72ea)) }
-  .v204.func.07fc72f0 0x07fc72f0 : { KEEP(*(.text.copy_six_profile_bytes_from_offsets_two_to_seven)) }
+  .v204.func.07fc72f0 0x07fc72f0 : { KEEP(*(.text.copy_ble_address_reversed)) }
   .v204.auto.07fc7304 0x07fc7304 : { KEEP(*(.v204.auto.07fc7304)) }
   .v204.func.07fc7308 0x07fc7308 : { KEEP(*(.text.get_rc16m_count)) }
   .v204.func.07fc7358 0x07fc7358 : { KEEP(*(.text.get_user_prf_srv_perm)) }
@@ -422,7 +422,7 @@ SECTIONS
   .v204.func.07fc7db4 0x07fc7db4 : { KEEP(*(.text.hogpd_report_upd_req_handler)) }
   .v204.auto.07fc7f4a 0x07fc7f4a : { KEEP(*(.v204.auto.07fc7f4a)) }
   .v204.func.07fc7f58 0x07fc7f58 : { KEEP(*(.text.restore_radio_profile_before_command)) }
-  .v204.func.07fc7f68 0x07fc7f68 : { KEEP(*(.text.read_device_bytes_into_buffer)) }
+  .v204.func.07fc7f68 0x07fc7f68 : { KEEP(*(.text.ppg_read_registers)) }
   .v204.func.07fc7f94 0x07fc7f94 : { KEEP(*(.text.probe_ppg_sensor_id)) }
   .v204.auto.07fc7fca 0x07fc7fca : { KEEP(*(.v204.auto.07fc7fca)) }
   .v204.func.07fc7fcc 0x07fc7fcc : { KEEP(*(.text.send_four_adjacent_field_updates_via_callback)) }
@@ -431,46 +431,46 @@ SECTIONS
   .v204.auto.07fc8014 0x07fc8014 : { KEEP(*(.v204.auto.07fc8014)) }
   .v204.func.07fc8018 0x07fc8018 : { KEEP(*(.text.configure_radio_profile_and_mark_state_ready)) }
   .v204.auto.07fc803a 0x07fc803a : { KEEP(*(.v204.auto.07fc803a)) }
-  .v204.func.07fc8040 0x07fc8040 : { KEEP(*(.text.six_way_command_dispatch_default_branch_at_8040)) }
+  .v204.func.07fc8040 0x07fc8040 : { KEEP(*(.text.run_heart_rate_sensor_action)) }
   .v204.auto.07fc804e 0x07fc804e : { KEEP(*(.v204.auto.07fc804e)) }
   .v204.auto.07fc80d6 0x07fc80d6 : { KEEP(*(.v204.auto.07fc80d6)) }
-  .v204.func.07fc80d8 0x07fc80d8 : { KEEP(*(.text.dispatch_enabled_indicator_fields_for_device_status)) }
+  .v204.func.07fc80d8 0x07fc80d8 : { KEEP(*(.text.ppg_write_heart_rate_fields)) }
   .v204.auto.07fc812e 0x07fc812e : { KEEP(*(.v204.auto.07fc812e)) }
   .v204.func.07fc8134 0x07fc8134 : { KEEP(*(.text.configure_sensor_registers_for_mode)) }
   .v204.func.07fc82a0 0x07fc82a0 : { KEEP(*(.text.configure_radio_state_from_profile)) }
-  .v204.func.07fc82b0 0x07fc82b0 : { KEEP(*(.text.configure_radio_state_and_send_command_6a)) }
+  .v204.func.07fc82b0 0x07fc82b0 : { KEEP(*(.text.ppg_apply_profile_registers)) }
   .v204.auto.07fc832a 0x07fc832a : { KEEP(*(.v204.auto.07fc832a)) }
-  .v204.func.07fc833c 0x07fc833c : { KEEP(*(.text.read_callback_pair_for_mode_window_39_3a)) }
+  .v204.func.07fc833c 0x07fc833c : { KEEP(*(.text.ppg_read_sample_channel_a)) }
   .v204.auto.07fc8352 0x07fc8352 : { KEEP(*(.v204.auto.07fc8352)) }
   .v204.func.07fc8354 0x07fc8354 : { KEEP(*(.text.read_sensor_fifo_into_sample_window)) }
   .v204.auto.07fc84e4 0x07fc84e4 : { KEEP(*(.v204.auto.07fc84e4)) }
   .v204.func.07fc8500 0x07fc8500 : { KEEP(*(.text.store_fresh_sensor_reading)) }
   .v204.auto.07fc8562 0x07fc8562 : { KEEP(*(.v204.auto.07fc8562)) }
-  .v204.func.07fc856c 0x07fc856c : { KEEP(*(.text.read_callback_pair_for_mode_window_42_43)) }
+  .v204.func.07fc856c 0x07fc856c : { KEEP(*(.text.ppg_read_sample_channel_b)) }
   .v204.auto.07fc8582 0x07fc8582 : { KEEP(*(.v204.auto.07fc8582)) }
-  .v204.func.07fc8584 0x07fc8584 : { KEEP(*(.text.ensure_radio_profile_then_exchange_word)) }
-  .v204.func.07fc85a0 0x07fc85a0 : { KEEP(*(.text.read_three_callback_values_between_mode_at_85a0)) }
+  .v204.func.07fc8584 0x07fc8584 : { KEEP(*(.text.ppg_read_register)) }
+  .v204.func.07fc85a0 0x07fc85a0 : { KEEP(*(.text.ppg_read_sample_registers)) }
   .v204.auto.07fc85dc 0x07fc85dc : { KEEP(*(.v204.auto.07fc85dc)) }
   .v204.func.07fc85e0 0x07fc85e0 : { KEEP(*(.text.synchronize_callback_values_and_notify)) }
   .v204.auto.07fc867c 0x07fc867c : { KEEP(*(.v204.auto.07fc867c)) }
-  .v204.func.07fc8680 0x07fc8680 : { KEEP(*(.text.ensure_radio_profile_then_scan_paired_bytes)) }
+  .v204.func.07fc8680 0x07fc8680 : { KEEP(*(.text.ppg_write_register_table)) }
   .v204.func.07fc869c 0x07fc869c : { KEEP(*(.text.initialize_radio_scan_and_mark_state_ready)) }
   .v204.auto.07fc86b4 0x07fc86b4 : { KEEP(*(.v204.auto.07fc86b4)) }
-  .v204.func.07fc86b8 0x07fc86b8 : { KEEP(*(.text.dispatch_radio_state_action_block_at_86b8)) }
+  .v204.func.07fc86b8 0x07fc86b8 : { KEEP(*(.text.run_spo2_sensor_action)) }
   .v204.auto.07fc86c6 0x07fc86c6 : { KEEP(*(.v204.auto.07fc86c6)) }
   .v204.func.07fc86e0 0x07fc86e0 : { KEEP(*(.text.dispatch_radio_state_action_block_at_86e0)) }
   .v204.auto.07fc876e 0x07fc876e : { KEEP(*(.v204.auto.07fc876e)) }
-  .v204.func.07fc8774 0x07fc8774 : { KEEP(*(.text.publish_enabled_sensor_field_trigger_periodic_at_8774)) }
+  .v204.func.07fc8774 0x07fc8774 : { KEEP(*(.text.ppg_write_spo2_fields)) }
   .v204.auto.07fc87ea 0x07fc87ea : { KEEP(*(.v204.auto.07fc87ea)) }
-  .v204.func.07fc87f4 0x07fc87f4 : { KEEP(*(.text.scan_bounded_record_range_until_callback_at_87f4)) }
+  .v204.func.07fc87f4 0x07fc87f4 : { KEEP(*(.text.check_time_event_window)) }
   .v204.auto.07fc8834 0x07fc8834 : { KEEP(*(.v204.auto.07fc8834)) }
-  .v204.func.07fc8838 0x07fc8838 : { KEEP(*(.text.write_two_bytes_from_packed_value)) }
-  .v204.func.07fc8850 0x07fc8850 : { KEEP(*(.text.send_device_command_pair)) }
+  .v204.func.07fc8838 0x07fc8838 : { KEEP(*(.text.ppg_write_calibration_value)) }
+  .v204.func.07fc8850 0x07fc8850 : { KEEP(*(.text.ppg_write_register)) }
   .v204.func.07fc8878 0x07fc8878 : { KEEP(*(.text.get_motion_validated_measurement)) }
   .v204.auto.07fc88ca 0x07fc88ca : { KEEP(*(.v204.auto.07fc88ca)) }
   .v204.func.07fc88e0 0x07fc88e0 : { KEEP(*(.text.program_peripheral_registers_from_descriptor)) }
   .v204.auto.07fc89a2 0x07fc89a2 : { KEEP(*(.v204.auto.07fc89a2)) }
-  .v204.func.07fc89b0 0x07fc89b0 : { KEEP(*(.text.fill_hardware_fifo_optionally_report_state_at_89b0)) }
+  .v204.func.07fc89b0 0x07fc89b0 : { KEEP(*(.text.i2c_read_registers)) }
   .v204.auto.07fc8a0a 0x07fc8a0a : { KEEP(*(.v204.auto.07fc8a0a)) }
   .v204.func.07fc8a0c 0x07fc8a0c : { KEEP(*(.text.i2c_read_register_byte)) }
   .v204.auto.07fc8a52 0x07fc8a52 : { KEEP(*(.v204.auto.07fc8a52)) }
@@ -479,53 +479,53 @@ SECTIONS
   .v204.func.07fc8a78 0x07fc8a78 : { KEEP(*(.text.wait_requested_status_mask_minimum_elapsed_at_8a78)) }
   .v204.func.07fc8a78 0x07fc8a78 : { KEEP(*(.text.poll_status_until_match_or_ble_timeout)) }
   .v204.auto.07fc8ace 0x07fc8ace : { KEEP(*(.v204.auto.07fc8ace)) }
-  .v204.func.07fc8ad8 0x07fc8ad8 : { KEEP(*(.text.process_two_packed_input_bytes_update_at_8ad8)) }
+  .v204.func.07fc8ad8 0x07fc8ad8 : { KEEP(*(.text.i2c_write_register)) }
   .v204.auto.07fc8b12 0x07fc8b12 : { KEEP(*(.v204.auto.07fc8b12)) }
-  .v204.func.07fc8b20 0x07fc8b20 : { KEEP(*(.text.set_shared_halfword_40_to_000b)) }
+  .v204.func.07fc8b20 0x07fc8b20 : { KEEP(*(.text.enter_brightness_adjust_screen)) }
   .v204.auto.07fc8b2a 0x07fc8b2a : { KEEP(*(.v204.auto.07fc8b2a)) }
-  .v204.func.07fc8b2c 0x07fc8b2c : { KEEP(*(.text.dispatch_transition_0x10_when_control_0x01_clear_then_set_dash_state)) }
+  .v204.func.07fc8b2c 0x07fc8b2c : { KEEP(*(.text.enter_heart_rate_measuring_screen)) }
   .v204.auto.07fc8b46 0x07fc8b46 : { KEEP(*(.v204.auto.07fc8b46)) }
-  .v204.func.07fc8b48 0x07fc8b48 : { KEEP(*(.text.set_shared_halfword_40_to_0005)) }
+  .v204.func.07fc8b48 0x07fc8b48 : { KEEP(*(.text.enter_heart_rate_result_screen)) }
   .v204.auto.07fc8b52 0x07fc8b52 : { KEEP(*(.v204.auto.07fc8b52)) }
-  .v204.func.07fc8b54 0x07fc8b54 : { KEEP(*(.text.set_shared_halfword_40_to_001e)) }
+  .v204.func.07fc8b54 0x07fc8b54 : { KEEP(*(.text.enter_progress_screen)) }
   .v204.auto.07fc8b5e 0x07fc8b5e : { KEEP(*(.v204.auto.07fc8b5e)) }
-  .v204.func.07fc8b60 0x07fc8b60 : { KEEP(*(.text.set_shared_halfword_40_to_0006_at_8b60)) }
+  .v204.func.07fc8b60 0x07fc8b60 : { KEEP(*(.text.enter_clock_screen)) }
   .v204.auto.07fc8b6a 0x07fc8b6a : { KEEP(*(.v204.auto.07fc8b6a)) }
-  .v204.func.07fc8b6c 0x07fc8b6c : { KEEP(*(.text.dispatch_transition_0x20_when_control_0x02_clear_then_set_dash_state)) }
+  .v204.func.07fc8b6c 0x07fc8b6c : { KEEP(*(.text.enter_spo2_measuring_screen)) }
   .v204.auto.07fc8b86 0x07fc8b86 : { KEEP(*(.v204.auto.07fc8b86)) }
-  .v204.func.07fc8b88 0x07fc8b88 : { KEEP(*(.text.set_shared_halfword_40_to_0005_at_8b88)) }
+  .v204.func.07fc8b88 0x07fc8b88 : { KEEP(*(.text.enter_spo2_result_screen)) }
   .v204.auto.07fc8b92 0x07fc8b92 : { KEEP(*(.v204.auto.07fc8b92)) }
-  .v204.func.07fc8b94 0x07fc8b94 : { KEEP(*(.text.set_shared_halfword_40_to_001e_at_8b94)) }
+  .v204.func.07fc8b94 0x07fc8b94 : { KEEP(*(.text.enter_incoming_call_screen)) }
   .v204.auto.07fc8b9e 0x07fc8b9e : { KEEP(*(.v204.auto.07fc8b9e)) }
-  .v204.func.07fc8ba0 0x07fc8ba0 : { KEEP(*(.text.set_shared_halfword_40_to_0006_at_8ba0)) }
+  .v204.func.07fc8ba0 0x07fc8ba0 : { KEEP(*(.text.enter_brightness_menu_screen)) }
   .v204.auto.07fc8baa 0x07fc8baa : { KEEP(*(.v204.auto.07fc8baa)) }
-  .v204.func.07fc8bac 0x07fc8bac : { KEEP(*(.text.set_shared_halfword_40_to_0002_at_8bac)) }
+  .v204.func.07fc8bac 0x07fc8bac : { KEEP(*(.text.enter_heart_rate_intro_screen)) }
   .v204.auto.07fc8bb6 0x07fc8bb6 : { KEEP(*(.v204.auto.07fc8bb6)) }
-  .v204.func.07fc8bb8 0x07fc8bb8 : { KEEP(*(.text.set_shared_halfword_40_to_0006_at_8bb8)) }
+  .v204.func.07fc8bb8 0x07fc8bb8 : { KEEP(*(.text.enter_lcd_off_menu_screen)) }
   .v204.auto.07fc8bc2 0x07fc8bc2 : { KEEP(*(.v204.auto.07fc8bc2)) }
-  .v204.func.07fc8bc4 0x07fc8bc4 : { KEEP(*(.text.set_shared_halfword_40_to_0002_at_8bc4)) }
+  .v204.func.07fc8bc4 0x07fc8bc4 : { KEEP(*(.text.enter_spo2_intro_screen)) }
   .v204.auto.07fc8bce 0x07fc8bce : { KEEP(*(.v204.auto.07fc8bce)) }
-  .v204.func.07fc8bd0 0x07fc8bd0 : { KEEP(*(.text.set_shared_halfword_40_to_0002_at_8bd0)) }
+  .v204.func.07fc8bd0 0x07fc8bd0 : { KEEP(*(.text.enter_sleep_intro_screen)) }
   .v204.auto.07fc8bda 0x07fc8bda : { KEEP(*(.v204.auto.07fc8bda)) }
-  .v204.func.07fc8bdc 0x07fc8bdc : { KEEP(*(.text.accumulate_two_timing_deltas_update_wrapped_at_8bdc)) }
+  .v204.func.07fc8bdc 0x07fc8bdc : { KEEP(*(.text.enter_sleep_duration_screen)) }
   .v204.auto.07fc8c26 0x07fc8c26 : { KEEP(*(.v204.auto.07fc8c26)) }
   .v204.func.07fc8c3c 0x07fc8c3c : { KEEP(*(.text.is_gregorian_leap_year)) }
-  .v204.func.07fc8c64 0x07fc8c64 : { KEEP(*(.text.disable_interrupt_mask_0x8000_and_publish_control_state)) }
+  .v204.func.07fc8c64 0x07fc8c64 : { KEEP(*(.text.stop_display_multiplex_timer)) }
   .v204.func.07fc8c90 0x07fc8c90 : { KEEP(*(.text.display_multiplex_timer0_callback)) }
   .v204.func.07fc8e58 0x07fc8e58 : { KEEP(*(.text.apply_sensor_control_action)) }
   .v204.auto.07fc8f28 0x07fc8f28 : { KEEP(*(.v204.auto.07fc8f28)) }
-  .v204.func.07fc8f48 0x07fc8f48 : { KEEP(*(.text.clear_cached_sensor_fields_refresh_calibration_at_8f48)) }
+  .v204.func.07fc8f48 0x07fc8f48 : { KEEP(*(.text.reset_sensor_state_and_configure_mode)) }
   .v204.auto.07fc8fa0 0x07fc8fa0 : { KEEP(*(.v204.auto.07fc8fa0)) }
-  .v204.func.07fc8fb0 0x07fc8fb0 : { KEEP(*(.text.validate_cached_text_payload_return_install_at_8fb0)) }
+  .v204.func.07fc8fb0 0x07fc8fb0 : { KEEP(*(.text.load_device_name_from_flash)) }
   .v204.auto.07fc8ff6 0x07fc8ff6 : { KEEP(*(.v204.auto.07fc8ff6)) }
   .v204.func.07fc9004 0x07fc9004 : { KEEP(*(.text.convert_timestamp_to_calendar_fields)) }
   .v204.auto.07fc90dc 0x07fc90dc : { KEEP(*(.v204.auto.07fc90dc)) }
   .v204.func.07fc9104 0x07fc9104 : { KEEP(*(.text.sensor_gain_and_sample_tick)) }
-  .v204.func.07fc97ac 0x07fc97ac : { KEEP(*(.text.switch_to_display_state_three_if_flag_clear)) }
+  .v204.func.07fc97ac 0x07fc97ac : { KEEP(*(.text.show_spo2_intro_unless_heart_rate_requested)) }
   .v204.auto.07fc97be 0x07fc97be : { KEEP(*(.v204.auto.07fc97be)) }
-  .v204.func.07fc97c0 0x07fc97c0 : { KEEP(*(.text.switch_display_state_to_one)) }
-  .v204.func.07fc97ca 0x07fc97ca : { KEEP(*(.text.select_operation_four_and_reset_state)) }
-  .v204.func.07fc97d8 0x07fc97d8 : { KEEP(*(.text.switch_to_display_state_four_if_flag_clear)) }
+  .v204.func.07fc97c0 0x07fc97c0 : { KEEP(*(.text.show_step_count_screen)) }
+  .v204.func.07fc97ca 0x07fc97ca : { KEEP(*(.text.reject_incoming_call)) }
+  .v204.func.07fc97d8 0x07fc97d8 : { KEEP(*(.text.show_sleep_intro_unless_spo2_requested)) }
   .v204.auto.07fc97ea 0x07fc97ea : { KEEP(*(.v204.auto.07fc97ea)) }
   .v204.func.07fc97f0 0x07fc97f0 : { KEEP(*(.text.lld_sleep_compensate_func)) }
   .v204.auto.07fc9828 0x07fc9828 : { KEEP(*(.v204.auto.07fc9828)) }
@@ -555,45 +555,45 @@ SECTIONS
   .v204.auto.07fca83e 0x07fca83e : { KEEP(*(.v204.auto.07fca83e)) }
   .v204.func.07fca844 0x07fca844 : { KEEP(*(.text.nvds_init_func)) }
   .v204.func.07fca848 0x07fca848 : { KEEP(*(.text.nvds_put_func)) }
-  .v204.func.07fca84c 0x07fca84c : { KEEP(*(.text.update_mode_bits_and_notify_display_service)) }
+  .v204.func.07fca84c 0x07fca84c : { KEEP(*(.text.render_charging_screen)) }
   .v204.auto.07fca89a 0x07fca89a : { KEEP(*(.v204.auto.07fca89a)) }
-  .v204.func.07fca89c 0x07fca89c : { KEEP(*(.text.update_companion_mode_bits_and_notify_display)) }
+  .v204.func.07fca89c 0x07fca89c : { KEEP(*(.text.render_battery_level_screen)) }
   .v204.auto.07fca8ea 0x07fca8ea : { KEEP(*(.v204.auto.07fca8ea)) }
-  .v204.func.07fca8ec 0x07fca8ec : { KEEP(*(.text.format_signed_state_byte_as_three_display_digits)) }
+  .v204.func.07fca8ec 0x07fca8ec : { KEEP(*(.text.render_brightness_adjust_screen)) }
   .v204.auto.07fca902 0x07fca902 : { KEEP(*(.v204.auto.07fca902)) }
-  .v204.func.07fca904 0x07fca904 : { KEEP(*(.text.write_literal_halfword_to_shared_state_offset_0x40)) }
+  .v204.func.07fca904 0x07fca904 : { KEEP(*(.text.render_camera_screen)) }
   .v204.auto.07fca90e 0x07fca90e : { KEEP(*(.v204.auto.07fca90e)) }
-  .v204.func.07fca914 0x07fca914 : { KEEP(*(.text.recreate_display_status_indicator_update_selected_at_a914)) }
+  .v204.func.07fca914 0x07fca914 : { KEEP(*(.text.render_finding_phone_screen)) }
   .v204.auto.07fca95e 0x07fca95e : { KEEP(*(.v204.auto.07fca95e)) }
-  .v204.func.07fca960 0x07fca960 : { KEEP(*(.text.use_supplied_timing_value_derive_display_at_a960)) }
-  .v204.func.07fca9b4 0x07fca9b4 : { KEEP(*(.text.format_display_value_from_shared_offset_8)) }
+  .v204.func.07fca960 0x07fca960 : { KEEP(*(.text.render_heart_rate_measuring_screen)) }
+  .v204.func.07fca9b4 0x07fca9b4 : { KEEP(*(.text.render_heart_rate_result_screen)) }
   .v204.func.07fca9d0 0x07fca9d0 : { KEEP(*(.text.render_clock_screen)) }
   .v204.auto.07fcaa42 0x07fcaa42 : { KEEP(*(.v204.auto.07fcaa42)) }
-  .v204.func.07fcaa4c 0x07fcaa4c : { KEEP(*(.text.write_display_values_53_65_at_selected_offset)) }
-  .v204.func.07fcaa68 0x07fcaa68 : { KEEP(*(.text.render_spo2_digits)) }
+  .v204.func.07fcaa4c 0x07fcaa4c : { KEEP(*(.text.render_moving_brackets_screen)) }
+  .v204.func.07fcaa68 0x07fcaa68 : { KEEP(*(.text.render_spo2_measuring_screen)) }
   .v204.auto.07fcaac2 0x07fcaac2 : { KEEP(*(.v204.auto.07fcaac2)) }
-  .v204.func.07fcaac8 0x07fcaac8 : { KEEP(*(.text.format_display_value_from_shared_offset_11)) }
+  .v204.func.07fcaac8 0x07fcaac8 : { KEEP(*(.text.render_spo2_result_screen)) }
   .v204.auto.07fcaae4 0x07fcaae4 : { KEEP(*(.v204.auto.07fcaae4)) }
-  .v204.func.07fcaae8 0x07fcaae8 : { KEEP(*(.text.select_measurement_text_update_per_result_at_aae8)) }
+  .v204.func.07fcaae8 0x07fcaae8 : { KEEP(*(.text.render_progress_screen)) }
   .v204.auto.07fcab38 0x07fcab38 : { KEEP(*(.v204.auto.07fcab38)) }
-  .v204.func.07fcab3c 0x07fcab3c : { KEEP(*(.text.update_status_display_using_remainder_rom_at_ab3c)) }
+  .v204.func.07fcab3c 0x07fcab3c : { KEEP(*(.text.render_incoming_call_screen)) }
   .v204.auto.07fcab72 0x07fcab72 : { KEEP(*(.v204.auto.07fcab72)) }
-  .v204.func.07fcab78 0x07fcab78 : { KEEP(*(.text.select_two_display_patterns_mode_flag_at_ab78)) }
+  .v204.func.07fcab78 0x07fcab78 : { KEEP(*(.text.render_brightness_menu_screen)) }
   .v204.auto.07fcabac 0x07fcabac : { KEEP(*(.v204.auto.07fcabac)) }
-  .v204.func.07fcabb4 0x07fcabb4 : { KEEP(*(.text.select_measurement_marker_value_according_active_at_abb4)) }
+  .v204.func.07fcabb4 0x07fcabb4 : { KEEP(*(.text.render_find_phone_menu_screen)) }
   .v204.auto.07fcac04 0x07fcac04 : { KEEP(*(.v204.auto.07fcac04)) }
-  .v204.func.07fcac20 0x07fcac20 : { KEEP(*(.text.render_heart_rate_digits)) }
+  .v204.func.07fcac20 0x07fcac20 : { KEEP(*(.text.render_heart_rate_intro_screen)) }
   .v204.auto.07fcac74 0x07fcac74 : { KEEP(*(.v204.auto.07fcac74)) }
   .v204.auto.07fcac78 0x07fcac78 : { KEEP(*(.v204.auto.07fcac78)) }
-  .v204.func.07fcac7c 0x07fcac7c : { KEEP(*(.text.choose_display_state_bytes_from_mode)) }
+  .v204.func.07fcac7c 0x07fcac7c : { KEEP(*(.text.render_lcd_off_menu_screen)) }
   .v204.auto.07fcacae 0x07fcacae : { KEEP(*(.v204.auto.07fcacae)) }
-  .v204.func.07fcacb8 0x07fcacb8 : { KEEP(*(.text.write_shared_state_byte_45_and_word_40)) }
+  .v204.func.07fcacb8 0x07fcacb8 : { KEEP(*(.text.render_spo2_intro_screen)) }
   .v204.auto.07fcacc6 0x07fcacc6 : { KEEP(*(.v204.auto.07fcacc6)) }
-  .v204.func.07fcacd0 0x07fcacd0 : { KEEP(*(.text.write_shared_state_byte_44_and_word_40)) }
+  .v204.func.07fcacd0 0x07fcacd0 : { KEEP(*(.text.render_sleep_intro_screen)) }
   .v204.auto.07fcacde 0x07fcacde : { KEEP(*(.v204.auto.07fcacde)) }
-  .v204.func.07fcace8 0x07fcace8 : { KEEP(*(.text.render_elapsed_minutes_seconds)) }
+  .v204.func.07fcace8 0x07fcace8 : { KEEP(*(.text.render_sleep_duration_screen)) }
   .v204.auto.07fcad44 0x07fcad44 : { KEEP(*(.v204.auto.07fcad44)) }
-  .v204.func.07fcad54 0x07fcad54 : { KEEP(*(.text.format_shared_value_and_set_flag_40)) }
+  .v204.func.07fcad54 0x07fcad54 : { KEEP(*(.text.render_step_count_screen)) }
   .v204.auto.07fcad70 0x07fcad70 : { KEEP(*(.v204.auto.07fcad70)) }
   .v204.func.07fcad78 0x07fcad78 : { KEEP(*(.text.update_sensor_freshness_request_refresh_due_at_ad78)) }
   .v204.func.07fcad78 0x07fcad78 : { KEEP(*(.text.param_update_request_timer_cb)) }
@@ -601,9 +601,9 @@ SECTIONS
   .v204.func.07fcadf8 0x07fcadf8 : { KEEP(*(.text.periph_init)) }
   .v204.auto.07fcaf38 0x07fcaf38 : { KEEP(*(.v204.auto.07fcaf38)) }
   .v204.func.07fcaf60 0x07fcaf60 : { KEEP(*(.text.platform_reset_func)) }
-  .v204.func.07fcaf78 0x07fcaf78 : { KEEP(*(.text.build_mode_status_record_operation_zero)) }
+  .v204.func.07fcaf78 0x07fcaf78 : { KEEP(*(.text.restart_in_normal_mode)) }
   .v204.auto.07fcaf82 0x07fcaf82 : { KEEP(*(.v204.auto.07fcaf82)) }
-  .v204.func.07fcaf84 0x07fcaf84 : { KEEP(*(.text.set_state_flag_and_switch_to_twenty_two)) }
+  .v204.func.07fcaf84 0x07fcaf84 : { KEEP(*(.text.turn_lcd_off)) }
   .v204.auto.07fcaf96 0x07fcaf96 : { KEEP(*(.v204.auto.07fcaf96)) }
   .v204.auto.07fcaf98 0x07fcaf98 : { KEEP(*(.v204.auto.07fcaf98)) }
   .v204.func.07fcaf9c 0x07fcaf9c : { KEEP(*(.text.prf_add_profile_func)) }
@@ -656,7 +656,7 @@ SECTIONS
   .v204.auto.07fcba96 0x07fcba96 : { KEEP(*(.v204.auto.07fcba96)) }
   .v204.func.07fcba98 0x07fcba98 : { KEEP(*(.text.spi_access)) }
   .v204.func.07fcbad0 0x07fcbad0 : { KEEP(*(.text.spi_flash_is_busy)) }
-  .v204.func.07fcbae2 0x07fcbae2 : { KEEP(*(.text.initialize_shared_state_when_status_clear)) }
+  .v204.func.07fcbae2 0x07fcbae2 : { KEEP(*(.text.spi_flash_power_down)) }
   .v204.func.07fcbafc 0x07fcbafc : { KEEP(*(.text.spi_flash_read_status_reg)) }
   .v204.func.07fcbb10 0x07fcbb10 : { KEEP(*(.text.spi_flash_wait_till_ready)) }
   .v204.auto.07fcbb32 0x07fcbb32 : { KEEP(*(.v204.auto.07fcbb32)) }
@@ -665,13 +665,13 @@ SECTIONS
   .v204.func.07fcbb6c 0x07fcbb6c : { KEEP(*(.text.spi_set_bitmode)) }
   .v204.func.07fcbb94 0x07fcbb94 : { KEEP(*(.text.spi_transaction)) }
   .v204.auto.07fcbbba 0x07fcbbba : { KEEP(*(.v204.auto.07fcbbba)) }
-  .v204.func.07fcbbc4 0x07fcbbc4 : { KEEP(*(.text.clear_shared_flag_and_switch_to_state_zero)) }
-  .v204.func.07fcbbdc 0x07fcbbdc : { KEEP(*(.text.switch_to_state_zero_unless_flag_is_one)) }
+  .v204.func.07fcbbc4 0x07fcbbc4 : { KEEP(*(.text.cancel_lcd_off_and_wake_to_clock)) }
+  .v204.func.07fcbbdc 0x07fcbbdc : { KEEP(*(.text.wake_to_clock_unless_lcd_off)) }
   .v204.auto.07fcbbf0 0x07fcbbf0 : { KEEP(*(.v204.auto.07fcbbf0)) }
   .v204.func.07fcbbf4 0x07fcbbf4 : { KEEP(*(.text.suotar_cleanup)) }
   .v204.auto.07fcbc20 0x07fcbc20 : { KEEP(*(.v204.auto.07fcbc20)) }
-  .v204.func.07fcbc28 0x07fcbc28 : { KEEP(*(.text.return_without_action_at_bc28)) }
-  .v204.func.07fcbc2a 0x07fcbc2a : { KEEP(*(.text.release_and_clear_secondary_handle)) }
+  .v204.func.07fcbc28 0x07fcbc28 : { KEEP(*(.text.suotar_create)) }
+  .v204.func.07fcbc2a 0x07fcbc2a : { KEEP(*(.text.suotar_destroy)) }
   .v204.func.07fcbc3a 0x07fcbc3a : { KEEP(*(.text.suotar_gpio_map_ind_handler)) }
   .v204.auto.07fcbc3e 0x07fcbc3e : { KEEP(*(.v204.auto.07fcbc3e)) }
   .v204.func.07fcbc40 0x07fcbc40 : { KEEP(*(.text.suotar_init)) }
@@ -706,7 +706,7 @@ SECTIONS
   .v204.auto.07fcc994 0x07fcc994 : { KEEP(*(.v204.auto.07fcc994)) }
   .v204.func.07fcc9a4 0x07fcc9a4 : { KEEP(*(.text.update_indexed_delay_entry_if_changed)) }
   .v204.auto.07fcc9c2 0x07fcc9c2 : { KEEP(*(.v204.auto.07fcc9c2)) }
-  .v204.func.07fcc9c8 0x07fcc9c8 : { KEEP(*(.text.schedule_callback_in_slot_eleven)) }
+  .v204.func.07fcc9c8 0x07fcc9c8 : { KEEP(*(.text.vtimer_enable_hid_timer_handler)) }
   .v204.auto.07fcc9fe 0x07fcc9fe : { KEEP(*(.v204.auto.07fcc9fe)) }
   .v204.func.07fcca2c 0x07fcca2c : { KEEP(*(.text.advance_state_cycle_and_dispatch_action)) }
   .v204.auto.07fcca64 0x07fcca64 : { KEEP(*(.v204.auto.07fcca64)) }
@@ -728,7 +728,7 @@ SECTIONS
   .v204.auto.07fcd4ee 0x07fcd4ee : { KEEP(*(.v204.auto.07fcd4ee)) }
   .v204.func.07fcd4f8 0x07fcd4f8 : { KEEP(*(.text.track_pulse_rate_sliding_dft)) }
   .v204.auto.07fcd886 0x07fcd886 : { KEEP(*(.v204.auto.07fcd886)) }
-  .v204.func.07fcd8a0 0x07fcd8a0 : { KEEP(*(.text.clear_state_counter_at_offset_four)) }
+  .v204.func.07fcd8a0 0x07fcd8a0 : { KEEP(*(.text.clear_sensor_status_context)) }
   .v204.auto.07fcd8ae 0x07fcd8ae : { KEEP(*(.v204.auto.07fcd8ae)) }
   .v204.func.07fcd8b4 0x07fcd8b4 : { KEEP(*(.text.build_and_copy_compact_sensor_status_reply)) }
   .v204.auto.07fcd902 0x07fcd902 : { KEEP(*(.v204.auto.07fcd902)) }
@@ -749,14 +749,14 @@ SECTIONS
   .v204.auto.07fceb46 0x07fceb46 : { KEEP(*(.v204.auto.07fceb46)) }
   .v204.func.07fceb78 0x07fceb78 : { KEEP(*(.text.process_sensor_frame_at_eb78)) }
   .v204.auto.07fcebc2 0x07fcebc2 : { KEEP(*(.v204.auto.07fcebc2)) }
-  .v204.func.07fcebc4 0x07fcebc4 : { KEEP(*(.text.clear_state_word_at_offset_1c)) }
+  .v204.func.07fcebc4 0x07fcebc4 : { KEEP(*(.text.clear_sensor_frame_batch_context)) }
   .v204.auto.07fcebd2 0x07fcebd2 : { KEEP(*(.v204.auto.07fcebd2)) }
   .v204.func.07fcebd8 0x07fcebd8 : { KEEP(*(.text.serialize_measurement_record_by_mode)) }
   .v204.auto.07fcec26 0x07fcec26 : { KEEP(*(.v204.auto.07fcec26)) }
   .v204.func.07fcec2c 0x07fcec2c : { KEEP(*(.text.init_measurement_algorithm_state)) }
   .v204.auto.07fcee32 0x07fcee32 : { KEEP(*(.v204.auto.07fcee32)) }
   .v204.func.07fcee44 0x07fcee44 : { KEEP(*(.text.reinit_measurement_algorithm_state)) }
-  .v204.func.07fcee4c 0x07fcee4c : { KEEP(*(.text.dispatch_batch_item_three_sign_extended_at_ee4c)) }
+  .v204.func.07fcee4c 0x07fcee4c : { KEEP(*(.text.process_sensor_frame_batch)) }
   .v204.auto.07fcee90 0x07fcee90 : { KEEP(*(.v204.auto.07fcee90)) }
   .v204.func.07fcee94 0x07fcee94 : { KEEP(*(.text.find_signed_byte_maximum_in_first_100)) }
   .v204.func.07fceeac 0x07fceeac : { KEEP(*(.text.copy_incoming_fields_to_shared_command_record)) }

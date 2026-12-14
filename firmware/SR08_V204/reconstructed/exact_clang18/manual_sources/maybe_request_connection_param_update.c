@@ -4,9 +4,9 @@
 #include "firmware/SR08_V204/reconstructed/include/sr08_device_state.h"
 #include "firmware/SR08_V204/reconstructed/include/sr08_merged_globals.h"
 extern uint32_t get_ble_base_time_ms(void);
-extern uint16_t read_state_word_at_10_with_record_flag_clamp(void);
+extern uint16_t get_param_update_conn_interval(void);
 extern void app_easy_gap_param_update_start(uint8_t conidx, uint16_t minimum, uint16_t maximum);
-extern void replace_state_timer_with_600_delay(void);
+extern void restart_param_update_request_timer(void);
 __attribute__((used, section(".text.maybe_request_connection_param_update"))) void
 maybe_request_connection_param_update(void) {
     uint32_t now = get_ble_base_time_ms();
@@ -22,10 +22,10 @@ maybe_request_connection_param_update(void) {
     uint32_t elapsed = adjusted_now - previous;
     if (elapsed >= 6001) {
         uint8_t conidx = ((volatile uint8_t *)state)[8];
-        uint16_t interval = read_state_word_at_10_with_record_flag_clamp();
+        uint16_t interval = get_param_update_conn_interval();
         app_easy_gap_param_update_start(conidx, interval, interval);
         state->last_periodic_record_timestamp = now;
     }
 finish:
-    replace_state_timer_with_600_delay();
+    restart_param_update_request_timer();
 }

@@ -8,5 +8,5 @@
 void configure_radio_state_from_profile(void)
 
 {
-    ensure_radio_profile_then_scan_paired_bytes(RADIO_STATE_PROFILE);
+    ppg_write_register_table(RADIO_STATE_PROFILE);
 }

@@ -7,7 +7,7 @@
 #include "firmware/SR08_V204/reconstructed/include/sr08_mode_transition.h"
 
 void report_active_mode_event(uint32_t flags);
-void build_event_header_and_fourteen_byte_scratch_area(uint8_t a, uint8_t b, uint8_t c, uint8_t d, uint8_t e);
+void queue_measurement_event_record(uint8_t a, uint8_t b, uint8_t c, uint8_t d, uint8_t e);
 
 /* Views of the fixed RAM objects this routine touches (offsets from V204's loads). */
 struct measurement_mode_view {            /* device_control_state, 0x07fd1e28 */
@@ -115,7 +115,7 @@ void update_measurement_display_and_mode_state(uint32_t mode) {
     }
     if (flags & 0x22) {
         if (sensor_field_state.reserved_40_to_67[0x18] >= 3) {
-            build_event_header_and_fourteen_byte_scratch_area(context->last_event_argument, state->event_arguments[0],
+            queue_measurement_event_record(context->last_event_argument, state->event_arguments[0],
                                                               state->event_arguments[1], state->event_arguments[2],
                                                               state->event_arguments[3]);
             if (clock_timekeeping_state.current_timestamp - context->state_timestamp >= 45) {

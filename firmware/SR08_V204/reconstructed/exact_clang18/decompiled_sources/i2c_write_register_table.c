@@ -24,7 +24,7 @@ i2c_write_register_table(const struct sr08_radio_command_pair *pairs) {
             goto done;
 
         /* The callee consumes this pair as two promoted byte values. */
-        process_two_packed_input_bytes_update_at_8ad8(first, second);
+        i2c_write_register(first, second);
         --pairs_remaining;
         ++pair_cursor;
     }

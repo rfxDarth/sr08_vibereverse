@@ -6,7 +6,7 @@
 #include "firmware/SR08_V204/reconstructed/include/sr08_radio_configuration.h"
 #include "firmware/SR08_V204/reconstructed/include/sr08_shared_context.h"
 
-extern void search_queue_and_insert_limit_one(const void *record);
+extern void queue_event_record_replacing_same_type(const void *record);
 extern void queue_computed_status_records(void);
 
 #define context_byte(offset) (((uint8_t *)&sr08_shared_context)[offset])
@@ -37,7 +37,7 @@ void advance_display_timing_and_serialize_interval_changes(uint32_t elapsed, uin
         record[4] = interval >> 24;
         record[3] = interval >> 16;
         record[2] = interval >> 8;
-        search_queue_and_insert_limit_one(record);
+        queue_event_record_replacing_same_type(record);
     }
     status_record_flags |= STATUS_RECORD_PENDING;
     if (tertiary)

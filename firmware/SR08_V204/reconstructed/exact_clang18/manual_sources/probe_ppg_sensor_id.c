@@ -15,9 +15,9 @@ uint32_t probe_ppg_sensor_id(void)
     uint8_t status;
     attempt = 0;
     while (attempt < 10) {
-        send_device_command_pair(1, 0);
+        ppg_write_register(1, 0);
         ble_timer_busy_wait(5);
-        status = ensure_radio_profile_then_exchange_word(0);
+        status = ppg_read_register(0);
         device_control_state.last_probe_status = status;
         if (status == 0x27)
             break;

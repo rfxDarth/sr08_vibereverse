@@ -9,7 +9,7 @@
 struct sr08_radio_dispatch_literal_fields {
     uint8_t instruction_prefix[2];
     volatile uint8_t *radio_action_state_bytes;
-    void (*send_device_command_pair)(uint32_t command, uint32_t value);
+    void (*ppg_write_register)(uint32_t command, uint32_t value);
 } __attribute__((packed));
 
 union sr08_radio_dispatch_literal_pool {
@@ -19,7 +19,7 @@ union sr08_radio_dispatch_literal_pool {
 
 SR08_STATIC_ASSERT(offsetof(struct sr08_radio_dispatch_literal_fields, radio_action_state_bytes) == 2,
                "radio action-state pointer must remain at offset two");
-SR08_STATIC_ASSERT(offsetof(struct sr08_radio_dispatch_literal_fields, send_device_command_pair) == 6,
+SR08_STATIC_ASSERT(offsetof(struct sr08_radio_dispatch_literal_fields, ppg_write_register) == 6,
                "radio command callback must remain at offset six");
 SR08_STATIC_ASSERT(sizeof(union sr08_radio_dispatch_literal_pool) == 10,
                "radio dispatch literal pool must remain ten bytes");

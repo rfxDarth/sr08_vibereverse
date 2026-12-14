@@ -68,10 +68,10 @@ SR08_STATIC_ASSERT(offsetof(struct sr08_radio_configuration_state, active_mode) 
 SR08_STATIC_ASSERT(offsetof(struct sr08_radio_configuration_state, record_check) == 0x36,
                    "record check state must remain at offset 0x36");
 
-void ensure_radio_profile_then_scan_paired_bytes(const struct sr08_radio_command_pair *paired_bytes);
+void ppg_write_register_table(const struct sr08_radio_command_pair *paired_bytes);
 
 /* Preserve the radio exchange's response byte in r0 for the caller. */
-uint8_t ensure_radio_profile_then_exchange_word(uint32_t radio_word);
+uint8_t ppg_read_register(uint32_t radio_word);
 
 extern volatile struct sr08_radio_configuration_state device_control_state;
 

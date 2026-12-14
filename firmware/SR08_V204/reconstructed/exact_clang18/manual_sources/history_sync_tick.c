@@ -40,10 +40,10 @@ extern void ke_timer_set(ke_msg_id_t const timer_id, ke_task_id_t const task, ui
 extern void arch_printf(const char *format, ...);
 extern void format_hex_dump_line(const uint8_t *bytes, uint32_t length);
 extern uint32_t get_ble_base_time_ms(void);
-extern void store_measurement_value_divided_by_1000(void);
-extern void replace_state_timer_with_600_delay(void);
+extern void store_ble_time_seconds(void);
+extern void restart_param_update_request_timer(void);
 extern void maybe_request_connection_param_update(void);
-extern void search_queue_and_insert_limit_twenty(const void *record);
+extern void queue_event_record_if_new(const void *record);
 extern int8_t read_quarter_hour_flash_record(uint32_t timestamp, uint32_t slot,
                                                                      uint32_t *sample);
 extern const char v204_time_value_format[];
@@ -178,7 +178,7 @@ static void history_sync_live_step(void)
     if (ctx_u8(SYNC_SLOT) != 95)
         goto next;
 send:
-    search_queue_and_insert_limit_twenty(packet);
+    queue_event_record_if_new(packet);
 next:
     if (++ctx_u8(SYNC_SLOT) >= 96) {
         ctx_u8(SYNC_ACTIVE) = 0;
@@ -317,7 +317,7 @@ static void history_sync_replay_step(void)
             return;
     queue:
         out[0] = 0x16;
-        search_queue_and_insert_limit_twenty(out);
+        queue_event_record_if_new(out);
     }
 }
 
@@ -343,7 +343,7 @@ void history_sync_tick(void)
         arch_printf("s:");
         format_hex_dump_line(out, EVENT_RECORD_SIZE);
         arch_printf(v204_time_value_format, get_ble_base_time_ms());
-        store_measurement_value_divided_by_1000();
+        store_ble_time_seconds();
         struct custs1_val_ntf_ind_req *req = KE_MSG_ALLOC_DYN(CUSTS1_VAL_NTF_REQ,
                                                               prf_get_task_from_id(TASK_ID_CUSTS1),
                                                               TASK_APP,
@@ -354,7 +354,7 @@ void history_sync_tick(void)
         req->notification = true;
         req->conidx = __builtin_annotation(app_conidx, "a6351");
         __builtin_memcpy(req->value, out, EVENT_RECORD_SIZE);
-        replace_state_timer_with_600_delay();
+        restart_param_update_request_timer();
         ke_msg_send(req);
         return;
     }

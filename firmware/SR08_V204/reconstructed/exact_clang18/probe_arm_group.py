@@ -8,8 +8,8 @@ payload. On mismatch it prints an instruction diff.
 
 Example::
 
-    probe_arm_group.py ac6 clear_shared_flag_and_switch_to_state_zero \\
-        switch_to_state_zero_unless_flag_is_one
+    probe_arm_group.py ac6 cancel_lcd_off_and_wake_to_clock \\
+        wake_to_clock_unless_lcd_off
 
 Use ``--source SYMBOL=PATH`` to try a candidate file instead of the
 manifested source, and ``--flag`` to add compiler flags.

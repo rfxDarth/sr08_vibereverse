@@ -1,7 +1,7 @@
 /* Read two six-byte records and combine each byte triplet into a word. */
 #include <stdint.h>
 
-extern void read_device_bytes_into_buffer(uint32_t, volatile uint8_t *, uint32_t);
+extern void ppg_read_registers(uint32_t, volatile uint8_t *, uint32_t);
 
 static inline uint32_t pack_three_little_endian_bytes(const volatile uint8_t *bytes) {
     return (uint32_t)bytes[0] + ((uint32_t)bytes[1] << 8) + ((uint32_t)bytes[2] << 16);
@@ -23,13 +23,13 @@ combine_two_six_byte_records_into_words(uint32_t *output) {
     device_source_offset = 2;
     read_destination = first_record_bytes;
     read_length = record_byte_count;
-    read_device_bytes_into_buffer(device_source_offset, read_destination, read_length);
+    ppg_read_registers(device_source_offset, read_destination, read_length);
 
     device_source_offset = 8;
     second_record_bytes = second_record_storage;
     read_destination = second_record_bytes;
     read_length = record_byte_count;
-    read_device_bytes_into_buffer(device_source_offset, read_destination, read_length);
+    ppg_read_registers(device_source_offset, read_destination, read_length);
 
     output[0] = pack_three_little_endian_bytes(first_record_bytes);
     output[1] = pack_three_little_endian_bytes(first_record_bytes + 3);

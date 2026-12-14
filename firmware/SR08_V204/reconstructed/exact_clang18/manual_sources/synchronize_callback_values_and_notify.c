@@ -41,10 +41,10 @@ void synchronize_callback_values_and_notify(void)
     uint32_t zero = 0;
     uint8_t settled = zero;
 
-    radio_half(FIRST_VALUE) = read_callback_pair_for_mode_window_39_3a(one);
-    radio_half(SECOND_VALUE) = read_callback_pair_for_mode_window_42_43(one);
-    read_callback_pair_for_mode_window_39_3a(zero);
-    read_callback_pair_for_mode_window_42_43(zero);
+    radio_half(FIRST_VALUE) = ppg_read_sample_channel_a(one);
+    radio_half(SECOND_VALUE) = ppg_read_sample_channel_b(one);
+    ppg_read_sample_channel_a(zero);
+    ppg_read_sample_channel_b(zero);
     first = radio_half(FIRST_VALUE);
     second = radio_half(SECOND_VALUE);
     if ((first | second) == 0) {
@@ -68,8 +68,8 @@ void synchronize_callback_values_and_notify(void)
     if (first == second) {
 check_settled:
         if (__builtin_expect(!settled, 1) && first != 0 && radio_byte(PROFILE_MODE) != 0) {
-            send_device_command_pair(0x9c, 7);
-            send_device_command_pair(0x70, 0);
+            ppg_write_register(0x9c, 7);
+            ppg_write_register(0x70, 0);
             radio_byte(NOTIFY_ENABLED) = 1;
         }
     }

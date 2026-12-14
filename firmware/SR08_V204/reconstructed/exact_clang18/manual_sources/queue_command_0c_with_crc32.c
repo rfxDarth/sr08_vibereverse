@@ -17,7 +17,7 @@ SR08_STATIC_ASSERT(sizeof(struct profile_command_record) == 20, "profile record 
 SR08_STATIC_ASSERT(offsetof(struct profile_command_record, payload) == 1, "profile payload offset");
 SR08_STATIC_ASSERT(offsetof(struct profile_command_record, crc) == 16, "profile CRC offset");
 
-extern void copy_six_profile_bytes_from_offsets_two_to_seven(uint8_t *destination);
+extern void copy_ble_address_reversed(uint8_t *destination);
 extern uint32_t crc32_update_buffer(uint32_t crc, const uint8_t *buffer, int32_t length);
 extern void search_circular_record_queue_and_compact_if_needed(const void *record);
 
@@ -35,7 +35,7 @@ queue_command_0c_with_crc32(void) {
     while (BLE_SAMPLECLK != 0) {
     }
     uint32_t time = BLE_BASETIMECNT;
-    copy_six_profile_bytes_from_offsets_two_to_seven((uint8_t *)&record + 3);
+    copy_ble_address_reversed((uint8_t *)&record + 3);
     payload[13] = time >> 8;
     payload[12] = time;
     payload[14] = time >> 16;

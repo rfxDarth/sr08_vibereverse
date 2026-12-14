@@ -71,7 +71,7 @@ SR08_STATIC_ASSERT(sizeof(struct sensor_snapshot_record) == 20, "queue record le
 SR08_STATIC_ASSERT(offsetof(struct sensor_snapshot_record, words_le) == 3, "unaligned report values");
 SR08_STATIC_ASSERT(offsetof(struct sensor_snapshot_record, rssi) == 17, "report RSSI offset");
 
-extern void search_queue_and_insert_limit_twenty(const void *record);
+extern void queue_event_record_if_new(const void *record);
 
 __attribute__((used, section(".text.advance_sensor_cycle_and_toggle_mode_flags"))) void
 advance_sensor_cycle_and_toggle_mode_flags(void) {
@@ -126,5 +126,5 @@ advance_sensor_cycle_and_toggle_mode_flags(void) {
     bytes[17] = link->rssi;
     bytes[18] = counters->report_value;
     bytes[19] = sr08_shared_context.total_steps;
-    search_queue_and_insert_limit_twenty(&record);
+    queue_event_record_if_new(&record);
 }

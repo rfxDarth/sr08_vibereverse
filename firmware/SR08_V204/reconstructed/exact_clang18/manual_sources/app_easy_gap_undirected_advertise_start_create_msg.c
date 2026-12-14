@@ -29,7 +29,7 @@ app_easy_gap_undirected_advertise_start_create_msg(void) {
         __aeabi_memcpy(cmd->info.host.adv_data, merged_globals_574c.reserved_28, length);
         cmd->info.host.scan_rsp_data_len = 0;
         uint8_t name_length;
-        const uint8_t *name = validate_cached_text_payload_return_install_at_8fb0(&name_length);
+        const uint8_t *name = load_device_name_from_flash(&name_length);
         /* Snapshot the output before touching the command; memcpy can alias
          * the original length object. This lifetime also reproduces V204's
          * addition operand order with ARM Compiler 6.16.

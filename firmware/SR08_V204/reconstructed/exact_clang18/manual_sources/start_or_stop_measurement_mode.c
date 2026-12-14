@@ -84,10 +84,10 @@ SR08_STATIC_ASSERT(offsetof(struct sr08_radio_configuration_state, active_mode) 
 SR08_STATIC_ASSERT(offsetof(struct sr08_radio_configuration_state, record_check) == 0x36,
                    "record check state must remain at offset 0x36");
 
-void ensure_radio_profile_then_scan_paired_bytes(const struct sr08_radio_command_pair *paired_bytes);
+void ppg_write_register_table(const struct sr08_radio_command_pair *paired_bytes);
 
 /* Preserve the radio exchange's response byte in r0 for the caller. */
-uint8_t ensure_radio_profile_then_exchange_word(uint32_t radio_word);
+uint8_t ppg_read_register(uint32_t radio_word);
 
 extern volatile struct sr08_radio_configuration_state device_control_state;
 
@@ -132,12 +132,12 @@ extern uint8_t sr08_shared_context[];
 extern uint32_t probe_ppg_sensor_id(void);
 extern int write_indexed_timing_record(int slot_index, uint32_t timing_value, uint32_t data_word);
 extern void advance_state_cycle_and_dispatch_action(void);
-extern void clear_state_counter_at_offset_four(void);
+extern void clear_sensor_status_context(void);
 extern void configure_radio_state_from_profile(void);
-extern void configure_radio_state_and_send_command_6a(void);
+extern void ppg_apply_profile_registers(void);
 extern void ble_timer_busy_wait(uint32_t delay);
-extern void write_two_bytes_from_packed_value(uint32_t packed_value);
-extern int16_t read_callback_pair_for_mode_window_39_3a(uint8_t mode);
+extern void ppg_write_calibration_value(uint32_t packed_value);
+extern int16_t ppg_read_sample_channel_a(uint8_t mode);
 extern void apply_sensor_control_action(uint32_t action_code);
 extern void format_hex_dump_line(const uint8_t *bytes, uint32_t length);
 extern void store_fresh_sensor_reading(void);
@@ -178,12 +178,12 @@ void start_or_stop_measurement_mode(uint32_t mode)
             case MODE_CALIBRATE: {
                 radio_state[0x19] = 0;
                 if (probe_ppg_sensor_id()) {
-                    send_device_command_pair(24, 64);
-                    send_device_command_pair(25, 1);
-                    configure_radio_state_and_send_command_6a();
+                    ppg_write_register(24, 64);
+                    ppg_write_register(25, 1);
+                    ppg_apply_profile_registers();
                 }
                 ble_timer_busy_wait(100);
-                send_device_command_pair(143, 7);
+                ppg_write_register(143, 7);
                 uint32_t m = __builtin_annotation(0xffu, "m");
                 uint32_t high = m << 2;
                 uint32_t low = 0;
@@ -191,11 +191,11 @@ void start_or_stop_measurement_mode(uint32_t mode)
                 for (radio_state[0x1c] = 0; __builtin_expect(radio_state[0x1c] < CALIBRATION_STEPS, 1) && (uint16_t)low < (uint16_t)high; radio_state[0x1c]++) {
                     *WATCHDOG_REG = 200;
                     uint32_t middle = ((uint16_t)high + (uint16_t)low) >> 1;
-                    write_two_bytes_from_packed_value(middle);
+                    ppg_write_calibration_value(middle);
                     ble_timer_busy_wait(32);
-                    read_callback_pair_for_mode_window_39_3a(1);
+                    ppg_read_sample_channel_a(1);
                     ble_timer_busy_wait(33);
-                    int16_t value = read_callback_pair_for_mode_window_39_3a(1);
+                    int16_t value = ppg_read_sample_channel_a(1);
                     if (__builtin_expect_with_probability((uint16_t)(value < 0 ? -value : value) > CALIBRATION_TOLERANCE, 1, 0.965)) {
                         low = value > CALIBRATION_TOLERANCE ? middle + 1 : low;
                         high = value > CALIBRATION_TOLERANCE ? high : middle - 1;
@@ -204,7 +204,7 @@ void start_or_stop_measurement_mode(uint32_t mode)
                         break;
                     }
                 }
-                int16_t reading = read_callback_pair_for_mode_window_39_3a(1);
+                int16_t reading = ppg_read_sample_channel_a(1);
                 uintptr_t rs = (uintptr_t)radio_state;
                 *(int16_t *)(rs + 0x46) = reading;
                 *(uint16_t *)(rs + 0x42) = result;
@@ -229,11 +229,11 @@ void start_or_stop_measurement_mode(uint32_t mode)
                 if (radio_state[0x13] == 39) {
                     probe_ppg_sensor_id();
                     store_fresh_sensor_reading();
-                    configure_radio_state_and_send_command_6a();
+                    ppg_apply_profile_registers();
                 } else {
                     store_fresh_sensor_reading();
                     if (probe_ppg_sensor_id())
-                        configure_radio_state_and_send_command_6a();
+                        ppg_apply_profile_registers();
                 }
                 update_mode_flags_and_transitions(1u << 30);
                 break;
@@ -252,12 +252,12 @@ void start_or_stop_measurement_mode(uint32_t mode)
         if (cycle_control_state.active_control_mode != 0) {
             timing_bytes[0xa0] = 0;
             timing_bytes[0] = 0;
-            clear_state_counter_at_offset_four();
+            clear_sensor_status_context();
             *(uint16_t *)(void *)(radio_state + 0x14) = 0;
             configure_radio_state_from_profile();
             radio_state[0x17] = 0;
             radio_state[0x18] = 0;
-            clear_state_counter_at_offset_four();
+            clear_sensor_status_context();
             cycle_control_state.active_control_mode = 0;
         }
         *(uint16_t *)(void *)(radio_state + 0x2a) = 0;

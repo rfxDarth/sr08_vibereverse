@@ -15,7 +15,7 @@
 #include "firmware/SR08_V204/reconstructed/include/sr08_radio_commands.h"
 #include "firmware/SR08_V204/reconstructed/include/sr08_radio_configuration.h"
 
-extern void configure_radio_state_and_send_command_6a(void);
+extern void ppg_apply_profile_registers(void);
 
 extern const struct sr08_radio_command_pair sensor_mode_preamble_pairs[];
 extern struct sr08_radio_command_pair sensor_mode_register_pairs[];
@@ -37,7 +37,7 @@ void configure_sensor_registers_for_mode(uint32_t mode)
     uint8_t reg2a_high;
     uint8_t reg2b_low;
 
-    ensure_radio_profile_then_scan_paired_bytes(MODE_PREAMBLE_PAIRS);
+    ppg_write_register_table(MODE_PREAMBLE_PAIRS);
     pairs[41].second = 0x83;
     switch (mode) {
     default:
@@ -85,7 +85,7 @@ void configure_sensor_registers_for_mode(uint32_t mode)
     pairs[2].second = (uint8_t)rate;
     pairs[3].second = (uint8_t)(rate >> 8);
     pairs[12].second = (uint8_t)((y << 7) + (x << 6) + (y << 5) + (x << 4) + 15);
-    ensure_radio_profile_then_scan_paired_bytes(pairs);
-    configure_radio_state_and_send_command_6a();
+    ppg_write_register_table(pairs);
+    ppg_apply_profile_registers();
     device_control_state.configuration_ready = 1;
 }

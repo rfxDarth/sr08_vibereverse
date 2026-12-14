@@ -102,8 +102,8 @@ extern uint8_t read_current_record_value_byte(void);
 extern uint32_t adc_get_p0_1_sample(void);
 extern void copy_ring_buffer_entry_if_index_available(struct sr08_ring_buffer *queue, uint32_t index,
                                                       void *destination);
-extern void stage_and_program_flash_region_3c000(void);
-extern void build_mode_status_record_select_corresponding_at_43a4(uint32_t mode);
+extern void save_shared_context_to_flash(void);
+extern void reset_device_with_boot_mode(uint32_t mode);
 extern void switch_display_state_and_run_hooks(uint32_t);
 extern void update_mode_flags_and_transitions(uint32_t);
 extern void gate_mode_activation_on_sensor_flags(uint32_t);
@@ -169,8 +169,8 @@ void battery_service_tick(void) {
     if (measure_state != 1 &&
         __builtin_expect_with_probability(__builtin_annotation(unplugged, "unplugged") == 0, 1, 0.6) &&
         __builtin_annotation(peak, "peak") < 3401 && context_low_count >= 10) {
-        stage_and_program_flash_region_3c000();
-        build_mode_status_record_select_corresponding_at_43a4(1);
+        save_shared_context_to_flash();
+        reset_device_with_boot_mode(1);
         goto empty;
     } else if (peak > 3870) {
         level = ((int32_t)(peak * 50) - 193500) / 230 + 50;
@@ -241,7 +241,7 @@ measured:
         }
     } else {
         if (measure_state == 1 || display_state == 30 || measure_state == 2 || display_state == 32)
-            build_mode_status_record_select_corresponding_at_43a4(0);
+            reset_device_with_boot_mode(0);
         if (display_state != 11 && display_state != 27)
             switch_display_state_and_run_hooks(11);
         {

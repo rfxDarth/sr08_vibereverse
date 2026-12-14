@@ -23,7 +23,7 @@ enum {
 };
 
 extern int write_indexed_timing_record(int slot_index, uint32_t timing_value, uint32_t data_word);
-extern void schedule_callback_in_slot_eleven(void);
+extern void vtimer_enable_hid_timer_handler(void);
 
 void user_app_on_pairing_succeeded(uint8_t conidx)
 {
@@ -35,6 +35,6 @@ void user_app_on_pairing_succeeded(uint8_t conidx)
         spi_flash_access((uint8_t *)&merged_globals_53e4, BOND_STORE_ADDRESS,
                                        sizeof(merged_globals_53e4), SR08_FLASH_PROGRAM);
         app_env[0].encrypted = true;
-        write_indexed_timing_record(11, 1, (uint32_t)schedule_callback_in_slot_eleven);
+        write_indexed_timing_record(11, 1, (uint32_t)vtimer_enable_hid_timer_handler);
     }
 }

@@ -7,7 +7,7 @@
 #include "firmware/SR08_V204/reconstructed/include/sr08_event_packet.h"
 extern struct sr08_clock_timekeeping_state clock_timekeeping_state;
 
-extern void search_queue_and_insert_limit_one(void *);
+extern void queue_event_record_replacing_same_type(void *);
 
 __attribute__((used, section(".text.emit_event_packet_when_active_mode_changes"))) void
 emit_event_packet_when_active_mode_changes(uint32_t mode) {
@@ -28,5 +28,5 @@ emit_event_packet_when_active_mode_changes(uint32_t mode) {
     packet.payload.mode_update.high = (uint8_t)(mode_word_value >> 24);
     packet.payload.mode_update.upper = (uint8_t)(mode_word_value >> 16);
     packet.payload.mode_update.middle = (uint8_t)(mode_word_value >> 8);
-    search_queue_and_insert_limit_one((void *)&packet);
+    queue_event_record_replacing_same_type((void *)&packet);
 }

@@ -765,12 +765,12 @@ const uint8_t v204_auto_07fc876e[6] V204_AUTO_DATA(07fc876e) = {
     0xc0, 0x46, 0x25, 0x96, 0x00, 0x00,
 };
 
-/* Radio action-state pointer and send_device_command_pair callback used by the radio-state dispatcher. */
+/* Radio action-state pointer and ppg_write_register callback used by the radio-state dispatcher. */
 const union sr08_radio_dispatch_literal_pool v204_radio_dispatch_literal_pool V204_AUTO_DATA(07fc87ea) = {
     .view = {
         .instruction_prefix = {0xc0, 0x46},
         .radio_action_state_bytes = (volatile uint8_t *)0x07fd1ffcu,
-        .send_device_command_pair = (void (*)(uint32_t, uint32_t))0x07fc8851u,
+        .ppg_write_register = (void (*)(uint32_t, uint32_t))0x07fc8851u,
     },
 };
 
@@ -1776,7 +1776,7 @@ const uint32_t v204_gatt_characteristic_declaration_uuid V204_AUTO_DATA(07fcbfdc
 /* MMIO base 0x50001104 read and updated as halfwords at offsets 0 and 4 by UART2_Handler. */
 volatile uint16_t * const v204_state_nibble_registers V204_AUTO_DATA(07fc1ee4) = (volatile uint16_t *)0x50001104u;
 
-/* Radio-state singleton pointer loaded by process_radio_state_if_active. */
+/* Radio-state singleton pointer loaded by SWTIM_Handler. */
 volatile struct sr08_device_state * const v204_radio_device_state_pointer V204_AUTO_DATA(07fc20ec) = (volatile struct sr08_device_state *)0x07fd5650u;
 
 /* Submission queue state loaded by the sensor/display event dispatcher; aliases the record-helper queue at 0x07fd1f1c. */
@@ -1791,7 +1791,7 @@ volatile uint8_t * const v204_shared_state_bytes_for_slot_helpers V204_AUTO_DATA
 /* Shared context base used by the step accumulator; the main total is at offset 0x38. */
 volatile uint8_t * const v204_shared_context_bytes_for_step_accumulator V204_AUTO_DATA(07fc522c) = (volatile uint8_t *)0x07fd557cu;
 
-/* Shared context base loaded by increment_character_by_ten_wrap_at_d; its byte at offset 0x95 is updated there. */
+/* Shared context base loaded by step_display_brightness; its byte at offset 0x95 is updated there. */
 volatile uint8_t * const v204_shared_context_bytes_for_display_character V204_AUTO_DATA(07fc5668) = (volatile uint8_t *)0x07fd557cu;
 
 /* Writable 122-byte indexed-record blocks used by gapc_encrypt_ind_handler and the measurement-status updater. */
@@ -1800,7 +1800,7 @@ volatile struct sr08_indexed_record_block * const v204_indexed_record_table V204
 /* Shared state base used by the HID write handler and profile-permission lookup. */
 volatile uint8_t * const v204_shared_state_bytes_for_packet_display_helpers V204_AUTO_DATA(07fc737c) = (volatile uint8_t *)0x07fd56d0u;
 
-/* Shared control-state base used by configure_radio_state_and_send_command_6a. */
+/* Shared control-state base used by ppg_apply_profile_registers. */
 volatile uint8_t * const v204_shared_control_state_bytes_for_radio_setup V204_AUTO_DATA(07fc867c) = (volatile uint8_t *)0x07fd1e28u;
 
 /* State base shared by the bounded record scanner and range updater; a ring-buffer descriptor begins at offset 0x28. */
@@ -1812,10 +1812,10 @@ volatile uint32_t * const v204_sensor_conversion_request_register V204_AUTO_DATA
 /* Shared control-state base used by display timing and value formatting helpers. */
 volatile uint8_t * const v204_shared_control_state_bytes_for_display_timing V204_AUTO_DATA(07fcaae4) = (volatile uint8_t *)0x07fd1e28u;
 
-/* Shared context base loaded by format_signed_state_byte_as_three_display_digits; it reads the signed byte at offset 0x95. */
+/* Shared context base loaded by render_brightness_adjust_screen; it reads the signed byte at offset 0x95. */
 volatile uint8_t * const v204_shared_context_bytes_for_signed_display V204_AUTO_DATA(07fcac74) = (volatile uint8_t *)0x07fd557cu;
 
-/* Shared state base loaded by format_signed_state_byte_as_three_display_digits; digits are written at offset 0x42. */
+/* Shared state base loaded by render_brightness_adjust_screen; digits are written at offset 0x42. */
 volatile uint8_t * const v204_shared_state_bytes_for_signed_formatter V204_AUTO_DATA(07fcac78) = (volatile uint8_t *)0x07fd56d0u;
 
 /* Shared context base used by the step display renderer; it formats the main total at offset 0x38. */

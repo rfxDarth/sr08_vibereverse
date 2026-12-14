@@ -70,7 +70,7 @@ TYPED_DATA_VIEWS = {
     ),
     0x07FC87EA: (
         "v204_radio_dispatch_literal_pool",
-        "Radio action-state pointer and send_device_command_pair callback used by the radio-state dispatcher.",
+        "Radio action-state pointer and ppg_write_register callback used by the radio-state dispatcher.",
         "union sr08_radio_dispatch_literal_pool",
         10,
     ),
@@ -148,7 +148,7 @@ EXTRA_FUNCTION_SECTIONS = (
     (0x07FC60DA, "return_from_switch_dispatch_5fb0"),
     (0x07FC65FC, "return_from_switch_dispatch_65d0"),
     (0x07FC6614, "dispatch_switch_default_case_from_65d0"),
-    (0x07FC0A94, "dispatch_indirect_record_path_0a2a"),
+    (0x07FC0A94, "PATCHED_hci_command_handler_at_0a94"),
 )
 
 # Sections with embedded strings whose contents and purpose are clear from
@@ -173,7 +173,7 @@ DATA_LABELS = {
     ),
     0x07FC832A: (
         "v204_radio_state_literal_pool",
-        "Literal values used by configure_radio_state_and_send_command_6a and the radio-state dispatch helpers.",
+        "Literal values used by ppg_apply_profile_registers and the radio-state dispatch helpers.",
     ),
     0x07FC2E4A: (
         "v204_device_setting_literal_pool",
@@ -350,19 +350,19 @@ TYPED_POINTERS = {
     ),
     0x07FC5668: (
         "v204_shared_context_bytes_for_display_character",
-        "Shared context base loaded by increment_character_by_ten_wrap_at_d; its byte at offset 0x95 is updated there.",
+        "Shared context base loaded by step_display_brightness; its byte at offset 0x95 is updated there.",
         "volatile uint8_t",
         0x07FD557C,
     ),
     0x07FCAC74: (
         "v204_shared_context_bytes_for_signed_display",
-        "Shared context base loaded by format_signed_state_byte_as_three_display_digits; it reads the signed byte at offset 0x95.",
+        "Shared context base loaded by render_brightness_adjust_screen; it reads the signed byte at offset 0x95.",
         "volatile uint8_t",
         0x07FD557C,
     ),
     0x07FCAC78: (
         "v204_shared_state_bytes_for_signed_formatter",
-        "Shared state base loaded by format_signed_state_byte_as_three_display_digits; digits are written at offset 0x42.",
+        "Shared state base loaded by render_brightness_adjust_screen; digits are written at offset 0x42.",
         "volatile uint8_t",
         0x07FD56D0,
     ),
@@ -374,7 +374,7 @@ TYPED_POINTERS = {
     ),
     0x07FC867C: (
         "v204_shared_control_state_bytes_for_radio_setup",
-        "Shared control-state base used by configure_radio_state_and_send_command_6a.",
+        "Shared control-state base used by ppg_apply_profile_registers.",
         "volatile uint8_t",
         0x07FD1E28,
     ),
@@ -410,7 +410,7 @@ TYPED_POINTERS = {
     ),
     0x07FC20EC: (
         "v204_radio_device_state_pointer",
-        "Radio-state singleton pointer loaded by process_radio_state_if_active.",
+        "Radio-state singleton pointer loaded by SWTIM_Handler.",
         "volatile struct sr08_device_state",
         0x07FD5650,
     ),
@@ -871,7 +871,7 @@ def main() -> None:
         lines.extend([
             "        .instruction_prefix = {0xc0, 0x46},",
             "        .radio_action_state_bytes = (volatile uint8_t *)0x07fd1ffcu,",
-            "        .send_device_command_pair = (void (*)(uint32_t, uint32_t))0x07fc8851u,",
+            "        .ppg_write_register = (void (*)(uint32_t, uint32_t))0x07fc8851u,",
         ])
 
     def append_raw_data(start: int, end: int) -> None:

@@ -119,7 +119,7 @@ struct sr08_merged_globals_56d0 {
 };
 
 /* Vendor device-name record, loaded from flash 0x64000
- * (validate_cached_text_payload_return_install_at_8fb0): valid when marker is
+ * (load_device_name_from_flash): valid when marker is
  * '+' and length (1-17) matches the NUL-terminated name. */
 struct sr08_device_name_record {
     uint8_t marker;

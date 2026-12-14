@@ -34,7 +34,7 @@
 #define shared_bytes ((uint8_t *)(void *)&sr08_shared_context)
 extern struct sr08_clock_timekeeping_state clock_timekeeping_state;
 extern uint32_t select_sensor_mode_from_requests(void);
-extern void clear_cached_sensor_fields_refresh_calibration_at_8f48(uint32_t mode, uint8_t calibration_setting);
+extern void reset_sensor_state_and_configure_mode(uint32_t mode, uint8_t calibration_setting);
 extern void ble_timer_busy_wait(uint32_t delay);
 extern void combine_two_six_byte_records_into_words(uint32_t *output);
 extern void synchronize_callback_values_and_notify(void);
@@ -86,7 +86,7 @@ void update_heart_rate_spo2_results(void)
         int state = __builtin_annotation(ready * 2, "state");
         if (mode == one << 13) {
             uint32_t words[4];
-            clear_cached_sensor_fields_refresh_calibration_at_8f48(MODE_CALIBRATION, 7);
+            reset_sensor_state_and_configure_mode(MODE_CALIBRATION, 7);
             ble_timer_busy_wait(100);
             combine_two_six_byte_records_into_words(words);
             uint32_t base = words[0];

@@ -31,7 +31,7 @@ extern void serialize_status_and_global_values_with_word(uint32_t value, uint32_
 extern void save_quarter_hour_history_record(void);
 extern int map_elapsed_ticks_to_firmware_time_units(void);
 extern void store_mode_flag_and_copy_configuration_word(uint8_t input);
-extern void translate_rom_result_to_display_coordinates(uint32_t timestamp);
+extern void erase_history_flash_for_day(uint32_t timestamp);
 extern void reset_mode_state_and_publish_status_records(void);
 
 /* Empty trace hooks. The compiler sees calls it knows nothing about; link-time optimisation then inlines the empty
@@ -204,7 +204,7 @@ void clock_tick_and_run_periodic_tasks(void) {
          (clock.calendar_minute == 0 && clock.calendar_hour == 0)) &&
         now - cycle.display_coordinate_timestamp >= 130) {
         cycle.display_coordinate_timestamp = now;
-        translate_rom_result_to_display_coordinates(now + 30);
+        erase_history_flash_for_day(now + 30);
         reset_mode_state_and_publish_status_records();
     }
     if (clock.seconds_since_midnight - 75600 <= 60 && clock.current_timestamp - cycle.clock_gate_timestamp_10 >= 120) {

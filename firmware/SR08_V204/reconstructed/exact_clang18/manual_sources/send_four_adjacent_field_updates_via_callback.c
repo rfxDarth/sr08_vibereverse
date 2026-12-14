@@ -6,8 +6,8 @@
 
 void send_four_adjacent_field_updates_via_callback(uint8_t base, uint16_t first, uint16_t second)
 {
-    send_device_command_pair((uint8_t)(base - 99), (uint8_t)(first >> 5));
-    send_device_command_pair((uint8_t)(base - 96), 0);
-    send_device_command_pair((uint8_t)(base - 91), (uint8_t)(second >> 5));
-    send_device_command_pair((uint8_t)(base - 88), 0);
+    ppg_write_register((uint8_t)(base - 99), (uint8_t)(first >> 5));
+    ppg_write_register((uint8_t)(base - 96), 0);
+    ppg_write_register((uint8_t)(base - 91), (uint8_t)(second >> 5));
+    ppg_write_register((uint8_t)(base - 88), 0);
 }

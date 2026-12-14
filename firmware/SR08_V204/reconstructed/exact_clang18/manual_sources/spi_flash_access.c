@@ -52,7 +52,7 @@
 #include "firmware/SR08_V204/reconstructed/include/sr08_output_state.h"
 #include "firmware/SR08_V204/reconstructed/include/sr08_flash_transfer.h"
 int spi_flash_set_write_enable(void);
-void initialize_shared_state_when_status_clear(void);
+void spi_flash_power_down(void);
 
 static inline void wdg_reload(const int period)
 {
@@ -191,7 +191,7 @@ uint32_t spi_flash_access(uint8_t *buffer, uint32_t flash_address, uint32_t byte
         break;
     case SR08_FLASH_PROGRAM:
         if (!flash_write_allowed()) {
-            initialize_shared_state_when_status_clear();
+            spi_flash_power_down();
             __atomic_signal_fence(__ATOMIC_SEQ_CST);
             status = 255;
             goto return_status;
@@ -200,7 +200,7 @@ uint32_t spi_flash_access(uint8_t *buffer, uint32_t flash_address, uint32_t byte
         break;
     default: {
         if (!flash_write_allowed()) {
-            initialize_shared_state_when_status_clear();
+            spi_flash_power_down();
             __atomic_signal_fence(__ATOMIC_SEQ_CST);
             status = 255;
             goto return_status;
@@ -221,7 +221,7 @@ uint32_t spi_flash_access(uint8_t *buffer, uint32_t flash_address, uint32_t byte
         break;
     }
     }
-    initialize_shared_state_when_status_clear();
+    spi_flash_power_down();
 return_status:
     return (uint32_t)(int8_t)__builtin_annotation(status,"flash result");
 }

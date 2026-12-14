@@ -4,13 +4,8 @@
 #include <stdint.h>
 #include "firmware/SR08_V204/reconstructed/include/sr08_display_state.h"
 
-enum {
-    SR08_DISPLAY_STATE_WORD_0002 = 0x0002,
-    SR08_DISPLAY_STATE_WORD_0005 = 0x0005,
-    SR08_DISPLAY_STATE_WORD_0006 = 0x0006,
-    SR08_DISPLAY_STATE_WORD_000b = 0x000b,
-    SR08_DISPLAY_STATE_WORD_001e = 0x001e,
-};
+/* Seconds until the current display state gets the timeout event (clock_tick_and_run_periodic_tasks counts down). */
+#define SR08_SCREEN_TIMEOUT_SECONDS (*(uint16_t *)(void *)((uint8_t *)&merged_globals_5650 + 0x40))
 
 /*
  * These entry points store a fixed halfword at display output offset 0x40.

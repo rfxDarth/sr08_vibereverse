@@ -30,7 +30,7 @@ enum {
 
 extern void platform_reset(uint32_t error);
 extern struct sr08_sensor_status_context sensor_status_context;
-extern void stage_and_program_flash_region_3c000(void);
+extern void save_shared_context_to_flash(void);
 extern void handle_connection_state_change(int);
 
 void user_app_disconnect(struct gapc_disconnect_ind const *param)
@@ -70,7 +70,7 @@ void user_app_disconnect(struct gapc_disconnect_ind const *param)
         sr08_shared_context.suota_activation.marker = 0xaaaa;
         sr08_shared_context.suota_activation.value =
             SR08_MERGED_SCALAR(merged_globals_56d0.suota_activation_value);
-        stage_and_program_flash_region_3c000();
+        save_shared_context_to_flash();
         platform_reset(RESET_AFTER_SUOTA_UPDATE);
     }
 

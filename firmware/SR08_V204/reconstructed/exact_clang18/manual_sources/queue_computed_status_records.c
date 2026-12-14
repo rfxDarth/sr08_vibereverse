@@ -8,7 +8,7 @@
 #include "firmware/SR08_V204/reconstructed/include/sr08_shared_context.h"
 
 extern struct sr08_clock_timekeeping_state clock_timekeeping_state;
-extern void search_queue_and_insert_limit_one(const void *record);
+extern void queue_event_record_replacing_same_type(const void *record);
 
 #define context_byte(offset) (((uint8_t *)&sr08_shared_context)[offset])
 #define context_half(offset) (*(uint16_t *)(void *)((uint8_t *)&sr08_shared_context + (offset)))
@@ -41,7 +41,7 @@ void queue_computed_status_records(void)
     stride_steps = context_half(0x36) * steps;
     record.values[2] = 14 * (context_byte(0x8a) * stride_steps) / 1600000;
     record.values[1] = ((stride_steps * 2) >> 5) / 5;
-    search_queue_and_insert_limit_one(&record);
+    queue_event_record_replacing_same_type(&record);
 
     memset((uint8_t *)&record + 17, 0, 3);
     record.type = COUNTER_RECORD;
@@ -49,5 +49,5 @@ void queue_computed_status_records(void)
     record.values[0] = context_word(SR08_SHARED_CONTEXT_TERTIARY_STEP_COUNT_OFFSET);
     record.values[1] = context_word(0x40);
     record.values[2] = context_word(0x48);
-    search_queue_and_insert_limit_one(&record);
+    queue_event_record_replacing_same_type(&record);
 }

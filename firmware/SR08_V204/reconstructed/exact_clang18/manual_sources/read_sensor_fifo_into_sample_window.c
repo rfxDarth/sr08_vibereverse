@@ -15,7 +15,7 @@
 #include "firmware/SR08_V204/reconstructed/include/sr08_radio_commands.h"
 #include "firmware/SR08_V204/reconstructed/include/sr08_radio_configuration.h"
 
-extern void read_device_bytes_into_buffer(uint32_t, volatile uint8_t *, uint32_t);
+extern void ppg_read_registers(uint32_t, volatile uint8_t *, uint32_t);
 extern void ble_timer_busy_wait(uint32_t delay);
 
 /* Vendor state at 0x07fd0950. */
@@ -36,7 +36,7 @@ enum {
 
 uint16_t read_sensor_fifo_into_sample_window(uint8_t window)
 {
-    uint8_t level = ensure_radio_profile_then_exchange_word(FIFO_LEVEL);
+    uint8_t level = ppg_read_register(FIFO_LEVEL);
     uint16_t windows = 0;
     uint8_t tail[4];
     uint8_t buffer[32];
@@ -48,11 +48,11 @@ uint16_t read_sensor_fifo_into_sample_window(uint8_t window)
     int bytes = count * SAMPLE_BYTES;
     uint32_t samples = (uint16_t)count;
     if (device_control_state.configuration_ready == 1) {
-        read_device_bytes_into_buffer(FIFO_DATA, tail, SAMPLE_BYTES);
+        ppg_read_registers(FIFO_DATA, tail, SAMPLE_BYTES);
         device_control_state.configuration_ready = 0;
     }
     if ((uint16_t)bytes <= MAX_READ_BYTES) {
-        read_device_bytes_into_buffer(FIFO_DATA, buffer, (uint8_t)bytes);
+        ppg_read_registers(FIFO_DATA, buffer, (uint8_t)bytes);
         const uint8_t *sample = buffer;
         int32_t *incoming = sensor_sample_window.incoming;
         for (uint32_t left = samples; left != 0; left--) {
@@ -84,7 +84,7 @@ uint16_t read_sensor_fifo_into_sample_window(uint8_t window)
         if (__builtin_expect_with_probability(last_tag < window - 1, 1, 0.5)) {
             uint32_t index;
             for (index = (uint16_t)count; index < (uint32_t)(window - last_tag - 1 + (uint16_t)count); index++)
-                read_device_bytes_into_buffer(FIFO_DATA, tail, SAMPLE_BYTES);
+                ppg_read_registers(FIFO_DATA, tail, SAMPLE_BYTES);
             sensor_sample_window.incoming[index] = tail[0] + (tail[1] << 8) + ((tail[2] & 0x1f) << 16);
         }
         windows = (uint16_t)(window - last_tag - 1 + count) / (uint32_t)window;
@@ -93,10 +93,10 @@ uint16_t read_sensor_fifo_into_sample_window(uint8_t window)
         windows = 0;
     }
     if (level == FIFO_LEVEL) {
-        uint8_t control = ensure_radio_profile_then_exchange_word(FIFO_CONTROL);
-        send_device_command_pair(FIFO_CONTROL, 0);
+        uint8_t control = ppg_read_register(FIFO_CONTROL);
+        ppg_write_register(FIFO_CONTROL, 0);
         ble_timer_busy_wait(5);
-        send_device_command_pair(FIFO_CONTROL, control);
+        ppg_write_register(FIFO_CONTROL, control);
         device_control_state.configuration_ready = 1;
     }
     return windows;

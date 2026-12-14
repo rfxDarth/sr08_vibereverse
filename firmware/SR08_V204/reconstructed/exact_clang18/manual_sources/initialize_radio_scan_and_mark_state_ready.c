@@ -5,7 +5,7 @@
 #include <stdint.h>
 #include "firmware/SR08_V204/reconstructed/include/sr08_radio_configuration.h"
 
-extern void configure_radio_state_and_send_command_6a(void);
+extern void ppg_apply_profile_registers(void);
 
 /* V204's radio command table at 0x07fcfb4e. */
 #define RADIO_SCAN_COMMAND_PAIRS ((const struct sr08_radio_command_pair *)0x07fcfb4eu)
@@ -13,7 +13,7 @@ extern void configure_radio_state_and_send_command_6a(void);
 void initialize_radio_scan_and_mark_state_ready(void)
 {
     device_control_state.scan_initialization_status = 0;
-    ensure_radio_profile_then_scan_paired_bytes(RADIO_SCAN_COMMAND_PAIRS);
-    configure_radio_state_and_send_command_6a();
+    ppg_write_register_table(RADIO_SCAN_COMMAND_PAIRS);
+    ppg_apply_profile_registers();
     device_control_state.configuration_ready = 1;
 }

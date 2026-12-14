@@ -24,9 +24,9 @@
 
 extern void i2c_eeprom_initialize(void);
 extern uint8_t i2c_read_register_byte(uint32_t command_value);
-extern uint16_t process_two_packed_input_bytes_update_at_8ad8(uint32_t first_value, uint32_t second_value);
+extern uint16_t i2c_write_register(uint32_t first_value, uint32_t second_value);
 extern void probe_and_configure_accelerometer(void);
-extern void fill_hardware_fifo_optionally_report_state_at_89b0(uint32_t command, uint8_t *destination,
+extern void i2c_read_registers(uint32_t command, uint8_t *destination,
                                                                 uint32_t byte_count);
 extern uint32_t get_ble_base_time_ms(void);
 extern void handle_motion_sample(int16_t value, int16_t x, int16_t y,
@@ -123,8 +123,8 @@ void step_counter_tick(void)
             probe_and_configure_accelerometer();
         } else {
             uint8_t status = i2c_read_register_byte(0x35);
-            process_two_packed_input_bytes_update_at_8ad8(0x34, 0);
-            process_two_packed_input_bytes_update_at_8ad8(0x34, 10);
+            i2c_write_register(0x34, 0);
+            i2c_write_register(0x34, 10);
             if (status & 0x4a)
                 cycle_words[0x18 / 4] = 0;
             uint8_t queued = i2c_read_register_byte(0x2f) & 31;
@@ -135,7 +135,7 @@ void step_counter_tick(void)
                     uint32_t now = get_ble_base_time_ms();
                     uint32_t last = cycle_words[0x1c / 4];
                     if (((now >= last ? now : now + 0x5000000) - last) / 4 >= 225) {
-                        fill_hardware_fifo_optionally_report_state_at_89b0(FIFO_READ, sample, SAMPLE_BYTES);
+                        i2c_read_registers(FIFO_READ, sample, SAMPLE_BYTES);
                         int16_t x = sample_axis(&sample[0]);
                         int16_t y = sample_axis(&sample[2]);
                         int16_t z = sample_axis(&sample[4]);
@@ -146,11 +146,11 @@ void step_counter_tick(void)
                 }
             }
             for (uint8_t index = 0; index < count; index++) {
-                fill_hardware_fifo_optionally_report_state_at_89b0(FIFO_READ, sample, SAMPLE_BYTES);
+                i2c_read_registers(FIFO_READ, sample, SAMPLE_BYTES);
                 enqueue_ring_record_if_space(motion_ring, sample);
             }
-            process_two_packed_input_bytes_update_at_8ad8(0x2e, 0);
-            process_two_packed_input_bytes_update_at_8ad8(0x2e, 0x9f);
+            i2c_write_register(0x2e, 0);
+            i2c_write_register(0x2e, 0x9f);
         }
     }
 

@@ -6,8 +6,8 @@
 
 void gate_mode_activation_on_sensor_flags(uint32_t mode)
 {
-    uint8_t status_2a = ensure_radio_profile_then_exchange_word(0x2a);
-    uint8_t status_2b = ensure_radio_profile_then_exchange_word(0x2b);
+    uint8_t status_2a = ppg_read_register(0x2a);
+    uint8_t status_2b = ppg_read_register(0x2b);
     if (mode == 1) {
         if ((status_2a & 1) || !(status_2b & 0x40))
             return;

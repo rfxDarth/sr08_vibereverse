@@ -40,9 +40,9 @@ extern const struct gpio_pin_ref display_high_pins[6];
 
 extern void arch_printf(const char *format, ...);
 extern void GPIO_ConfigurePin(GPIO_PORT port, GPIO_PIN pin, GPIO_PUPD mode, GPIO_FUNCTION function, const bool high);
-extern void reset_transition_state_and_store_scaled_value(void);
+extern void reset_display_multiplex_state(void);
 extern void update_state_bits_and_publish_empty_status(uint32_t clear_bits, uint32_t bits_to_update);
-extern void disable_interrupt_mask_0x8000_and_publish_control_state(void);
+extern void stop_display_multiplex_timer(void);
 extern uint32_t update_indexed_delay_entry_if_changed(uint32_t entry_index, uint32_t timing_value);
 extern void update_mode_flags_and_transitions(uint32_t flags);
 
@@ -87,28 +87,28 @@ void switch_display_state_and_run_hooks(uint32_t state)
         state_byte_30 = 0;
 
     if (state <= DISPLAY_STATE_LAST_ACTIVE) {
-        reset_transition_state_and_store_scaled_value();
+        reset_display_multiplex_state();
         /* Preserve V204's shared constant 1 (pin flag, high level, IRQ bit, timer enable). */
         uint32_t one = __builtin_annotation(1, "shared one");
         if (display_pins_driven == 0) {
             update_state_bits_and_publish_empty_status(0, 8);
             display_pins_driven = one;
         }
-        disable_interrupt_mask_0x8000_and_publish_control_state();
+        stop_display_multiplex_timer();
         counter_44 = 0;
         counter_40 = 0;
         for (uint32_t i = 0; i < 7; i++)
             GPIO_ConfigurePin((GPIO_PORT)display_low_pins[i].port, (GPIO_PIN)display_low_pins[i].pin, OUTPUT, PID_GPIO, false);
         for (uint32_t i = 0; i < 6; i++)
             GPIO_ConfigurePin((GPIO_PORT)display_high_pins[i].port, (GPIO_PIN)display_high_pins[i].pin, OUTPUT, PID_GPIO, one);
-        reset_transition_state_and_store_scaled_value();
+        reset_display_multiplex_state();
         state_byte_2c = 0xff;
         NVIC->ISER[0] = one << SWTIM_IRQn;
         TIMER0_CTRL_REG |= one;
         update_state_bits_and_publish_empty_status(0, 2);
     } else {
         if (display_pins_driven == 1) {
-            disable_interrupt_mask_0x8000_and_publish_control_state();
+            stop_display_multiplex_timer();
             for (uint32_t i = 0; i < 7; i++)
                 GPIO_ConfigurePin((GPIO_PORT)display_low_pins[i].port, (GPIO_PIN)display_low_pins[i].pin, INPUT_PULLDOWN, PID_GPIO, false);
             for (uint32_t i = 0; i < 6; i++)

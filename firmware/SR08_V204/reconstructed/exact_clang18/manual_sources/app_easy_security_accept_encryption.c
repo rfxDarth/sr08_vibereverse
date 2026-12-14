@@ -15,7 +15,7 @@ extern void app_easy_gap_confirm(uint8_t conidx, enum gap_auth auth, uint8_t svc
 extern void app_easy_security_set_encrypt_req_valid(uint8_t conidx);
 extern void app_easy_security_encrypt_cfm(uint8_t conidx);
 extern int write_indexed_timing_record(int slot_index, uint32_t timing_value, uint32_t data_word);
-extern void schedule_callback_in_slot_eleven(void);
+extern void vtimer_enable_hid_timer_handler(void);
 
 void app_easy_security_accept_encryption(uint8_t conidx)
 {
@@ -26,7 +26,7 @@ void app_easy_security_accept_encryption(uint8_t conidx)
 
     if (!app_env[0].encrypted)
     {
-        write_indexed_timing_record(11, 1, (uint32_t)schedule_callback_in_slot_eleven);
+        write_indexed_timing_record(11, 1, (uint32_t)vtimer_enable_hid_timer_handler);
         app_env[0].encrypted = true;
     }
 }

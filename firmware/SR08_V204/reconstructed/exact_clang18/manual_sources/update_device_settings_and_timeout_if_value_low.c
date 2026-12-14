@@ -6,7 +6,7 @@
 #include "firmware/SR08_V204/reconstructed/include/sr08_device_state.h"
 
 extern uint32_t get_ble_base_time_ms(void);
-extern void replace_state_timer_with_600_delay(void);
+extern void restart_param_update_request_timer(void);
 
 __attribute__((used, section(".text.update_device_settings_and_timeout_if_value_low"))) void
 update_device_settings_and_timeout_if_value_low(uint32_t value, uint16_t setting, uint16_t mode) {
@@ -24,5 +24,5 @@ update_device_settings_and_timeout_if_value_low(uint32_t value, uint16_t setting
     if (value < state->minimum_value)
         state->minimum_value = (uint16_t)value;
     if (value < 0x50)
-        replace_state_timer_with_600_delay();
+        restart_param_update_request_timer();
 }

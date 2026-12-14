@@ -91,9 +91,9 @@ extern struct history_shared_state sr08_shared_context;
 extern uint8_t merged_globals_5650[0x80];
 extern int map_elapsed_ticks_to_firmware_time_units(void);
 extern int8_t read_quarter_hour_flash_record(uint32_t timestamp, uint32_t slot, uint32_t *sample);
-extern void stage_and_program_flash_region_3c000(void);
+extern void save_shared_context_to_flash(void);
 extern void serialize_status_and_global_values_with_word(uint32_t value, uint32_t status);
-extern void build_mode_status_record_select_corresponding_at_43a4(uint32_t mode);
+extern void reset_device_with_boot_mode(uint32_t mode);
 
 __attribute__((used, section(".text.save_quarter_hour_history_record"))) void save_quarter_hour_history_record(void) {
     uint32_t written[4];
@@ -331,7 +331,7 @@ classifier_ready:;
             state->total_steps = total;
     }
 finish_quarter:
-    stage_and_program_flash_region_3c000();
+    save_shared_context_to_flash();
     __aeabi_memclr((void *)state->minute_windows, 30);
     int32_t tail_hour;
     if (__builtin_expect_with_probability(minute_delta == 0, 1, 0.3333333333333333) &&
@@ -340,6 +340,6 @@ finish_quarter:
         __builtin_expect_with_probability(merged_globals_5650[0x0c] != 30, 1, 0.8) && state->connection_state == 0 &&
         (state->word_24 >= 43201u)) {
         serialize_status_and_global_values_with_word(clock->current_timestamp, 0);
-        build_mode_status_record_select_corresponding_at_43a4(0);
+        reset_device_with_boot_mode(0);
     }
 }

@@ -92,7 +92,7 @@ these choices and rejects any final image with a different canonical hash.
 jump table without changing other LTO switches. Its scalar defaults and stored
 NVDS object share `sr08_nvds_config.h`; the Bluetooth address is still read from
 the stored object. This replaces the old two assembly chunks with one C function.
-`six_way_command_dispatch_default_branch_at_8040` needs both a word table and
+`run_heart_rate_sensor_action` needs both a word table and
 literals shared with its neighbours, so it is linked in a second LTO module,
 `ac6ltowordtables`, after the main one. armlink passes
 `--lto_llvm_options=-arm-synthesize-thumb-1-tbb=false` to that module's code
